@@ -1,9 +1,11 @@
 /** Версия игры (из package.json при сборке). */
 export const APP_VERSION: string = __APP_VERSION__;
 
-/** Адрес игрового сервера по умолчанию (локальный, пока публичный сервер не развёрнут). Переопределяется в настройках или VITE_SERVER_URL. */
-export const DEFAULT_SERVER_URL: string =
-  (import.meta.env.VITE_SERVER_URL as string | undefined) ?? 'ws://localhost:8787';
+/**
+ * Адрес выделенного сервера. Пусто (по умолчанию) — сервер не нужен: сервером служит игра того,
+ * кто создал комнату, игроки соединяются напрямую. Задаётся в настройках или VITE_SERVER_URL при сборке.
+ */
+export const DEFAULT_SERVER_URL: string = (import.meta.env.VITE_SERVER_URL as string | undefined) ?? '';
 
 const SERVER_KEY = 'ck.serverUrl';
 
@@ -18,6 +20,7 @@ export function setServerUrl(url: string): void {
 }
 
 export function isValidServerUrl(url: string): boolean {
+  if (url.trim() === '') return true; // без сервера — прямое соединение
   try {
     const u = new URL(url.trim());
     return u.protocol === 'ws:' || u.protocol === 'wss:';

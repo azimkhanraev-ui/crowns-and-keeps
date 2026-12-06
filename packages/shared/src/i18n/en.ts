@@ -248,9 +248,6 @@ export const en: Record<string, string> = {
   'kingdom.venice.edict': '"Trade Privilege": trade agreements are easier to make',
   'kingdom.beginner': 'Good for beginners',
   'menu.version': 'Version {v}',
-  'settings.server': 'Online game server',
-  'settings.serverInvalid': 'The address must start with ws:// or wss://',
-  'settings.serverReset': 'Default server',
   'online.lobby': 'Room',
   'online.code': 'Room code',
   'online.codeHint': 'Give this code to your friends: they enter it in the Online section.',
@@ -293,4 +290,19 @@ export const en: Record<string, string> = {
   'net.protocolMismatch': 'The server version does not match this version of the game',
   'net.offline': 'No connection to the server',
   'net.newTurn': 'Turn {n}',
+  'online.viaServer': 'Via server',
+  'online.direct': 'Direct connection: no server needed, the player who creates the room hosts the game',
+  'online.failedHelpP2p':
+    'Check your internet connection and the room code. The host has to keep the game open.',
+  'online.hostNote':
+    'You are the host: the game runs on your computer. Keep the game open while you play together.',
+  'online.hostLeaveConfirm': 'You are the host. If you leave, the game ends for every player. Leave?',
+  'net.hostLeft': 'The host left the game or lost the connection',
+  'net.lobbyUnreachable':
+    'Could not reach the player matchmaking service (PeerJS). Check your internet connection',
+  'net.noWebrtc': 'This browser or system does not support direct connections (WebRTC)',
+  'net.serverUnreachable': 'Could not connect to the server',
+  'settings.server': 'Dedicated server (optional)',
+  'settings.serverInvalid': 'Leave it empty or enter an address starting with ws:// or wss://',
+  'settings.serverReset': 'No server (direct)',
 };

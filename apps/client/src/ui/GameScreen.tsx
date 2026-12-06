@@ -36,7 +36,7 @@ import {
   undo,
   view,
 } from '../game/store';
-import { onlineGame, room } from '../game/online';
+import { netRole, onlineGame, room } from '../game/online';
 
 /** Путь для предпросмотра (по знаниям игрока) и сколько шагов доступно в этот ход. */
 function previewPath(v: PlayerView, unit: Unit, to: number): { path: number[] | null; reachable: number } {
@@ -332,6 +332,8 @@ export function GameScreen() {
             <button
               class="btn small secondary"
               onClick={() => {
+                if (onlineGame.value && netRole.value === 'host' && !confirm(t('online.hostLeaveConfirm')))
+                  return;
                 leaveGame();
                 screen.value = { id: 'menu' };
               }}

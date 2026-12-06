@@ -1,26 +1,19 @@
-import crypto from 'node:crypto';
+import type { GameSettings, GameState } from '../core/state';
+import { MAP_SIZES, WORLD_TYPES } from '../data/settings';
+import { allHumansEnded, applyCommand, type Command, type GameEvent } from '../rules/commands';
+import { createGame, defaultSettings } from '../rules/game';
+import { resolveTurn } from '../rules/turn';
+import { getPlayerView } from '../rules/view';
 import {
-  MAP_SIZES,
   ONLINE_LIMITS,
   ROOM_CODE_ALPHABET,
-  WORLD_TYPES,
-  allHumansEnded,
-  applyCommand,
-  createGame,
-  defaultSettings,
-  getPlayerView,
-  resolveTurn,
-  type Command,
-  type GameEvent,
-  type GameSettings,
-  type GameState,
   type RoomInfo,
   type RoomOptions,
   type ServerMessage,
-} from '@ck/shared';
+} from './protocol';
 
 /**
- * Комнаты сетевой игры. Сервер авторитетен: партия живёт только здесь, клиенты шлют команды
+ * Комнаты сетевой игры. Хозяин партии (выделенный сервер или игра хоста) авторитетен: партия живёт только здесь, клиенты шлют команды
  * и получают свой вид карты (туман войны соблюдается на сервере).
  * Ходы одновременные: когда все подключённые люди завершили ход, ходят боты и начинается новый ход.
  */
@@ -51,12 +44,25 @@ export interface Room {
 
 export const ROOM_TTL_MS = 10 * 60 * 1000;
 
+/** Источники случайности и времени (ядро не трогает Math.random и Date.now само). */
+export interface RoomsEnv {
+  /** Случайное целое 0 ≤ x < n */
+  randomInt(n: number): number;
+  /** Случайное зерно партии */
+  randomSeed(): string;
+  now(): number;
+}
+
 export class Rooms {
   private rooms = new Map<string, Room>();
   /** token → код комнаты */
   private byToken = new Map<string, string>();
 
-  constructor(private now: () => number = Date.now) {}
+  constructor(private env: RoomsEnv) {}
+
+  private now(): number {
+    return this.env.now();
+  }
 
   get size(): number {
     return this.rooms.size;
@@ -71,14 +77,14 @@ export class Rooms {
     for (;;) {
       let code = '';
       for (let i = 0; i < ONLINE_LIMITS.codeLength; i++)
-        code += ROOM_CODE_ALPHABET[crypto.randomInt(ROOM_CODE_ALPHABET.length)];
+        code += ROOM_CODE_ALPHABET[this.env.randomInt(ROOM_CODE_ALPHABET.length)];
       if (!this.rooms.has(code)) return code;
     }
   }
 
-  create(peer: Peer, options: RoomOptions): void {
+  /** Создаёт комнату. code — заранее выбранный код (P2P: он же адрес хоста), иначе случайный. */
+  create(peer: Peer, options: RoomOptions, code: string = this.newCode()): string {
     this.leave(peer);
-    const code = this.newCode();
     const room: Room = {
       code,
       options,
@@ -90,6 +96,12 @@ export class Rooms {
     this.rooms.set(code, room);
     this.byToken.set(peer.token, code);
     this.broadcastRoom(room);
+    return code;
+  }
+
+  /** Свободный код комнаты. */
+  freeCode(): string {
+    return this.newCode();
   }
 
   join(peer: Peer, code: string): string | null {
@@ -168,7 +180,7 @@ export class Rooms {
     if (room.hostToken !== peer.token) return 'net.notHost';
     if (room.state) return 'net.alreadyStarted';
     if (room.seats.length + room.options.bots < 2) return 'net.needPlayers';
-    room.state = createGame(buildSettings(room));
+    room.state = createGame(buildSettings(room, this.env));
     for (const s of room.seats) this.sendState(room, s, []);
     this.broadcastRoom(room);
     return null;
@@ -250,12 +262,12 @@ export class Rooms {
 }
 
 /** Настройки партии комнаты: люди — по местам, затем боты; зерно — случайное. */
-export function buildSettings(room: Room): GameSettings {
-  const base = defaultSettings(crypto.randomBytes(8).toString('hex'));
+export function buildSettings(room: Room, env: RoomsEnv): GameSettings {
+  const base = defaultSettings(env.randomSeed());
   const size = MAP_SIZES[room.options.mapSize];
   const worlds = WORLD_TYPES.filter((w) => w !== 'random');
   const worldType =
-    room.options.worldType === 'random' ? worlds[crypto.randomInt(worlds.length)]! : room.options.worldType;
+    room.options.worldType === 'random' ? worlds[env.randomInt(worlds.length)]! : room.options.worldType;
   const human = base.players[0]!;
   const bot = base.players[1]!;
   return {

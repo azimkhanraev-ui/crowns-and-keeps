@@ -20,5 +20,7 @@ export * from './rules/terrainRules';
 export * from './rules/view';
 export * from './i18n/index';
 export * from './net/protocol';
+export * from './net/rooms';
+export * from './net/host';
 export * from './heraldry';
 export * from './data/kingdoms';

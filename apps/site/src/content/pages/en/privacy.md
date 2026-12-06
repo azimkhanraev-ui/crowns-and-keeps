@@ -17,7 +17,11 @@ In short: **we collect nothing about you.**
 
 - Single-player games and settings are stored only on your side: in the browser (`localStorage`) or in files you save yourself.
 - When it starts, the desktop version contacts GitHub once to check for updates. No data about you is sent.
-- In online play, the server receives only what the game needs: the name you entered and your moves. If someone else runs the server, its owner is responsible for its rules.
+- **Online play.** The game is run by the computer of the player who created the room (the host). The host receives your name and your moves, only what the game needs.
+- To find the host by room code, the game connects to the open [PeerJS](https://peerjs.com) service (`0.peerjs.com`). Setting up the direct connection uses a Google STUN server. If a direct connection is impossible, the data goes through a PeerJS TURN relay. These services see your IP address and the room code, but not your moves or game data: the connection between players is encrypted (WebRTC, DTLS).
+- Other players in the room learn your IP address; this is how any direct connection works.
+- If you set a dedicated server in Settings, that server runs the game, and its owner is responsible for its rules.
+- Until you open the Online section, the game connects nowhere.
 
 ## Questions
 

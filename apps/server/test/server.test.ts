@@ -3,7 +3,7 @@ import type { AddressInfo } from 'node:net';
 import WebSocket from 'ws';
 import { PROTOCOL_VERSION, type ClientMessage, type ServerMessage } from '@ck/shared';
 import { createServer } from '../src/server';
-import { Rooms, ROOM_TTL_MS, type Peer } from '../src/rooms';
+import { Rooms, ROOM_TTL_MS, type Peer, type RoomsEnv } from '@ck/shared';
 
 let port = 0;
 const { httpServer, wss } = createServer();
@@ -170,6 +170,13 @@ describe('сервер', () => {
   });
 });
 
+let seq = 0;
+const env = (now: () => number = () => 0): RoomsEnv => ({
+  randomInt: (n) => seq++ % n,
+  randomSeed: () => `seed${seq++}`,
+  now,
+});
+
 describe('комнаты', () => {
   const peer = (token: string): Peer & { got: ServerMessage[] } => {
     const got: ServerMessage[] = [];
@@ -177,7 +184,7 @@ describe('комнаты', () => {
   };
 
   it('хост ушёл из лобби — хостом становится следующий; пустая комната удаляется', () => {
-    const rooms = new Rooms();
+    const rooms = new Rooms(env());
     const a = peer('a');
     const b = peer('b');
     rooms.create(a, { ...OPTS });
@@ -191,7 +198,7 @@ describe('комнаты', () => {
 
   it('брошенная партия удаляется по истечении срока', () => {
     let t = 0;
-    const rooms = new Rooms(() => t);
+    const rooms = new Rooms(env(() => t));
     const a = peer('a');
     rooms.create(a, { ...OPTS });
     expect(rooms.start(a)).toBeNull();
@@ -204,7 +211,7 @@ describe('комнаты', () => {
   });
 
   it('одному без ботов начать нельзя', () => {
-    const rooms = new Rooms();
+    const rooms = new Rooms(env());
     const a = peer('a');
     rooms.create(a, { ...OPTS, bots: 0 });
     expect(rooms.start(a)).toBe('net.needPlayers');

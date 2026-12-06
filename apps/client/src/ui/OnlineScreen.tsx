@@ -10,6 +10,7 @@ import {
 import { t } from '../i18n';
 import { screen } from './App';
 import { getServerUrl } from '../config';
+import { netError, netRole } from '../game/online';
 import {
   connect,
   createRoom,
@@ -96,6 +97,7 @@ export function OnlineScreen() {
             {t(`mapSize.${r.options.mapSize}`)} · {t(`worldType.${r.options.worldType}`)} ·{' '}
             {r.options.fogOfWar ? t('setup.fog') : t('online.noFog')}
           </p>
+          {netRole.value === 'host' && <p class="notice">{t('online.hostNote')}</p>}
           {status === 'reconnecting' && <p class="error">{t('online.reconnecting')}</p>}
           <div class="row">
             {me?.host ? (
@@ -120,18 +122,22 @@ export function OnlineScreen() {
         <h2 class="title">{t('menu.online')}</h2>
         <p class="server-line">
           <span class={`dot ${status === 'online' ? 'on' : ''}`} />
-          {t(`online.status.${status}`)}: <code>{getServerUrl()}</code>{' '}
+          {getServerUrl() ? (
+            <>
+              {t('online.viaServer')}: <code>{getServerUrl()}</code>
+            </>
+          ) : (
+            t('online.direct')
+          )}{' '}
           <button class="link" onClick={() => (screen.value = { id: 'settings' })}>
             {t('online.change')}
           </button>
         </p>
+        {status === 'connecting' && <p class="dim">{t('online.status.connecting')}…</p>}
         {status === 'failed' && (
           <div class="notice">
-            <p>{t('online.failed')}</p>
-            <p class="dim">{t('online.failedHelp')}</p>
-            <button class="btn small secondary" onClick={() => connect(nick)}>
-              {t('online.retry')}
-            </button>
+            <p>{t(netError.value ?? 'online.failed')}</p>
+            <p class="dim">{t(getServerUrl() ? 'online.failedHelp' : 'online.failedHelpP2p')}</p>
           </div>
         )}
         <label class="field">

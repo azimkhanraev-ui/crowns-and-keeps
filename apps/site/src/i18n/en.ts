@@ -70,7 +70,7 @@ export const en: Record<string, string> = {
     'Treaties, marriages, vassals, spies and the Council of Kings. Your ruler has traits, an age and an heir.',
   'feature.online.title': 'Online',
   'feature.online.text':
-    'Simultaneous turns for 2–8 players, rooms by code and reconnection. Needs a server: your own or a public one.',
+    'Simultaneous turns for 2–8 players, joining by room code, reconnection. No server needed: the game of the player who created the room runs it.',
 
   'kingdoms.title': 'Kingdoms',
   'kingdoms.lead':
@@ -237,16 +237,15 @@ export const en: Record<string, string> = {
   'news.empty': 'No news yet.',
   'news.all': 'All news',
   'servers.title': 'Servers',
-  'servers.lead': 'Public servers for online play, and how to run your own.',
+  'servers.lead': 'How to play online and, if you like, run your own dedicated server.',
   'servers.status':
-    'Online play works: rooms by code, simultaneous turns, reconnection. It needs a server: start your own with a single command, and friends connect to it by address.',
-  'servers.none':
-    'There are no public servers yet. When there are, this page will list them with their status.',
+    'Online play needs no server: open Online → Create a room in the game and give your friends the code. Players connect directly, from anywhere. A dedicated server is optional, for permanent rooms.',
+  'servers.none': 'There are no public dedicated servers, and you do not need one to play.',
   'servers.online': 'online',
   'servers.offline': 'unavailable',
   'servers.checked': 'Status checked when the site was built: {time}.',
-  'servers.own.title': 'Your own server',
+  'servers.own.title': 'Dedicated server (optional)',
   'servers.own.text': 'The server is a small Node.js app. The easiest way to run it is with Docker:',
   'servers.own.connect':
-    'In the game, open Settings and enter the server address, for example ws://localhost:8787. For access over the internet, use wss:// behind a reverse proxy with TLS.',
+    'In the game, open Settings and enter the server address, for example ws://localhost:8787 (the Dedicated server field). For access over the internet, use wss:// behind a reverse proxy with TLS.',
 };
