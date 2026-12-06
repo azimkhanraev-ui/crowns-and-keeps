@@ -21,7 +21,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "ci": "npm run lint && npm run typecheck && npm test && npm run build",
-    "dev:site": "npm run dev -w @ck/site"
+    "dev:site": "npm run dev -w @ck/site",
+    "release": "node scripts/release.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

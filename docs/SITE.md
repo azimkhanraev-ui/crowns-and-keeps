@@ -137,4 +137,6 @@ GitHub Actions: release.yml (on push tag v*.*.*)
 - [x] S0
 - [x] S1 (Lighthouse локально: 100/100/100/100 на / и /en/)
 - [x] S2
-- [ ] S3 … S6
+- [x] S3 — сборка в GitHub Actions (локально на диске C: не хватает места под MSVC и Rust)
+- [x] S4
+- [ ] S5 … S6

@@ -1,0 +1,75 @@
+name: Release
+
+# Выпуск по тегу vX.Y.Z (ставится скриптом `npm run release -- X.Y.Z`):
+# тесты → сборка Windows/macOS/Linux → GitHub Release (файлы, SHA256SUMS, releases.json, latest.json) → пересборка сайта.
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Tag matches app version
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          APP=$(node -p "require('./apps/desktop/src-tauri/tauri.conf.json').version")
+          if [ "$TAG" != "$APP" ]; then echo "Тег $TAG не совпадает с версией приложения $APP"; exit 1; fi
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+
+  build:
+    needs: test
+    uses: ./.github/workflows/desktop-build.yml
+    secrets: inherit
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: desktop-*
+          path: dist-release
+          merge-multiple: true
+      - name: Previous releases.json
+        run: gh release download --repo "$GITHUB_REPOSITORY" --pattern releases.json --output previous-releases.json || echo "предыдущих релизов нет"
+      - name: SHA256SUMS, releases.json, latest.json
+        run: node scripts/release/make-release-files.mjs dist-release "${GITHUB_REF_NAME#v}" "$GITHUB_REPOSITORY" previous-releases.json
+      - name: Verify checksums
+        working-directory: dist-release
+        run: sha256sum -c SHA256SUMS
+      - name: Create GitHub Release
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist-release/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Короны и Крепости $GITHUB_REF_NAME" \
+            --notes-file release-notes.md \
+            --verify-tag
+
+  site:
+    needs: publish
+    uses: ./.github/workflows/site.yml
+    secrets: inherit

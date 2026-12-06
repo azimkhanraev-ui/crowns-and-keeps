@@ -7,3 +7,4 @@ apps/server/data/
 .vite/
 screenshots/
 apps/site/.astro/
+release-notes.md
