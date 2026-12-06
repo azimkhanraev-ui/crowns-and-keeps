@@ -37,3 +37,4 @@ export * from './net/draft';
 export * from './portrait';
 export * from './rules/civEvents';
 export * from './data/balanceSim';
+export * from './rules/antiSnowball';

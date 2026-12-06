@@ -3,11 +3,13 @@ import { pickReport } from './civValidate';
 import { lengthBalance } from './budget';
 import type { CivPick } from './civTypes';
 import { GAME_LENGTHS, erasIn, type GameLength } from './eras';
+import { ANTI_SNOWBALL } from '../rules/antiSnowball';
 
 /**
  * Модельный турнир баланса (docs/BALANCE.md). Пока в игре нет боя и условий победы, партия
  * разыгрывается по кривым силы пар: в каждой эпохе партии сила = кривая × качество старта × шум,
- * ранний перевес немного усиливает следующие эпохи («снежный ком», который гасит этап C6).
+ * ранний перевес немного усиливает следующие эпохи («снежный ком»), а коалиция против лидера
+ * (этап C6) его гасит.
  * Победитель — у кого больше сумма. Когда появятся настоящие партии ботов, `simulate`
  * заменяется на них, а отчёт и проверки остаются прежними.
  */
@@ -16,6 +18,13 @@ export const SIM = {
   noise: 0.2,
   /** Насколько перевес по сумме усиливает следующую эпоху */
   snowball: 0.15,
+  /**
+   * Коалиция в модели один на один: если доля суммы лидера больше этой, отстающий получает
+   * ANTI_SNOWBALL.coalitionBonus (в партии на нескольких — порог 35% очков или 30% суши)
+   */
+  coalitionShare: 0.52,
+  /** Прибавка отстающему растёт с перевесом лидера: gain × перевес, но не больше coalitionBonus */
+  coalitionGain: 0.2,
   /** Цель для общей доли побед правителя */
   target: [0.45, 0.55] as const,
 };
@@ -35,18 +44,34 @@ export function simulate(
   seed: string,
   startA = 1,
   startB = 1,
-  snowball = SIM.snowball,
+  antiSnowball = true,
 ): boolean {
+  const snowball = SIM.snowball;
   const rng = createRng(seed);
   const g = GAME_LENGTHS[length];
   let sa = 0;
   let sb = 0;
   let lead = 0;
   for (const e of erasIn(g.from, g.to)) {
+    // Коалиция против лидера (C6)
+    const help = (behind: number) =>
+      antiSnowball && behind > 2 * SIM.coalitionShare - 1
+        ? 1 + Math.min(ANTI_SNOWBALL.coalitionBonus, SIM.coalitionGain * behind)
+        : 1;
+    const helpA = help(-lead);
+    const helpB = help(lead);
     const fa =
-      a[e - 1]! * startA * Math.max(0.2, 1 + SIM.noise * gauss(rng)) * (1 + snowball * Math.max(0, lead));
+      a[e - 1]! *
+      startA *
+      helpA *
+      Math.max(0.2, 1 + SIM.noise * gauss(rng)) *
+      (1 + snowball * Math.max(0, lead));
     const fb =
-      b[e - 1]! * startB * Math.max(0.2, 1 + SIM.noise * gauss(rng)) * (1 + snowball * Math.max(0, -lead));
+      b[e - 1]! *
+      startB *
+      helpB *
+      Math.max(0.2, 1 + SIM.noise * gauss(rng)) *
+      (1 + snowball * Math.max(0, -lead));
     sa += fa;
     sb += fb;
     lead = (sa - sb) / (sa + sb);
@@ -73,7 +98,7 @@ export function tournament(
   length: GameLength,
   games: number,
   starts: readonly number[],
-  snowball = SIM.snowball,
+  antiSnowball = true,
 ): TournamentResult {
   // Кривые с выравнивающим коэффициентом длины партии — так же, как в настоящей партии
   const curves = picks.map((p) => {
@@ -94,8 +119,8 @@ export function tournament(
         // Половина партий — с обменом стартами, чтобы старт не решал пару
         const aWins =
           g % 2 === 0
-            ? simulate(curves[i]!, curves[j]!, length, seed, sa, sb, snowball)
-            : !simulate(curves[j]!, curves[i]!, length, seed, sa, sb, snowball);
+            ? simulate(curves[i]!, curves[j]!, length, seed, sa, sb, antiSnowball)
+            : !simulate(curves[j]!, curves[i]!, length, seed, sa, sb, antiSnowball);
         if (aWins) w++;
       }
       wins[i]![j] = w / games;

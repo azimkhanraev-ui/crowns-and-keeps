@@ -69,7 +69,17 @@ async function waitTurn(c: Client, turn: number) {
 }
 
 const tok = (s: string) => s.padEnd(20, 'x');
-const OPTS = { mapSize: 'tiny', worldType: 'plains', bots: 1, fogOfWar: true, gameLength: 'world', pickMode: 'randomUnique', bans: 0, blind: false, duplicates: false } as const;
+const OPTS = {
+  mapSize: 'tiny',
+  worldType: 'plains',
+  bots: 1,
+  fogOfWar: true,
+  gameLength: 'world',
+  pickMode: 'randomUnique',
+  bans: 0,
+  blind: false,
+  duplicates: false,
+} as const;
 
 describe('сервер', () => {
   it('/health отвечает', async () => {

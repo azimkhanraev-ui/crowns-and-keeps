@@ -29,6 +29,8 @@ npm run dev:site     # сайт игры: http://localhost:4321
 | `npm run lighthouse`                   | Lighthouse по ключевым страницам, порог 95 (нужен Chrome или `CHROME_PATH`) |
 | `npm run screenshots`                  | скриншоты игры для сайта в `apps/site/src/assets/screenshots`               |
 | `npm run icons -w @ck/desktop`         | иконки настольной версии из герба игры                                      |
+| `npm run civs`                         | проверка держав (схема, бюджет, формулы) и справочник в docs/CIVS.md        |
+| `npm run balance`                      | турнир баланса держав → docs/BALANCE.md (`-- --check` — только проверка)    |
 | `npm run release -- X.Y.Z [--dry-run]` | выпуск версии: версии, CHANGELOG, тег — дальше всё делает GitHub Actions    |
 
 ## Выпуск версии
@@ -47,6 +49,12 @@ npm run dev:site     # сайт игры: http://localhost:4321
 - `apps/site` — сайт игры на Astro (скачивание, игра в браузере, энциклопедия, новости). Устройство и деплой — [docs/SITE.md](docs/SITE.md).
 - `apps/desktop` — настольная версия на Tauri 2 (обёртка над `apps/client`, автообновление).
 - `scripts/release` — генерация `SHA256SUMS`, `releases.json`, `latest.json` для релиза.
+
+## Державы и правители
+
+24 державы и 28 правителей: у пары свои бонусы, слабость, уникальные отряд и здание, указ, события и реплики. Данные — `packages/shared/src/data/civs/*.json`, правила, бюджет очков и решения — [docs/CIVS.md](docs/CIVS.md), турнир баланса — [docs/BALANCE.md](docs/BALANCE.md).
+
+Как добавить державу: скопируйте `civs/_template.json` в `<id>.json`, подключите его в `civs/index.ts`, заполните тексты и эффекты и запустите `npm run civs` — команда скажет, сколько очков лишних или недостающих и в какой эпохе. Затем `npm test` и `npm run balance`. Подробно — [docs/CIVS.md](docs/CIVS.md#11-как-добавить-державу-или-правителя).
 
 ## Управление
 
