@@ -1,0 +1,214 @@
+{
+  "$schema": "./civ.schema.json",
+  "id": "spain",
+  "name": {
+    "ru": "Испания",
+    "en": "Spain"
+  },
+  "color": "#b71c1c",
+  "arms": {
+    "field": "gules",
+    "second": "argent",
+    "division": "quarterly",
+    "charge": "tower",
+    "chargeTincture": "or"
+  },
+  "history": {
+    "ru": "Королевство, сложившееся после брака Изабеллы Кастильской и Фердинанда Арагонского. В XVI веке Испания создала огромную заморскую державу.",
+    "en": "A kingdom formed after the marriage of Isabella of Castile and Ferdinand of Aragon. In the 16th century Spain built a vast overseas empire."
+  },
+  "bonuses": [
+    {
+      "id": "colonies",
+      "name": {
+        "ru": "Заморские владения",
+        "en": "Overseas Realms"
+      },
+      "text": {
+        "ru": "Города на других континентах растут на 25% быстрее.",
+        "en": "Cities on other continents grow 25% faster."
+      },
+      "effects": [
+        {
+          "k": "rule",
+          "id": "overseasColonies"
+        }
+      ]
+    },
+    {
+      "id": "tercios",
+      "name": {
+        "ru": "Терции",
+        "en": "Tercios"
+      },
+      "text": {
+        "ru": "Пехота на 10% сильнее. Корабли: движение +1.",
+        "en": "Infantry 10% stronger. Ships: +1 movement."
+      },
+      "effects": [
+        {
+          "k": "combat",
+          "vs": "infantry",
+          "pct": 10
+        },
+        {
+          "k": "moves",
+          "who": "naval",
+          "add": 1
+        }
+      ]
+    }
+  ],
+  "penalty": {
+    "id": "distantLands",
+    "name": {
+      "ru": "Дальние владения",
+      "en": "Distant Holdings"
+    },
+    "text": {
+      "ru": "Управление городами на 30% дороже.",
+      "en": "Administration cost 30% more."
+    },
+    "effects": [
+      {
+        "k": "cost",
+        "what": "admin",
+        "pct": 30
+      }
+    ]
+  },
+  "uniqueUnit": {
+    "id": "conquistador",
+    "name": {
+      "ru": "Конкистадор",
+      "en": "Conquistador"
+    },
+    "text": {
+      "ru": "Конный воин-разведчик: видит дальше рейтара, но слабее.",
+      "en": "A mounted adventurer: sees further than a Reiter, but is weaker."
+    },
+    "replaces": "reiter",
+    "stats": {
+      "attack": 30,
+      "defense": 18,
+      "hp": 100,
+      "moves": 3,
+      "range": 0,
+      "vision": 3,
+      "cost": 135,
+      "upkeep": 3
+    },
+    "abilities": []
+  },
+  "uniqueBuilding": {
+    "id": "mission",
+    "name": {
+      "ru": "Миссия",
+      "en": "Mission"
+    },
+    "text": {
+      "ru": "Собор поменьше: культура, стабильность и еда.",
+      "en": "A smaller cathedral: culture, stability and food."
+    },
+    "replaces": "cathedral",
+    "cost": 150,
+    "effects": [
+      {
+        "k": "flat",
+        "res": "culture",
+        "n": 2
+      },
+      {
+        "k": "stability",
+        "n": 2
+      },
+      {
+        "k": "flat",
+        "res": "food",
+        "n": 1
+      }
+    ]
+  },
+  "leaders": [
+    {
+      "id": "isabella",
+      "name": {
+        "ru": "Изабелла I Кастильская",
+        "en": "Isabella I of Castile"
+      },
+      "years": {
+        "ru": "1451–1504, королева с 1474",
+        "en": "1451–1504, queen from 1474"
+      },
+      "title": {
+        "ru": "Королева Кастилии",
+        "en": "Queen of Castile"
+      },
+      "archetypes": ["seafarer", "merchant"],
+      "peak": [5, 5],
+      "difficulty": 2,
+      "history": {
+        "ru": "Вместе с мужем Фердинандом объединила земли Испании и в 1492 году поддержала плавание Колумба через Атлантику.",
+        "en": "Together with her husband Ferdinand she united the Spanish lands, and in 1492 she backed Columbus’s voyage across the Atlantic."
+      },
+      "bonus": {
+        "id": "unitedCrowns",
+        "name": {
+          "ru": "Объединённые короны",
+          "en": "United Crowns"
+        },
+        "text": {
+          "ru": "+11% золота. +10% производства (эпохи I–II).",
+          "en": "+11% gold. +10% production (eras I–II)."
+        },
+        "effects": [
+          {
+            "k": "yield",
+            "res": "gold",
+            "pct": 11
+          },
+          {
+            "k": "yield",
+            "res": "production",
+            "pct": 10,
+            "eras": [1, 2]
+          }
+        ]
+      },
+      "edict": {
+        "id": "royalExpedition",
+        "name": {
+          "ru": "Королевская экспедиция",
+          "en": "Royal Expedition"
+        },
+        "text": {
+          "ru": "На 6 ходов: корабли: движение +1, поселенцы на 50% дешевле.",
+          "en": "For 6 turns: ships: +1 movement, settlers cost 50% less."
+        },
+        "cooldown": 12,
+        "duration": 6,
+        "effects": [
+          {
+            "k": "moves",
+            "who": "naval",
+            "add": 1
+          },
+          {
+            "k": "cost",
+            "what": "settlers",
+            "pct": -50
+          }
+        ],
+        "instant": []
+      },
+      "goodAgainst": {
+        "ru": "Держав, медленно осваивающих мир: колонии Испании растут быстро.",
+        "en": "Empires slow to settle the world: Spanish colonies grow fast."
+      },
+      "weakAgainst": {
+        "ru": "Сильного флота у соседей: дальние владения дороги и уязвимы.",
+        "en": "Strong rival fleets: distant holdings are costly and exposed."
+      }
+    }
+  ]
+}

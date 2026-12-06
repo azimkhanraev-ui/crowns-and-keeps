@@ -1,0 +1,215 @@
+{
+  "$schema": "./civ.schema.json",
+  "id": "sweden",
+  "name": {
+    "ru": "Швеция",
+    "en": "Sweden"
+  },
+  "color": "#0d47a1",
+  "arms": {
+    "field": "azure",
+    "second": "or",
+    "division": "plain",
+    "charge": "crown",
+    "chargeTincture": "or"
+  },
+  "history": {
+    "ru": "Северное королевство, в XVII веке ставшее великой державой Балтики. Его медные и железные рудники снабжали армию, известную подвижностью и дисциплиной.",
+    "en": "A northern kingdom that in the 17th century became the great power of the Baltic. Its copper and iron mines supplied an army known for mobility and discipline."
+  },
+  "bonuses": [
+    {
+      "id": "brigades",
+      "name": {
+        "ru": "Бригады",
+        "en": "Brigades"
+      },
+      "text": {
+        "ru": "Бригады: соседние свои отряды дают +10% вместо +5%.",
+        "en": "Brigades: adjacent friendly units give +10% instead of +5%."
+      },
+      "effects": [
+        {
+          "k": "rule",
+          "id": "brigades"
+        }
+      ]
+    },
+    {
+      "id": "faluCopper",
+      "name": {
+        "ru": "Медь Фалуна",
+        "en": "Falun Copper"
+      },
+      "text": {
+        "ru": "+10% золота. +20% железа.",
+        "en": "+10% gold. +20% iron."
+      },
+      "effects": [
+        {
+          "k": "yield",
+          "res": "gold",
+          "pct": 10
+        },
+        {
+          "k": "yield",
+          "res": "iron",
+          "pct": 20
+        }
+      ]
+    }
+  ],
+  "penalty": {
+    "id": "smallEconomy",
+    "name": {
+      "ru": "Малая экономика",
+      "en": "Small Economy"
+    },
+    "text": {
+      "ru": "−10% производства.",
+      "en": "−10% production."
+    },
+    "effects": [
+      {
+        "k": "yield",
+        "res": "production",
+        "pct": -10
+      }
+    ]
+  },
+  "uniqueUnit": {
+    "id": "regimentalGun",
+    "name": {
+      "ru": "Полковая пушка",
+      "en": "Regimental Gun"
+    },
+    "text": {
+      "ru": "Лёгкое орудие: стреляет после марша, но слабее бомбарды.",
+      "en": "A light gun that fires after marching, but is weaker than a bombard."
+    },
+    "replaces": "bombard",
+    "stats": {
+      "attack": 33,
+      "defense": 6,
+      "hp": 100,
+      "moves": 2,
+      "range": 2,
+      "vision": 1,
+      "cost": 120,
+      "upkeep": 2
+    },
+    "abilities": ["vsCity", "mobileGuns"]
+  },
+  "uniqueBuilding": {
+    "id": "copperMine",
+    "name": {
+      "ru": "Медный рудник",
+      "en": "Copper Mine"
+    },
+    "text": {
+      "ru": "Производство, железо и камень.",
+      "en": "Production, iron and stone."
+    },
+    "replaces": "workshop",
+    "cost": 50,
+    "effects": [
+      {
+        "k": "flat",
+        "res": "production",
+        "n": 1
+      },
+      {
+        "k": "flat",
+        "res": "iron",
+        "n": 1
+      },
+      {
+        "k": "flat",
+        "res": "stone",
+        "n": 1
+      }
+    ]
+  },
+  "leaders": [
+    {
+      "id": "gustavusAdolphus",
+      "name": {
+        "ru": "Густав II Адольф",
+        "en": "Gustavus Adolphus"
+      },
+      "years": {
+        "ru": "1594–1632, король с 1611",
+        "en": "1594–1632, king from 1611"
+      },
+      "title": {
+        "ru": "Король Швеции",
+        "en": "King of Sweden"
+      },
+      "archetypes": ["conqueror"],
+      "peak": [5, 5],
+      "difficulty": 3,
+      "history": {
+        "ru": "Реформировал армию: лёгкие полковые пушки, подвижные бригады и снабжение. Победил при Брейтенфельде (1631) и погиб в битве при Лютцене (1632).",
+        "en": "He reformed the army with light regimental guns, mobile brigades and supply. He won at Breitenfeld (1631) and fell at Lützen (1632)."
+      },
+      "bonus": {
+        "id": "lionOfNorth",
+        "name": {
+          "ru": "Северный лев",
+          "en": "Lion of the North"
+        },
+        "text": {
+          "ru": "Все отряды на 1% сильнее. Осадные машины: движение +1. +10% еды (эпохи I–II).",
+          "en": "All units 1% stronger. Siege engines: +1 movement. +10% food (eras I–II)."
+        },
+        "effects": [
+          {
+            "k": "combat",
+            "vs": "all",
+            "pct": 1
+          },
+          {
+            "k": "moves",
+            "who": "siege",
+            "add": 1
+          },
+          {
+            "k": "yield",
+            "res": "food",
+            "pct": 10,
+            "eras": [1, 2]
+          }
+        ]
+      },
+      "edict": {
+        "id": "swedishBrigade",
+        "name": {
+          "ru": "Шведская бригада",
+          "en": "Swedish Brigade"
+        },
+        "text": {
+          "ru": "Все отряды восстанавливают здоровье. На 5 ходов: все отряды на 10% сильнее.",
+          "en": "All units heal. For 5 turns: all units 10% stronger."
+        },
+        "cooldown": 12,
+        "duration": 5,
+        "effects": [
+          {
+            "k": "combat",
+            "vs": "all",
+            "pct": 10
+          }
+        ],
+        "instant": ["instantHeal"]
+      },
+      "goodAgainst": {
+        "ru": "Медленных армий: полковые пушки и бригады бьют на марше.",
+        "en": "Slow armies: regimental guns and brigades strike on the march."
+      },
+      "weakAgainst": {
+        "ru": "Затяжной экономической гонки: хозяйство мало.",
+        "en": "A long economic race: the economy is small."
+      }
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "$schema": "./civ.schema.json",
+  "id": "persia",
+  "name": {
+    "ru": "Персия",
+    "en": "Persia"
+  },
+  "color": "#b8860b",
+  "arms": {
+    "field": "or",
+    "second": "azure",
+    "division": "bend",
+    "charge": "crown",
+    "chargeTincture": "azure"
+  },
+  "history": {
+    "ru": "Держава Ахеменидов — первая империя, объединившая земли от Эгейского моря до Инда. Её связывала Царская дорога, а областями правили наместники-сатрапы.",
+    "en": "The Achaemenid Empire was the first to unite the lands from the Aegean to the Indus. The Royal Road bound it together, and satraps governed its provinces."
+  },
+  "bonuses": [
+    {
+      "id": "royalRoad",
+      "name": {
+        "ru": "Царская дорога",
+        "en": "Royal Road"
+      },
+      "text": {
+        "ru": "Царская дорога: столица и наместничества соединены, бунты гаснут вдвое быстрее.",
+        "en": "Royal Road: the capital and provinces are linked; unrest dies down twice as fast."
+      },
+      "effects": [
+        {
+          "k": "rule",
+          "id": "royalRoad"
+        }
+      ]
+    },
+    {
+      "id": "satrapies",
+      "name": {
+        "ru": "Сатрапии",
+        "en": "Satrapies"
+      },
+      "text": {
+        "ru": "+1 наместник: дальние города управляются без штрафа.",
+        "en": "+1 governor: distant cities are run without penalty."
+      },
+      "effects": [
+        {
+          "k": "rule",
+          "id": "governors"
+        }
+      ]
+    }
+  ],
+  "penalty": {
+    "id": "weakLevy",
+    "name": {
+      "ru": "Слабое начальное войско",
+      "en": "Weak Early Levy"
+    },
+    "text": {
+      "ru": "Все отряды на 10% слабее (эпохи I–III).",
+      "en": "All units 10% weaker (eras I–III)."
+    },
+    "effects": [
+      {
+        "k": "combat",
+        "vs": "all",
+        "pct": -10,
+        "eras": [1, 3]
+      }
+    ]
+  },
+  "uniqueUnit": {
+    "id": "immortal",
+    "name": {
+      "ru": "Бессмертный",
+      "en": "Immortal"
+    },
+    "text": {
+      "ru": "Гвардеец с луком и копьём: крепче лучника, но дороже.",
+      "en": "A guardsman with bow and spear: sturdier than a bowman, but more expensive."
+    },
+    "replaces": "compositeArcher",
+    "stats": {
+      "attack": 9,
+      "defense": 7,
+      "hp": 100,
+      "moves": 2,
+      "range": 2,
+      "vision": 2,
+      "cost": 60,
+      "upkeep": 1
+    },
+    "abilities": []
+  },
+  "uniqueBuilding": {
+    "id": "pairidaeza",
+    "name": {
+      "ru": "Сад-пайридаэза",
+      "en": "Paradise Garden"
+    },
+    "text": {
+      "ru": "Сад с каналами: еда, стабильность и культура.",
+      "en": "A garden with channels: food, stability and culture."
+    },
+    "replaces": "aqueduct",
+    "cost": 80,
+    "effects": [
+      {
+        "k": "flat",
+        "res": "food",
+        "n": 1
+      },
+      {
+        "k": "stability",
+        "n": 1
+      },
+      {
+        "k": "flat",
+        "res": "culture",
+        "n": 1
+      }
+    ]
+  },
+  "leaders": [
+    {
+      "id": "cyrus",
+      "name": {
+        "ru": "Кир II Великий",
+        "en": "Cyrus the Great"
+      },
+      "years": {
+        "ru": "ок. 600–530 до н. э.",
+        "en": "c. 600–530 BC"
+      },
+      "title": {
+        "ru": "Царь царей",
+        "en": "King of Kings"
+      },
+      "archetypes": ["diplomat", "builder"],
+      "peak": [2, 2],
+      "difficulty": 1,
+      "history": {
+        "ru": "Основатель державы Ахеменидов. Взяв Вавилон в 539 году до н. э., оставил местные обычаи и разрешил изгнанникам вернуться на родину — об этом рассказывает «Цилиндр Кира».",
+        "en": "Founder of the Achaemenid Empire. After taking Babylon in 539 BC he kept local customs and allowed exiles to return home, as the Cyrus Cylinder records."
+      },
+      "bonus": {
+        "id": "tolerance",
+        "name": {
+          "ru": "Терпимость",
+          "en": "Tolerance"
+        },
+        "text": {
+          "ru": "+6% культуры. Покорённые города не бунтуют, мятежники слабее.",
+          "en": "+6% culture. Conquered cities do not revolt; rebels are weaker."
+        },
+        "effects": [
+          {
+            "k": "yield",
+            "res": "culture",
+            "pct": 6
+          },
+          {
+            "k": "rule",
+            "id": "tolerance"
+          }
+        ]
+      },
+      "edict": {
+        "id": "cyrusCylinder",
+        "name": {
+          "ru": "Цилиндр Кира",
+          "en": "Cyrus Cylinder"
+        },
+        "text": {
+          "ru": "Отношения со всеми соседями улучшаются. На 5 ходов: стабильность городов +2.",
+          "en": "Relations with all neighbours improve. For 5 turns: +2 city stability."
+        },
+        "cooldown": 12,
+        "duration": 5,
+        "effects": [
+          {
+            "k": "stability",
+            "add": 2
+          }
+        ],
+        "instant": ["instantRelations"]
+      },
+      "goodAgainst": {
+        "ru": "Держав, воюющих на измор: покорённые города Персии не бунтуют.",
+        "en": "Attrition warfare: conquered Persian cities do not revolt."
+      },
+      "weakAgainst": {
+        "ru": "Ранней агрессии — войско в первые эпохи слабое.",
+        "en": "Early aggression: the army is weak in the first eras."
+      }
+    }
+  ]
+}

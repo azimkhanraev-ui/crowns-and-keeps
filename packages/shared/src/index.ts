@@ -32,3 +32,4 @@ export * from './data/buildings';
 export * from './data/civRegistry';
 export * from './data/civValidate';
 export * from './core/migrate';
+export * from './data/describe';

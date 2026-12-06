@@ -1,0 +1,228 @@
+{
+  "$schema": "./civ.schema.json",
+  "id": "japan",
+  "name": {
+    "ru": "Япония",
+    "en": "Japan"
+  },
+  "color": "#ad1457",
+  "arms": {
+    "field": "argent",
+    "second": "gules",
+    "division": "plain",
+    "charge": "roundel",
+    "chargeTincture": "gules"
+  },
+  "history": {
+    "ru": "Островное государство, в XVI веке пережившее эпоху войн между княжествами. Её объединители опирались на огнестрельное оружие, каменные замки и свободную торговлю.",
+    "en": "An island realm that in the 16th century went through an age of wars between domains. Its unifiers relied on firearms, stone castles and free trade."
+  },
+  "bonuses": [
+    {
+      "id": "castleTowns",
+      "name": {
+        "ru": "Замковые города",
+        "en": "Castle Towns"
+      },
+      "text": {
+        "ru": "Города с замком дают отряд ополчения раз в 15 ходов. Все отряды на 5% сильнее в обороне.",
+        "en": "Cities with a castle raise a militia unit every 15 turns. All units 5% stronger in defence."
+      },
+      "effects": [
+        {
+          "k": "rule",
+          "id": "castleTowns"
+        },
+        {
+          "k": "combat",
+          "vs": "all",
+          "pct": 5,
+          "mode": "defense"
+        }
+      ]
+    },
+    {
+      "id": "freeMarkets",
+      "name": {
+        "ru": "Свободные рынки",
+        "en": "Free Markets"
+      },
+      "text": {
+        "ru": "Свободные рынки: торговые пути внутри державы дают +1 золота. +5% золота.",
+        "en": "Free markets: domestic trade routes give +1 gold. +5% gold."
+      },
+      "effects": [
+        {
+          "k": "rule",
+          "id": "freeMarkets"
+        },
+        {
+          "k": "yield",
+          "res": "gold",
+          "pct": 5
+        }
+      ]
+    }
+  ],
+  "penalty": {
+    "id": "weakNavy",
+    "name": {
+      "ru": "Слабый флот",
+      "en": "Weak Navy"
+    },
+    "text": {
+      "ru": "Корабли на 30% слабее. Корабли на 30% дороже.",
+      "en": "Ships 30% weaker. Ships cost 30% more."
+    },
+    "effects": [
+      {
+        "k": "combat",
+        "vs": "naval",
+        "pct": -30
+      },
+      {
+        "k": "cost",
+        "what": "naval",
+        "pct": 30
+      }
+    ]
+  },
+  "uniqueUnit": {
+    "id": "teppoAshigaru",
+    "name": {
+      "ru": "Асигару с теппо",
+      "en": "Teppō Ashigaru"
+    },
+    "text": {
+      "ru": "Стрелки с аркебузами: бьют сильнее, но уязвимы вблизи.",
+      "en": "Arquebus infantry: hit harder but are vulnerable up close."
+    },
+    "replaces": "arquebusier",
+    "stats": {
+      "attack": 26,
+      "defense": 14,
+      "hp": 100,
+      "moves": 2,
+      "range": 2,
+      "vision": 2,
+      "cost": 120,
+      "upkeep": 2
+    },
+    "abilities": []
+  },
+  "uniqueBuilding": {
+    "id": "hirajiro",
+    "name": {
+      "ru": "Равнинный замок",
+      "en": "Flatland Castle"
+    },
+    "text": {
+      "ru": "Замок-резиденция: меньше защиты, но производство.",
+      "en": "A residence castle: less defence, but production."
+    },
+    "replaces": "castle",
+    "cost": 150,
+    "effects": [
+      {
+        "k": "defense",
+        "n": 12
+      },
+      {
+        "k": "stability",
+        "n": 1
+      },
+      {
+        "k": "flat",
+        "res": "production",
+        "n": 1
+      }
+    ]
+  },
+  "leaders": [
+    {
+      "id": "nobunaga",
+      "name": {
+        "ru": "Ода Нобунага",
+        "en": "Oda Nobunaga"
+      },
+      "years": {
+        "ru": "1534–1582",
+        "en": "1534–1582"
+      },
+      "title": {
+        "ru": "Даймё, объединитель Японии",
+        "en": "Daimyō, unifier of Japan"
+      },
+      "archetypes": ["conqueror"],
+      "peak": [5, 5],
+      "difficulty": 2,
+      "history": {
+        "ru": "Начал объединение Японии. Широко вооружал войска аркебузами — их залпы решили битву при Нагасино (1575), построил замок Адзути и отменил торговые пошлины гильдий.",
+        "en": "He began the unification of Japan, armed his troops widely with arquebuses — their volleys decided the Battle of Nagashino (1575) — built Azuchi Castle and abolished guild trade monopolies."
+      },
+      "bonus": {
+        "id": "unifier",
+        "name": {
+          "ru": "Объединитель",
+          "en": "Unifier"
+        },
+        "text": {
+          "ru": "Стрелки на 28% сильнее. +10% золота. Стабильность городов +1 (эпохи III–V). +10% производства (эпохи I–II).",
+          "en": "Ranged units 28% stronger. +10% gold. +1 city stability (eras III–V). +10% production (eras I–II)."
+        },
+        "effects": [
+          {
+            "k": "combat",
+            "vs": "ranged",
+            "pct": 28
+          },
+          {
+            "k": "yield",
+            "res": "gold",
+            "pct": 10
+          },
+          {
+            "k": "stability",
+            "add": 1,
+            "eras": [3, 5]
+          },
+          {
+            "k": "yield",
+            "res": "production",
+            "pct": 10,
+            "eras": [1, 2]
+          }
+        ]
+      },
+      "edict": {
+        "id": "nagashinoVolley",
+        "name": {
+          "ru": "Залп у Нагасино",
+          "en": "Volley at Nagashino"
+        },
+        "text": {
+          "ru": "На 4 ходов: стрелки на 30% сильнее.",
+          "en": "For 4 turns: ranged units 30% stronger."
+        },
+        "cooldown": 10,
+        "duration": 4,
+        "effects": [
+          {
+            "k": "combat",
+            "vs": "ranged",
+            "pct": 30
+          }
+        ],
+        "instant": []
+      },
+      "goodAgainst": {
+        "ru": "Конных армий: залпы стрелков и замки держат удар.",
+        "en": "Cavalry armies: volleys and castles hold the line."
+      },
+      "weakAgainst": {
+        "ru": "Морских держав: флот слаб и дорог.",
+        "en": "Sea powers: the fleet is weak and costly."
+      }
+    }
+  ]
+}

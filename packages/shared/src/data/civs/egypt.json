@@ -1,0 +1,204 @@
+{
+  "$schema": "./civ.schema.json",
+  "id": "egypt",
+  "name": {
+    "ru": "Египет",
+    "en": "Egypt"
+  },
+  "color": "#c9a227",
+  "arms": {
+    "field": "or",
+    "second": "azure",
+    "division": "perFess",
+    "charge": "sun",
+    "chargeTincture": "gules"
+  },
+  "history": {
+    "ru": "Одно из первых государств мира, выросшее в долине Нила. Ежегодные разливы реки кормили страну, а храмы и пирамиды строились веками.",
+    "en": "One of the world’s first states, grown in the Nile valley. The yearly floods fed the land, and temples and pyramids were built over centuries."
+  },
+  "bonuses": [
+    {
+      "id": "giftOfNile",
+      "name": {
+        "ru": "Дар Нила",
+        "en": "Gift of the Nile"
+      },
+      "text": {
+        "ru": "Разливы рек: клетки у реки дают +1 еды. +5% еды.",
+        "en": "River floods: river tiles give +1 food. +5% food."
+      },
+      "effects": [
+        {
+          "k": "rule",
+          "id": "riverFloods"
+        },
+        {
+          "k": "yield",
+          "res": "food",
+          "pct": 5
+        }
+      ]
+    },
+    {
+      "id": "pyramidBuilders",
+      "name": {
+        "ru": "Строители пирамид",
+        "en": "Pyramid Builders"
+      },
+      "text": {
+        "ru": "Чудеса света на 25% дешевле. Чудо, строящееся в столице, приносит +2 культуры за ход.",
+        "en": "Wonders cost 25% less. A wonder under construction in the capital gives +2 culture per turn."
+      },
+      "effects": [
+        {
+          "k": "cost",
+          "what": "wonders",
+          "pct": -25
+        },
+        {
+          "k": "rule",
+          "id": "monumentalBuilders"
+        }
+      ]
+    }
+  ],
+  "penalty": {
+    "id": "slowExpansion",
+    "name": {
+      "ru": "Медленное расширение",
+      "en": "Slow Expansion"
+    },
+    "text": {
+      "ru": "Поселенцы на 30% дороже.",
+      "en": "Settlers cost 30% more."
+    },
+    "effects": [
+      {
+        "k": "cost",
+        "what": "settlers",
+        "pct": 30
+      }
+    ]
+  },
+  "uniqueUnit": {
+    "id": "warChariot",
+    "name": {
+      "ru": "Боевая колесница",
+      "en": "War Chariot"
+    },
+    "text": {
+      "ru": "Сильнее обычной колесницы, но дороже.",
+      "en": "Stronger than a common chariot, but more expensive."
+    },
+    "replaces": "chariot",
+    "stats": {
+      "attack": 9,
+      "defense": 4,
+      "hp": 100,
+      "moves": 3,
+      "range": 0,
+      "vision": 2,
+      "cost": 45,
+      "upkeep": 1
+    },
+    "abilities": []
+  },
+  "uniqueBuilding": {
+    "id": "obelisk",
+    "name": {
+      "ru": "Обелиск",
+      "en": "Obelisk"
+    },
+    "text": {
+      "ru": "Памятник фараону: больше культуры, но без влияния.",
+      "en": "A monument to the pharaoh: more culture, but no influence."
+    },
+    "replaces": "monument",
+    "cost": 35,
+    "effects": [
+      {
+        "k": "flat",
+        "res": "culture",
+        "n": 3
+      }
+    ]
+  },
+  "leaders": [
+    {
+      "id": "ramesses",
+      "name": {
+        "ru": "Рамсес II",
+        "en": "Ramesses II"
+      },
+      "years": {
+        "ru": "ок. 1303–1213 до н. э., правил с 1279",
+        "en": "c. 1303–1213 BC, reigned from 1279"
+      },
+      "title": {
+        "ru": "Фараон",
+        "en": "Pharaoh"
+      },
+      "archetypes": ["builder"],
+      "peak": [1, 1],
+      "difficulty": 1,
+      "history": {
+        "ru": "Правил около 66 лет. Построил храмы в Абу-Симбеле и Рамессеум, после битвы при Кадеше заключил с хеттами один из древнейших известных мирных договоров.",
+        "en": "He reigned for about 66 years, built the temples of Abu Simbel and the Ramesseum, and after the Battle of Kadesh concluded one of the oldest known peace treaties, with the Hittites."
+      },
+      "bonus": {
+        "id": "abuSimbel",
+        "name": {
+          "ru": "Абу-Симбел",
+          "en": "Abu Simbel"
+        },
+        "text": {
+          "ru": "+4% культуры. +10% производства (эпохи I–II).",
+          "en": "+4% culture. +10% production (eras I–II)."
+        },
+        "effects": [
+          {
+            "k": "yield",
+            "res": "culture",
+            "pct": 4
+          },
+          {
+            "k": "yield",
+            "res": "production",
+            "pct": 10,
+            "eras": [1, 2]
+          }
+        ]
+      },
+      "edict": {
+        "id": "greatWorks",
+        "name": {
+          "ru": "Великая стройка",
+          "en": "Great Works"
+        },
+        "text": {
+          "ru": "На 5 ходов: чудеса света на 50% дешевле.",
+          "en": "For 5 turns: wonders cost 50% less."
+        },
+        "cooldown": 12,
+        "duration": 5,
+        "effects": [
+          {
+            "k": "cost",
+            "what": "wonders",
+            "pct": -50
+          }
+        ],
+        "instant": []
+      },
+      "goodAgainst": {
+        "ru": "Других строителей: Египет первым забирает древние чудеса.",
+        "en": "Other builders: Egypt claims the ancient wonders first."
+      },
+      "weakAgainst": {
+        "ru": "Быстрых завоевателей: расширение медленное, армия скромная.",
+        "en": "Fast conquerors: expansion is slow and the army modest."
+      }
+    }
+  ]
+}

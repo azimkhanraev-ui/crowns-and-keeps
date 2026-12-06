@@ -1,0 +1,208 @@
+{
+  "$schema": "./civ.schema.json",
+  "id": "ottomans",
+  "name": {
+    "ru": "Османская империя",
+    "en": "Ottoman Empire"
+  },
+  "color": "#c62828",
+  "arms": {
+    "field": "gules",
+    "second": "argent",
+    "division": "plain",
+    "charge": "crescent",
+    "chargeTincture": "argent"
+  },
+  "history": {
+    "ru": "Государство, выросшее из небольшого бейлика в Анатолии на рубеже XIII–XIV веков и в 1453 году сделавшее столицей Константинополь. Славилось артиллерией и корпусом янычар.",
+    "en": "A state that grew from a small Anatolian beylik around 1300 and in 1453 made Constantinople its capital. It was renowned for its artillery and the Janissary corps."
+  },
+  "bonuses": [
+    {
+      "id": "greatGuns",
+      "name": {
+        "ru": "Порох и бомбарды",
+        "en": "Powder and Bombards"
+      },
+      "text": {
+        "ru": "Осадные машины на 20% сильнее. Осада города длится на 1 ход меньше.",
+        "en": "Siege engines 20% stronger. Sieges last one turn less."
+      },
+      "effects": [
+        {
+          "k": "combat",
+          "vs": "siege",
+          "pct": 20
+        },
+        {
+          "k": "rule",
+          "id": "siegeMasters"
+        }
+      ]
+    },
+    {
+      "id": "sultanTreasury",
+      "name": {
+        "ru": "Султанская казна",
+        "en": "Sultan's Treasury"
+      },
+      "text": {
+        "ru": "+10% золота. +10% дохода от торговли.",
+        "en": "+10% gold. +10% trade income."
+      },
+      "effects": [
+        {
+          "k": "yield",
+          "res": "gold",
+          "pct": 10
+        },
+        {
+          "k": "trade",
+          "pct": 10
+        }
+      ]
+    }
+  ],
+  "penalty": {
+    "id": "limitsOfGrowth",
+    "name": {
+      "ru": "Предел роста",
+      "en": "Limits of Growth"
+    },
+    "text": {
+      "ru": "Стабильность городов −1.",
+      "en": "−1 city stability."
+    },
+    "effects": [
+      {
+        "k": "stability",
+        "add": -1
+      }
+    ]
+  },
+  "uniqueUnit": {
+    "id": "janissary",
+    "name": {
+      "ru": "Янычар",
+      "en": "Janissary"
+    },
+    "text": {
+      "ru": "Гвардейская пехота: сильнее мушкетёра в атаке, но дороже в найме и содержании.",
+      "en": "Guard infantry: stronger than a Musketeer in attack, but costlier to raise and keep."
+    },
+    "replaces": "musketeer",
+    "stats": {
+      "attack": 28,
+      "defense": 24,
+      "hp": 100,
+      "moves": 2,
+      "range": 0,
+      "vision": 2,
+      "cost": 130,
+      "upkeep": 3
+    },
+    "abilities": []
+  },
+  "uniqueBuilding": {
+    "id": "tophane",
+    "name": {
+      "ru": "Топхане",
+      "en": "Tophane"
+    },
+    "text": {
+      "ru": "Пушечный двор: производство и быстрая постройка осадных машин.",
+      "en": "A cannon foundry: production and faster siege engines."
+    },
+    "replaces": "forge",
+    "cost": 100,
+    "effects": [
+      {
+        "k": "flat",
+        "res": "production",
+        "n": 2
+      },
+      {
+        "k": "train",
+        "who": "siege",
+        "pct": 30
+      }
+    ]
+  },
+  "leaders": [
+    {
+      "id": "mehmed2",
+      "name": {
+        "ru": "Мехмед II",
+        "en": "Mehmed II"
+      },
+      "years": {
+        "ru": "1432–1481",
+        "en": "1432–1481"
+      },
+      "title": {
+        "ru": "Султан",
+        "en": "Sultan"
+      },
+      "archetypes": ["conqueror"],
+      "peak": [5, 5],
+      "difficulty": 2,
+      "history": {
+        "ru": "В 1453 году взял Константинополь, применив огромные бомбарды, и сделал его столицей. Покровительствовал учёным и художникам, восстанавливал город.",
+        "en": "In 1453 he took Constantinople with huge bombards and made it his capital. He patronised scholars and artists and rebuilt the city."
+      },
+      "bonus": {
+        "id": "conquerorOfCities",
+        "name": {
+          "ru": "Покоритель городов",
+          "en": "Taker of Cities"
+        },
+        "text": {
+          "ru": "Все отряды на 9% сильнее. +10% производства (эпохи I–II).",
+          "en": "All units 9% stronger. +10% production (eras I–II)."
+        },
+        "effects": [
+          {
+            "k": "combat",
+            "vs": "all",
+            "pct": 9
+          },
+          {
+            "k": "yield",
+            "res": "production",
+            "pct": 10,
+            "eras": [1, 2]
+          }
+        ]
+      },
+      "edict": {
+        "id": "greatBombard",
+        "name": {
+          "ru": "Великая бомбарда",
+          "en": "Great Bombard"
+        },
+        "text": {
+          "ru": "На 5 ходов: осадные машины на 30% сильнее.",
+          "en": "For 5 turns: siege engines 30% stronger."
+        },
+        "cooldown": 10,
+        "duration": 5,
+        "effects": [
+          {
+            "k": "combat",
+            "vs": "siege",
+            "pct": 30
+          }
+        ],
+        "instant": []
+      },
+      "goodAgainst": {
+        "ru": "Крепостей прошлых эпох: бомбарды и топхане ломают стены.",
+        "en": "Fortresses of earlier eras: bombards and the tophane break walls."
+      },
+      "weakAgainst": {
+        "ru": "Бастионных крепостей и держав, давящих на стабильность.",
+        "en": "Star forts and empires that press on stability."
+      }
+    }
+  ]
+}

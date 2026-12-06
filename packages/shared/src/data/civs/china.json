@@ -1,0 +1,220 @@
+{
+  "$schema": "./civ.schema.json",
+  "id": "china",
+  "name": {
+    "ru": "Китай",
+    "en": "China"
+  },
+  "color": "#2b2b2b",
+  "arms": {
+    "field": "sable",
+    "second": "or",
+    "division": "plain",
+    "charge": "tower",
+    "chargeTincture": "or"
+  },
+  "history": {
+    "ru": "В 221 году до н. э. царство Цинь объединило Китай. Единые законы, письмо, деньги и меры стали основой государства на следующие две тысячи лет.",
+    "en": "In 221 BC the state of Qin unified China. Common laws, script, coinage and measures became the foundation of the state for the next two thousand years."
+  },
+  "bonuses": [
+    {
+      "id": "standards",
+      "name": {
+        "ru": "Единые стандарты",
+        "en": "Common Standards"
+      },
+      "text": {
+        "ru": "Единые меры: здание, уже построенное в другом городе, строится на 20% быстрее. +5% производства.",
+        "en": "Common standards: a building already built in another city is built 20% faster. +5% production."
+      },
+      "effects": [
+        {
+          "k": "rule",
+          "id": "standardization"
+        },
+        {
+          "k": "yield",
+          "res": "production",
+          "pct": 5
+        }
+      ]
+    },
+    {
+      "id": "walls",
+      "name": {
+        "ru": "Пограничные стены",
+        "en": "Frontier Walls"
+      },
+      "text": {
+        "ru": "Стены на 50% дешевле. Все отряды на 5% сильнее в обороне.",
+        "en": "Walls cost 50% less. All units 5% stronger in defence."
+      },
+      "effects": [
+        {
+          "k": "cost",
+          "what": "walls",
+          "pct": -50
+        },
+        {
+          "k": "combat",
+          "vs": "all",
+          "pct": 5,
+          "mode": "defense"
+        }
+      ]
+    }
+  ],
+  "penalty": {
+    "id": "costlyState",
+    "name": {
+      "ru": "Дорогое государство",
+      "en": "Costly State"
+    },
+    "text": {
+      "ru": "Содержание армии на 20% дороже. Содержание зданий на 20% дороже.",
+      "en": "Army upkeep +20%. Building upkeep +20%."
+    },
+    "effects": [
+      {
+        "k": "upkeep",
+        "what": "units",
+        "pct": 20
+      },
+      {
+        "k": "upkeep",
+        "what": "buildings",
+        "pct": 20
+      }
+    ]
+  },
+  "uniqueUnit": {
+    "id": "qinCrossbowman",
+    "name": {
+      "ru": "Арбалетчик Цинь",
+      "en": "Qin Crossbowman"
+    },
+    "text": {
+      "ru": "Стрелок с ранним арбалетом: бьёт сильнее, но дороже.",
+      "en": "A shooter with an early crossbow: hits harder, but costs more."
+    },
+    "replaces": "compositeArcher",
+    "stats": {
+      "attack": 10,
+      "defense": 6,
+      "hp": 100,
+      "moves": 2,
+      "range": 2,
+      "vision": 2,
+      "cost": 60,
+      "upkeep": 1
+    },
+    "abilities": []
+  },
+  "uniqueBuilding": {
+    "id": "stateWorkshops",
+    "name": {
+      "ru": "Казённые мастерские",
+      "en": "State Workshops"
+    },
+    "text": {
+      "ru": "Производство вместо части торговли.",
+      "en": "Production in place of some trade."
+    },
+    "replaces": "market",
+    "cost": 75,
+    "effects": [
+      {
+        "k": "flat",
+        "res": "production",
+        "n": 2
+      },
+      {
+        "k": "flat",
+        "res": "gold",
+        "n": 1
+      }
+    ]
+  },
+  "leaders": [
+    {
+      "id": "qinShiHuang",
+      "name": {
+        "ru": "Цинь Шихуанди",
+        "en": "Qin Shi Huang"
+      },
+      "years": {
+        "ru": "259–210 до н. э.",
+        "en": "259–210 BC"
+      },
+      "title": {
+        "ru": "Первый император Китая",
+        "en": "First Emperor of China"
+      },
+      "archetypes": ["builder"],
+      "peak": [2, 2],
+      "difficulty": 2,
+      "history": {
+        "ru": "Объединил китайские царства и принял титул императора. Ввёл единые письмо, монету, меры и ширину колеи, соединил пограничные стены; его гробницу охраняет терракотовая армия.",
+        "en": "He unified the Chinese states and took the title of emperor, standardised script, coinage, measures and axle widths, and joined the frontier walls; his tomb is guarded by the Terracotta Army."
+      },
+      "bonus": {
+        "id": "oneEmpire",
+        "name": {
+          "ru": "Единая империя",
+          "en": "One Empire"
+        },
+        "text": {
+          "ru": "+6% производства. Стабильность городов +1 (эпохи I–II).",
+          "en": "+6% production. +1 city stability (eras I–II)."
+        },
+        "effects": [
+          {
+            "k": "yield",
+            "res": "production",
+            "pct": 6
+          },
+          {
+            "k": "stability",
+            "add": 1,
+            "eras": [1, 2]
+          }
+        ]
+      },
+      "edict": {
+        "id": "commonMeasures",
+        "name": {
+          "ru": "Единые меры и письмо",
+          "en": "Common Measures and Script"
+        },
+        "text": {
+          "ru": "На 4 ходов: +20% производства, +10% науки.",
+          "en": "For 4 turns: +20% production, +10% science."
+        },
+        "cooldown": 12,
+        "duration": 4,
+        "effects": [
+          {
+            "k": "yield",
+            "res": "production",
+            "pct": 20
+          },
+          {
+            "k": "yield",
+            "res": "science",
+            "pct": 10
+          }
+        ],
+        "instant": []
+      },
+      "goodAgainst": {
+        "ru": "Набегов и осад: стены дёшевы, оборона крепка.",
+        "en": "Raids and sieges: walls are cheap and the defence firm."
+      },
+      "weakAgainst": {
+        "ru": "Долгих войн: содержание армии и зданий дорого.",
+        "en": "Long wars: the army and buildings are costly to keep."
+      }
+    }
+  ]
+}

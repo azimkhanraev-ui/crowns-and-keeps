@@ -1,0 +1,205 @@
+{
+  "$schema": "./civ.schema.json",
+  "id": "prussia",
+  "name": {
+    "ru": "Пруссия",
+    "en": "Prussia"
+  },
+  "color": "#455a64",
+  "arms": {
+    "field": "argent",
+    "second": "sable",
+    "division": "plain",
+    "charge": "crossPattee",
+    "chargeTincture": "sable"
+  },
+  "history": {
+    "ru": "Королевство Гогенцоллернов, ставшее в XVIII веке одной из великих держав Европы благодаря выученной армии и строгому управлению.",
+    "en": "The Hohenzollern kingdom that in the 18th century became one of Europe’s great powers thanks to a well-drilled army and strict administration."
+  },
+  "bonuses": [
+    {
+      "id": "drill",
+      "name": {
+        "ru": "Муштра",
+        "en": "Drill"
+      },
+      "text": {
+        "ru": "Муштра: пехота получает повышения вдвое быстрее.",
+        "en": "Drill: infantry earns promotions twice as fast."
+      },
+      "effects": [
+        {
+          "k": "rule",
+          "id": "drill"
+        }
+      ]
+    },
+    {
+      "id": "enlightenedState",
+      "name": {
+        "ru": "Просвещённое государство",
+        "en": "Enlightened State"
+      },
+      "text": {
+        "ru": "+5% науки. +10% еды.",
+        "en": "+5% science. +10% food."
+      },
+      "effects": [
+        {
+          "k": "yield",
+          "res": "science",
+          "pct": 5
+        },
+        {
+          "k": "yield",
+          "res": "food",
+          "pct": 10
+        }
+      ]
+    }
+  ],
+  "penalty": {
+    "id": "costlyArmy",
+    "name": {
+      "ru": "Дорогая армия",
+      "en": "Costly Army"
+    },
+    "text": {
+      "ru": "Содержание армии на 30% дороже.",
+      "en": "Army upkeep +30%."
+    },
+    "effects": [
+      {
+        "k": "upkeep",
+        "what": "units",
+        "pct": 30
+      }
+    ]
+  },
+  "uniqueUnit": {
+    "id": "prussianGrenadier",
+    "name": {
+      "ru": "Прусский гренадер",
+      "en": "Prussian Grenadier"
+    },
+    "text": {
+      "ru": "Выученная пехота: даёт залп без ответа, но дорога в содержании.",
+      "en": "Drilled infantry that fires a volley without reply, but is costly to keep."
+    },
+    "replaces": "lineInfantry",
+    "stats": {
+      "attack": 35,
+      "defense": 34,
+      "hp": 100,
+      "moves": 2,
+      "range": 0,
+      "vision": 2,
+      "cost": 165,
+      "upkeep": 4
+    },
+    "abilities": ["volley"]
+  },
+  "uniqueBuilding": {
+    "id": "cadetCorps",
+    "name": {
+      "ru": "Кадетский корпус",
+      "en": "Cadet Corps"
+    },
+    "text": {
+      "ru": "Только опыт войск, зато больше.",
+      "en": "Troop experience only, but more of it."
+    },
+    "replaces": "militaryAcademy",
+    "cost": 210,
+    "effects": [
+      {
+        "k": "xp",
+        "who": "all",
+        "n": 30
+      }
+    ]
+  },
+  "leaders": [
+    {
+      "id": "frederick2",
+      "name": {
+        "ru": "Фридрих II Великий",
+        "en": "Frederick the Great"
+      },
+      "years": {
+        "ru": "1712–1786, король с 1740",
+        "en": "1712–1786, king from 1740"
+      },
+      "title": {
+        "ru": "Король Пруссии",
+        "en": "King of Prussia"
+      },
+      "archetypes": ["conqueror"],
+      "peak": [6, 6],
+      "difficulty": 3,
+      "history": {
+        "ru": "Полководец Семилетней войны и «просвещённый монарх»: переписывался с Вольтером, играл на флейте, поощрял осушение болот и посадки картофеля.",
+        "en": "A general of the Seven Years’ War and an “enlightened monarch”: he corresponded with Voltaire, played the flute, and promoted draining marshes and planting potatoes."
+      },
+      "bonus": {
+        "id": "philosopherKing",
+        "name": {
+          "ru": "Король-философ",
+          "en": "Philosopher King"
+        },
+        "text": {
+          "ru": "Пехота на 40% сильнее. +10% культуры. +10% производства.",
+          "en": "Infantry 40% stronger. +10% culture. +10% production."
+        },
+        "effects": [
+          {
+            "k": "combat",
+            "vs": "infantry",
+            "pct": 40
+          },
+          {
+            "k": "yield",
+            "res": "culture",
+            "pct": 10
+          },
+          {
+            "k": "yield",
+            "res": "production",
+            "pct": 10
+          }
+        ]
+      },
+      "edict": {
+        "id": "obliqueOrder",
+        "name": {
+          "ru": "Косой боевой порядок",
+          "en": "Oblique Order"
+        },
+        "text": {
+          "ru": "На 4 ходов: пехота на 25% сильнее в атаке.",
+          "en": "For 4 turns: infantry 25% stronger in attack."
+        },
+        "cooldown": 10,
+        "duration": 4,
+        "effects": [
+          {
+            "k": "combat",
+            "vs": "infantry",
+            "pct": 25,
+            "mode": "attack"
+          }
+        ],
+        "instant": []
+      },
+      "goodAgainst": {
+        "ru": "Неповоротливых армий: выученная пехота бьёт первой.",
+        "en": "Clumsy armies: drilled infantry strikes first."
+      },
+      "weakAgainst": {
+        "ru": "Долгой войны против нескольких соседей: армия дорога.",
+        "en": "A long war against several neighbours: the army is costly."
+      }
+    }
+  ]
+}

@@ -1,0 +1,342 @@
+{
+  "$schema": "./civ.schema.json",
+  "id": "timurids",
+  "name": {
+    "ru": "Империя Тимуридов",
+    "en": "Timurid Empire"
+  },
+  "color": "#1565c0",
+  "arms": {
+    "field": "azure",
+    "second": "argent",
+    "division": "chief",
+    "charge": "roundel",
+    "chargeTincture": "or"
+  },
+  "history": {
+    "ru": "Держава, основанная Амиром Темуром в Мавераннахре во второй половине XIV века. Её столица Самарканд стала одним из красивейших городов мира, а внуки основателя прославились как учёные и покровители искусств.",
+    "en": "An empire founded by Amir Timur in Transoxiana in the late 14th century. Its capital Samarkand became one of the most beautiful cities in the world, and the founder’s grandsons were famed as scholars and patrons of the arts."
+  },
+  "bonuses": [
+    {
+      "id": "mastersOfSamarkand",
+      "name": {
+        "ru": "Мастера Самарканда",
+        "en": "Masters of Samarkand"
+      },
+      "text": {
+        "ru": "«Мастера Самарканда»: захваченный город отправляет ремесленников в столицу (+золото и наука).",
+        "en": "'Masters of Samarkand': a captured city sends artisans to the capital (+gold and science)."
+      },
+      "effects": [
+        {
+          "k": "rule",
+          "id": "conqueredArtisans"
+        }
+      ]
+    },
+    {
+      "id": "siegecraft",
+      "name": {
+        "ru": "Осадное искусство",
+        "en": "Siegecraft"
+      },
+      "text": {
+        "ru": "Осада города длится на 1 ход меньше. Осадные машины на 15% сильнее.",
+        "en": "Sieges last one turn less. Siege engines 15% stronger."
+      },
+      "effects": [
+        {
+          "k": "rule",
+          "id": "siegeMasters"
+        },
+        {
+          "k": "combat",
+          "vs": "siege",
+          "pct": 15
+        }
+      ]
+    }
+  ],
+  "penalty": {
+    "id": "restlessLands",
+    "name": {
+      "ru": "Непокорные земли",
+      "en": "Restless Lands"
+    },
+    "text": {
+      "ru": "Покорённые города нестабильны вдвое дольше.",
+      "en": "Conquered cities stay unstable twice as long."
+    },
+    "effects": [
+      {
+        "k": "rule",
+        "id": "conqueredUnrest"
+      }
+    ]
+  },
+  "uniqueUnit": {
+    "id": "samarkandTrebuchet",
+    "name": {
+      "ru": "Самаркандский камнемёт",
+      "en": "Samarkand Trebuchet"
+    },
+    "text": {
+      "ru": "Тяжёлая осадная машина: бьёт сильнее требушета, но дороже.",
+      "en": "A heavy siege engine: hits harder than a trebuchet, but costs more."
+    },
+    "replaces": "trebuchet",
+    "stats": {
+      "attack": 30,
+      "defense": 5,
+      "hp": 100,
+      "moves": 1,
+      "range": 2,
+      "vision": 1,
+      "cost": 105,
+      "upkeep": 2
+    },
+    "abilities": ["vsCity"]
+  },
+  "uniqueBuilding": {
+    "id": "madrasa",
+    "name": {
+      "ru": "Медресе",
+      "en": "Madrasa"
+    },
+    "text": {
+      "ru": "Училище: наука, культура и влияние.",
+      "en": "A college: science, culture and influence."
+    },
+    "replaces": "monastery",
+    "cost": 100,
+    "effects": [
+      {
+        "k": "flat",
+        "res": "science",
+        "n": 2
+      },
+      {
+        "k": "flat",
+        "res": "culture",
+        "n": 1
+      },
+      {
+        "k": "flat",
+        "res": "influence",
+        "n": 1
+      }
+    ]
+  },
+  "leaders": [
+    {
+      "id": "amirTimur",
+      "name": {
+        "ru": "Амир Темур",
+        "en": "Amir Timur"
+      },
+      "years": {
+        "ru": "1336–1405",
+        "en": "1336–1405"
+      },
+      "title": {
+        "ru": "Эмир Турана",
+        "en": "Emir of Turan"
+      },
+      "archetypes": ["conqueror"],
+      "peak": [4, 4],
+      "difficulty": 2,
+      "history": {
+        "ru": "Создал державу от Малой Азии до Индии. Его походы были разрушительны для многих городов, а в Самарканд он собрал ремесленников, зодчих и учёных со всех покорённых земель.",
+        "en": "He built an empire from Asia Minor to India. His campaigns devastated many cities, while he gathered craftsmen, architects and scholars from every conquered land in Samarkand."
+      },
+      "bonus": {
+        "id": "timurCampaigns",
+        "name": {
+          "ru": "Походы Темура",
+          "en": "Timur's Campaigns"
+        },
+        "text": {
+          "ru": "Все отряды на 1% сильнее. Поселенцы на 25% дешевле (эпохи I–II). +10% еды (эпохи I–II).",
+          "en": "All units 1% stronger. Settlers cost 25% less (eras I–II). +10% food (eras I–II)."
+        },
+        "effects": [
+          {
+            "k": "combat",
+            "vs": "all",
+            "pct": 1
+          },
+          {
+            "k": "cost",
+            "what": "settlers",
+            "pct": -25,
+            "eras": [1, 2]
+          },
+          {
+            "k": "yield",
+            "res": "food",
+            "pct": 10,
+            "eras": [1, 2]
+          }
+        ]
+      },
+      "edict": {
+        "id": "gatherMasters",
+        "name": {
+          "ru": "Сбор мастеров",
+          "en": "Gathering of Masters"
+        },
+        "text": {
+          "ru": "На 5 ходов: +25% золота, +15% науки.",
+          "en": "For 5 turns: +25% gold, +15% science."
+        },
+        "cooldown": 12,
+        "duration": 5,
+        "effects": [
+          {
+            "k": "yield",
+            "res": "gold",
+            "pct": 25
+          },
+          {
+            "k": "yield",
+            "res": "science",
+            "pct": 15
+          }
+        ],
+        "instant": []
+      },
+      "goodAgainst": {
+        "ru": "Укреплённых городов: камнемёты и осадное искусство берут стены быстрее.",
+        "en": "Fortified cities: trebuchets and siegecraft take walls faster."
+      },
+      "weakAgainst": {
+        "ru": "Дипломатов и культуры: покорённые города долго нестабильны.",
+        "en": "Diplomats and culture: conquered cities stay restless for long."
+      }
+    },
+    {
+      "id": "ulughBeg",
+      "name": {
+        "ru": "Мирзо Улугбек",
+        "en": "Ulugh Beg"
+      },
+      "years": {
+        "ru": "1394–1449, правитель Самарканда с 1409",
+        "en": "1394–1449, ruler of Samarkand from 1409"
+      },
+      "title": {
+        "ru": "Правитель Мавераннахра, астроном",
+        "en": "Ruler of Transoxiana, astronomer"
+      },
+      "archetypes": ["scholar"],
+      "peak": [4, 4],
+      "difficulty": 2,
+      "history": {
+        "ru": "Внук Темура, построивший в Самарканде медресе и одну из крупнейших обсерваторий Средневековья. Его звёздный каталог содержит около тысячи звёзд и оставался самым точным на протяжении двух столетий.",
+        "en": "Timur’s grandson, who built a madrasa and one of the largest observatories of the Middle Ages in Samarkand. His star catalogue lists about a thousand stars and remained the most accurate for two centuries."
+      },
+      "bonus": {
+        "id": "starCatalogue",
+        "name": {
+          "ru": "Звёздный каталог",
+          "en": "Star Catalogue"
+        },
+        "text": {
+          "ru": "+13% науки. Поселенцы на 25% дешевле (эпохи I–II). +10% еды (эпохи I–II).",
+          "en": "+13% science. Settlers cost 25% less (eras I–II). +10% food (eras I–II)."
+        },
+        "effects": [
+          {
+            "k": "yield",
+            "res": "science",
+            "pct": 13
+          },
+          {
+            "k": "cost",
+            "what": "settlers",
+            "pct": -25,
+            "eras": [1, 2]
+          },
+          {
+            "k": "yield",
+            "res": "food",
+            "pct": 10,
+            "eras": [1, 2]
+          }
+        ]
+      },
+      "penalty": {
+        "id": "weakEarlyArmy",
+        "name": {
+          "ru": "Слабая армия в начале",
+          "en": "Weak Early Army"
+        },
+        "text": {
+          "ru": "Все отряды на 10% слабее (эпохи I–III).",
+          "en": "All units 10% weaker (eras I–III)."
+        },
+        "effects": [
+          {
+            "k": "combat",
+            "vs": "all",
+            "pct": -10,
+            "eras": [1, 3]
+          }
+        ]
+      },
+      "edict": {
+        "id": "astronomicalTables",
+        "name": {
+          "ru": "Астрономические таблицы",
+          "en": "Astronomical Tables"
+        },
+        "text": {
+          "ru": "Мгновенное озарение в текущей технологии.",
+          "en": "An instant breakthrough in the current technology."
+        },
+        "cooldown": 8,
+        "duration": 0,
+        "effects": [],
+        "instant": ["instantEureka"]
+      },
+      "uniqueBuilding": {
+        "id": "observatory",
+        "name": {
+          "ru": "Обсерватория Улугбека",
+          "en": "Ulugh Beg Observatory"
+        },
+        "text": {
+          "ru": "Университет с обсерваторией: технологии эпохи дешевле.",
+          "en": "A university with an observatory: the era’s technologies cost less."
+        },
+        "replaces": "university",
+        "cost": 140,
+        "effects": [
+          {
+            "k": "flat",
+            "res": "science",
+            "n": 3
+          },
+          {
+            "k": "cityPct",
+            "res": "science",
+            "pct": 10
+          },
+          {
+            "k": "rule",
+            "id": "astronomy"
+          }
+        ]
+      },
+      "goodAgainst": {
+        "ru": "Медленных держав: наука уходит вперёд в середине партии.",
+        "en": "Slow empires: science pulls ahead mid-game."
+      },
+      "weakAgainst": {
+        "ru": "Ранних завоевателей — армия в первые эпохи слаба.",
+        "en": "Early conquerors: the army is weak in the first eras."
+      }
+    }
+  ]
+}

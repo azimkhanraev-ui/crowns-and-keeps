@@ -1,0 +1,218 @@
+{
+  "$schema": "./civ.schema.json",
+  "id": "carthage",
+  "name": {
+    "ru": "Карфаген",
+    "en": "Carthage"
+  },
+  "color": "#6a1b9a",
+  "arms": {
+    "field": "purpure",
+    "second": "argent",
+    "division": "plain",
+    "charge": "crescent",
+    "chargeTincture": "argent"
+  },
+  "history": {
+    "ru": "Финикийская колония в Северной Африке, ставшая торговой державой Западного Средиземноморья. Её армии состояли в основном из наёмников, а флот был одним из сильнейших своего времени.",
+    "en": "A Phoenician colony in North Africa that became the trading power of the western Mediterranean. Its armies were largely mercenaries, and its fleet was among the strongest of its day."
+  },
+  "bonuses": [
+    {
+      "id": "mercenaryArmies",
+      "name": {
+        "ru": "Наёмные армии",
+        "en": "Mercenary Armies"
+      },
+      "text": {
+        "ru": "Наёмников можно нанять в любом городе. Наёмники на 30% дешевле.",
+        "en": "Mercenaries can be hired in any city. Mercenaries cost 30% less."
+      },
+      "effects": [
+        {
+          "k": "rule",
+          "id": "mercenariesAnywhere"
+        },
+        {
+          "k": "cost",
+          "what": "mercenaries",
+          "pct": -30
+        }
+      ]
+    },
+    {
+      "id": "punicTrade",
+      "name": {
+        "ru": "Пунийская торговля",
+        "en": "Punic Trade"
+      },
+      "text": {
+        "ru": "+15% дохода от торговли. Корабли на 10% сильнее.",
+        "en": "+15% trade income. Ships 10% stronger."
+      },
+      "effects": [
+        {
+          "k": "trade",
+          "pct": 15
+        },
+        {
+          "k": "combat",
+          "vs": "naval",
+          "pct": 10
+        }
+      ]
+    }
+  ],
+  "penalty": {
+    "id": "fewCitizens",
+    "name": {
+      "ru": "Малое население",
+      "en": "Few Citizens"
+    },
+    "text": {
+      "ru": "−15% еды.",
+      "en": "−15% food."
+    },
+    "effects": [
+      {
+        "k": "yield",
+        "res": "food",
+        "pct": -15
+      }
+    ]
+  },
+  "uniqueUnit": {
+    "id": "warElephant",
+    "name": {
+      "ru": "Боевой слон",
+      "en": "War Elephant"
+    },
+    "text": {
+      "ru": "Сильный и пугающий, но медленный и дорогой.",
+      "en": "Strong and fearsome, but slow and costly."
+    },
+    "replaces": "horseman",
+    "stats": {
+      "attack": 14,
+      "defense": 10,
+      "hp": 100,
+      "moves": 2,
+      "range": 0,
+      "vision": 2,
+      "cost": 75,
+      "upkeep": 2
+    },
+    "abilities": ["terror"]
+  },
+  "uniqueBuilding": {
+    "id": "cothon",
+    "name": {
+      "ru": "Котон",
+      "en": "Cothon"
+    },
+    "text": {
+      "ru": "Круглая военная гавань: золото и быстрая постройка кораблей.",
+      "en": "A circular naval harbour: gold and faster shipbuilding."
+    },
+    "replaces": "harbor",
+    "cost": 80,
+    "effects": [
+      {
+        "k": "flat",
+        "res": "gold",
+        "n": 2
+      },
+      {
+        "k": "train",
+        "who": "naval",
+        "pct": 20
+      }
+    ]
+  },
+  "leaders": [
+    {
+      "id": "hannibal",
+      "name": {
+        "ru": "Ганнибал Барка",
+        "en": "Hannibal Barca"
+      },
+      "years": {
+        "ru": "247–183/181 до н. э.",
+        "en": "247–183/181 BC"
+      },
+      "title": {
+        "ru": "Полководец и суффет Карфагена",
+        "en": "General and suffete of Carthage"
+      },
+      "archetypes": ["seafarer", "merchant"],
+      "peak": [2, 2],
+      "difficulty": 3,
+      "history": {
+        "ru": "В 218 году до н. э. перешёл Альпы с армией и боевыми слонами и разбил римлян при Каннах. Позже, избранный суффетом, провёл реформы, укрепившие казну Карфагена.",
+        "en": "In 218 BC he crossed the Alps with an army and war elephants and defeated the Romans at Cannae. Later, elected suffete, he carried out reforms that restored Carthage’s finances."
+      },
+      "bonus": {
+        "id": "barcid",
+        "name": {
+          "ru": "Дом Баркидов",
+          "en": "House of Barca"
+        },
+        "text": {
+          "ru": "+3% золота. Слоны: кавалерия пугает врага, соседние враги −5% к силе. Все отряды на 5% сильнее (эпохи I–II).",
+          "en": "+3% gold. Elephants: cavalry unnerves the enemy, adjacent enemies −5% strength. All units 5% stronger (eras I–II)."
+        },
+        "effects": [
+          {
+            "k": "yield",
+            "res": "gold",
+            "pct": 3
+          },
+          {
+            "k": "rule",
+            "id": "elephantCorps"
+          },
+          {
+            "k": "combat",
+            "vs": "all",
+            "pct": 5,
+            "eras": [1, 2]
+          }
+        ]
+      },
+      "edict": {
+        "id": "crossAlps",
+        "name": {
+          "ru": "Переход через Альпы",
+          "en": "Crossing the Alps"
+        },
+        "text": {
+          "ru": "На 4 ходов: сухопутные отряды: движение +1, все отряды на 10% сильнее.",
+          "en": "For 4 turns: land units: +1 movement, all units 10% stronger."
+        },
+        "cooldown": 14,
+        "duration": 4,
+        "effects": [
+          {
+            "k": "moves",
+            "who": "land",
+            "add": 1
+          },
+          {
+            "k": "combat",
+            "vs": "all",
+            "pct": 10
+          }
+        ],
+        "instant": []
+      },
+      "goodAgainst": {
+        "ru": "Держав без конницы и пик: слоны ломают строй.",
+        "en": "Empires without cavalry or pikes: elephants break their lines."
+      },
+      "weakAgainst": {
+        "ru": "Затяжной войны на суше: людей мало, наёмники дороги в длинной войне.",
+        "en": "Long land wars: manpower is scarce, and mercenaries are costly in long wars."
+      }
+    }
+  ]
+}

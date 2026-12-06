@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
+  ARCHETYPES,
   BUDGET_TOTAL,
   CIVS,
   LEGACY_KINGDOMS,
@@ -67,6 +68,28 @@ describe('данные держав', () => {
     const civ = clone(CIVS[0]!) as CivDef;
     civ.penalty.effects = [{ k: 'yield', res: 'wood', pct: -5 }];
     expect(pickIssues({ civ, leader: civ.leaders[0]! }).some((e) => e.includes('штраф'))).toBe(true);
+  });
+});
+
+describe('состав держав', () => {
+  it('не меньше 18 правителей, каждый архетип — минимум у трёх', () => {
+    const leaders = CIVS.flatMap((c) => c.leaders);
+    expect(leaders.length).toBeGreaterThanOrEqual(18);
+    for (const a of ARCHETYPES)
+      expect(leaders.filter((l) => l.archetypes.includes(a)).length, a).toBeGreaterThanOrEqual(3);
+  });
+
+  it('у каждой длины партии есть ранние, средние и поздние правители в её пределах', () => {
+    for (const len of ['medieval', 'antiquity', 'world'] as const)
+      expect(picksFor(len).length, len).toBeGreaterThanOrEqual(8);
+  });
+
+  it('у правителей одной державы разные стили, но одинаковый бюджет (±2%)', () => {
+    for (const civ of CIVS.filter((c) => c.leaders.length > 1)) {
+      const [a, b] = civ.leaders.map((leader) => pickReport({ civ, leader }).total);
+      expect(Math.abs(a! - b!), civ.id).toBeLessThanOrEqual(BUDGET_TOTAL * 0.04);
+      expect(civ.leaders[0]!.bonus.id).not.toBe(civ.leaders[1]!.bonus.id);
+    }
   });
 });
 

@@ -1,0 +1,205 @@
+{
+  "$schema": "./civ.schema.json",
+  "id": "macedon",
+  "name": {
+    "ru": "Македония",
+    "en": "Macedon"
+  },
+  "color": "#1d5fa8",
+  "arms": {
+    "field": "azure",
+    "second": "or",
+    "division": "plain",
+    "charge": "sun",
+    "chargeTincture": "or"
+  },
+  "history": {
+    "ru": "Северное греческое царство, при Филиппе II и Александре ставшее сильнейшей державой своего времени. Его походы распространили греческий язык и культуру до Египта и Индии.",
+    "en": "A northern Greek kingdom that under Philip II and Alexander became the strongest power of its age. Its campaigns carried Greek language and culture as far as Egypt and India."
+  },
+  "bonuses": [
+    {
+      "id": "phalanx",
+      "name": {
+        "ru": "Македонская фаланга",
+        "en": "Macedonian Phalanx"
+      },
+      "text": {
+        "ru": "Пехота на 15% сильнее в обороне. Кавалерия на 10% сильнее.",
+        "en": "Infantry 15% stronger in defence. Cavalry 10% stronger."
+      },
+      "effects": [
+        {
+          "k": "combat",
+          "vs": "infantry",
+          "pct": 15,
+          "mode": "defense"
+        },
+        {
+          "k": "combat",
+          "vs": "cavalry",
+          "pct": 10
+        }
+      ]
+    },
+    {
+      "id": "colonies",
+      "name": {
+        "ru": "Города-колонии",
+        "en": "Colony Cities"
+      },
+      "text": {
+        "ru": "Новые города основываются с населением 2.",
+        "en": "New cities are founded with population 2."
+      },
+      "effects": [
+        {
+          "k": "rule",
+          "id": "colonyCities"
+        }
+      ]
+    }
+  ],
+  "penalty": {
+    "id": "heirs",
+    "name": {
+      "ru": "Спор наследников",
+      "en": "Quarrel of Heirs"
+    },
+    "text": {
+      "ru": "После смерти правителя — 10 ходов смуты.",
+      "en": "After the ruler's death — 10 turns of turmoil."
+    },
+    "effects": [
+      {
+        "k": "rule",
+        "id": "heirCrisis"
+      }
+    ]
+  },
+  "uniqueUnit": {
+    "id": "hetairos",
+    "name": {
+      "ru": "Гетайр",
+      "en": "Companion Cavalry"
+    },
+    "text": {
+      "ru": "Конница гетайров: сильный удар, но дороже всадника и слабее в обороне.",
+      "en": "Companion cavalry: a strong charge, but dearer than a Horseman and weaker in defence."
+    },
+    "replaces": "horseman",
+    "stats": {
+      "attack": 14,
+      "defense": 7,
+      "hp": 100,
+      "moves": 3,
+      "range": 0,
+      "vision": 2,
+      "cost": 70,
+      "upkeep": 1
+    },
+    "abilities": []
+  },
+  "uniqueBuilding": {
+    "id": "gymnasium",
+    "name": {
+      "ru": "Гимнасий",
+      "en": "Gymnasium"
+    },
+    "text": {
+      "ru": "Опыт войск и немного культуры.",
+      "en": "Troop experience and a little culture."
+    },
+    "replaces": "barracks",
+    "cost": 45,
+    "effects": [
+      {
+        "k": "xp",
+        "who": "all",
+        "n": 12
+      },
+      {
+        "k": "flat",
+        "res": "culture",
+        "n": 1
+      }
+    ]
+  },
+  "leaders": [
+    {
+      "id": "alexander",
+      "name": {
+        "ru": "Александр Македонский",
+        "en": "Alexander the Great"
+      },
+      "years": {
+        "ru": "356–323 до н. э., царь с 336",
+        "en": "356–323 BC, king from 336"
+      },
+      "title": {
+        "ru": "Царь Македонии",
+        "en": "King of Macedon"
+      },
+      "archetypes": ["conqueror"],
+      "peak": [2, 2],
+      "difficulty": 2,
+      "history": {
+        "ru": "За одиннадцать лет походов прошёл от Греции до Индии и основал десятки городов, многие из которых назывались Александриями. Умер в Вавилоне в 32 года, и держава распалась между его полководцами.",
+        "en": "In eleven years of campaigning he marched from Greece to India and founded dozens of cities, many named Alexandria. He died in Babylon aged 32, and his empire was divided among his generals."
+      },
+      "bonus": {
+        "id": "marchEast",
+        "name": {
+          "ru": "Поход на восток",
+          "en": "March to the East"
+        },
+        "text": {
+          "ru": "Все отряды на 10% сильнее. Сухопутные отряды: движение +1 (эпоха II).",
+          "en": "All units 10% stronger. Land units: +1 movement (era II)."
+        },
+        "effects": [
+          {
+            "k": "combat",
+            "vs": "all",
+            "pct": 10
+          },
+          {
+            "k": "moves",
+            "who": "land",
+            "add": 1,
+            "eras": [2, 2]
+          }
+        ]
+      },
+      "edict": {
+        "id": "edgeOfWorld",
+        "name": {
+          "ru": "К краю ойкумены",
+          "en": "To the Edge of the World"
+        },
+        "text": {
+          "ru": "Все отряды восстанавливают здоровье. На 4 ходов: кавалерия: движение +1.",
+          "en": "All units heal. For 4 turns: cavalry: +1 movement."
+        },
+        "cooldown": 10,
+        "duration": 4,
+        "effects": [
+          {
+            "k": "moves",
+            "who": "cavalry",
+            "add": 1
+          }
+        ],
+        "instant": ["instantHeal"]
+      },
+      "goodAgainst": {
+        "ru": "Медленных строителей: гетайры и быстрые походы решают войну до их расцвета.",
+        "en": "Slow builders: the Companions and swift campaigns end the war before their prime."
+      },
+      "weakAgainst": {
+        "ru": "Затяжных войн и обороны: если правитель погибнет, начнётся смута.",
+        "en": "Long wars and stubborn defence: if the ruler falls, turmoil follows."
+      }
+    }
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "$schema": "./civ.schema.json",
+  "id": "france",
+  "name": {
+    "ru": "Франция",
+    "en": "France"
+  },
+  "color": "#283593",
+  "arms": {
+    "field": "azure",
+    "second": "or",
+    "division": "plain",
+    "charge": "mullet",
+    "chargeTincture": "or"
+  },
+  "history": {
+    "ru": "Одно из крупнейших государств Европы. В конце XVIII века революция изменила его законы и армию, а в начале XIX века Франция стала империей Наполеона.",
+    "en": "One of Europe’s largest states. At the end of the 18th century the revolution transformed its laws and army, and in the early 19th century France became Napoleon’s empire."
+  },
+  "bonuses": [
+    {
+      "id": "leveeEnMasse",
+      "name": {
+        "ru": "Массовый призыв",
+        "en": "Levée en Masse"
+      },
+      "text": {
+        "ru": "Массовый призыв: пехоту можно мгновенно набрать за золото.",
+        "en": "Mass levy: infantry can be raised instantly for gold."
+      },
+      "effects": [
+        {
+          "k": "rule",
+          "id": "leveeEnMasse"
+        }
+      ]
+    },
+    {
+      "id": "civilCode",
+      "name": {
+        "ru": "Гражданский кодекс",
+        "en": "Civil Code"
+      },
+      "text": {
+        "ru": "Стабильность городов +1. Управление городами на 20% дешевле.",
+        "en": "+1 city stability. Administration cost 20% less."
+      },
+      "effects": [
+        {
+          "k": "stability",
+          "add": 1
+        },
+        {
+          "k": "cost",
+          "what": "admin",
+          "pct": -20
+        }
+      ]
+    }
+  ],
+  "penalty": {
+    "id": "warFatigue",
+    "name": {
+      "ru": "Усталость от войн",
+      "en": "War Fatigue"
+    },
+    "text": {
+      "ru": "Усталость от войны на 40% выше.",
+      "en": "War weariness +40%."
+    },
+    "effects": [
+      {
+        "k": "warWeariness",
+        "pct": 40
+      }
+    ]
+  },
+  "uniqueUnit": {
+    "id": "gribeauvalGun",
+    "name": {
+      "ru": "Пушка Грибоваля",
+      "en": "Gribeauval Gun"
+    },
+    "text": {
+      "ru": "Лёгкая стандартная пушка: стреляет после марша, чуть слабее полевой.",
+      "en": "A light standardised gun that fires after marching, slightly weaker than a field cannon."
+    },
+    "replaces": "fieldCannon",
+    "stats": {
+      "attack": 48,
+      "defense": 8,
+      "hp": 100,
+      "moves": 2,
+      "range": 2,
+      "vision": 1,
+      "cost": 150,
+      "upkeep": 3
+    },
+    "abilities": ["vsCity", "mobileGuns"]
+  },
+  "uniqueBuilding": {
+    "id": "lycee",
+    "name": {
+      "ru": "Лицей",
+      "en": "Lycée"
+    },
+    "text": {
+      "ru": "Училище: наука, стабильность и культура.",
+      "en": "A school: science, stability and culture."
+    },
+    "replaces": "academy",
+    "cost": 220,
+    "effects": [
+      {
+        "k": "flat",
+        "res": "science",
+        "n": 4
+      },
+      {
+        "k": "stability",
+        "n": 1
+      },
+      {
+        "k": "flat",
+        "res": "culture",
+        "n": 1
+      }
+    ]
+  },
+  "leaders": [
+    {
+      "id": "napoleon",
+      "name": {
+        "ru": "Наполеон I",
+        "en": "Napoleon I"
+      },
+      "years": {
+        "ru": "1769–1821, император 1804–1815",
+        "en": "1769–1821, emperor 1804–1815"
+      },
+      "title": {
+        "ru": "Император французов",
+        "en": "Emperor of the French"
+      },
+      "archetypes": ["conqueror", "builder"],
+      "peak": [6, 6],
+      "difficulty": 2,
+      "history": {
+        "ru": "Артиллерийский офицер, ставший императором. Его Гражданский кодекс 1804 года лёг в основу права многих стран; войны, которые он вёл, охватили всю Европу и закончились поражением при Ватерлоо.",
+        "en": "An artillery officer who became emperor. His Civil Code of 1804 shaped the law of many countries; his wars engulfed all of Europe and ended in defeat at Waterloo."
+      },
+      "bonus": {
+        "id": "grandeArmee",
+        "name": {
+          "ru": "Корпусная система",
+          "en": "Corps System"
+        },
+        "text": {
+          "ru": "Все отряды на 5% сильнее. Пехота: движение +1 (эпоха VI). +10% еды (эпохи I–II).",
+          "en": "All units 5% stronger. Infantry: +1 movement (era VI). +10% food (eras I–II)."
+        },
+        "effects": [
+          {
+            "k": "combat",
+            "vs": "all",
+            "pct": 5
+          },
+          {
+            "k": "moves",
+            "who": "infantry",
+            "add": 1,
+            "eras": [6, 6]
+          },
+          {
+            "k": "yield",
+            "res": "food",
+            "pct": 10,
+            "eras": [1, 2]
+          }
+        ]
+      },
+      "edict": {
+        "id": "grandArmy",
+        "name": {
+          "ru": "Великая армия",
+          "en": "Grande Armée"
+        },
+        "text": {
+          "ru": "В каждом городе появляется отряд ополчения. На 5 ходов: все отряды на 10% сильнее.",
+          "en": "Every city raises a militia unit. For 5 turns: all units 10% stronger."
+        },
+        "cooldown": 12,
+        "duration": 5,
+        "effects": [
+          {
+            "k": "combat",
+            "vs": "all",
+            "pct": 10
+          }
+        ],
+        "instant": ["instantMilitia"]
+      },
+      "goodAgainst": {
+        "ru": "Армий старого образца: массовый призыв и артиллерия.",
+        "en": "Old-style armies: mass levies and artillery."
+      },
+      "weakAgainst": {
+        "ru": "Затяжной войны и коалиций: усталость от войн растёт быстро.",
+        "en": "Long wars and coalitions: war fatigue builds fast."
+      }
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "$schema": "./civ.schema.json",
+  "id": "russia",
+  "name": {
+    "ru": "Россия",
+    "en": "Russia"
+  },
+  "color": "#5d4037",
+  "arms": {
+    "field": "or",
+    "second": "sable",
+    "division": "plain",
+    "charge": "ship",
+    "chargeTincture": "sable"
+  },
+  "history": {
+    "ru": "Царство, ставшее при Петре I империей с выходом к Балтийскому морю. Его реформы создали регулярную армию, флот и новую столицу — Санкт-Петербург.",
+    "en": "A tsardom that under Peter I became an empire with access to the Baltic. His reforms created a regular army, a navy and a new capital, Saint Petersburg."
+  },
+  "bonuses": [
+    {
+      "id": "armyReforms",
+      "name": {
+        "ru": "Военные реформы",
+        "en": "Military Reforms"
+      },
+      "text": {
+        "ru": "Реформы армии: в первые 10 ходов эпохи улучшение отрядов бесплатно.",
+        "en": "Army reforms: upgrading units is free for the first 10 turns of an era."
+      },
+      "effects": [
+        {
+          "k": "rule",
+          "id": "armyReforms"
+        }
+      ]
+    },
+    {
+      "id": "newCapital",
+      "name": {
+        "ru": "Новая столица",
+        "en": "New Capital"
+      },
+      "text": {
+        "ru": "+10% науки.",
+        "en": "+10% science."
+      },
+      "effects": [
+        {
+          "k": "yield",
+          "res": "science",
+          "pct": 10
+        }
+      ]
+    }
+  ],
+  "penalty": {
+    "id": "costlyModernization",
+    "name": {
+      "ru": "Дорогая модернизация",
+      "en": "Costly Modernisation"
+    },
+    "text": {
+      "ru": "Улучшение отрядов на 40% дороже.",
+      "en": "Unit upgrades cost 40% more."
+    },
+    "effects": [
+      {
+        "k": "cost",
+        "what": "upgrades",
+        "pct": 40
+      }
+    ]
+  },
+  "uniqueUnit": {
+    "id": "guardsInfantry",
+    "name": {
+      "ru": "Гвардеец",
+      "en": "Guardsman"
+    },
+    "text": {
+      "ru": "Пехота гвардейских полков: чуть сильнее линейной, но дороже.",
+      "en": "Infantry of the guards regiments: a little stronger than line infantry, but costlier."
+    },
+    "replaces": "lineInfantry",
+    "stats": {
+      "attack": 36,
+      "defense": 32,
+      "hp": 100,
+      "moves": 2,
+      "range": 0,
+      "vision": 2,
+      "cost": 160,
+      "upkeep": 3
+    },
+    "abilities": []
+  },
+  "uniqueBuilding": {
+    "id": "admiraltyYard",
+    "name": {
+      "ru": "Адмиралтейская верфь",
+      "en": "Admiralty Yard"
+    },
+    "text": {
+      "ru": "Верфь, где строят быстрее, но корабли меньше учатся.",
+      "en": "A yard that builds faster, but ships train less."
+    },
+    "replaces": "shipyard",
+    "cost": 170,
+    "effects": [
+      {
+        "k": "flat",
+        "res": "production",
+        "n": 2
+      },
+      {
+        "k": "train",
+        "who": "naval",
+        "pct": 40
+      },
+      {
+        "k": "xp",
+        "who": "naval",
+        "n": 10
+      }
+    ]
+  },
+  "leaders": [
+    {
+      "id": "peter1",
+      "name": {
+        "ru": "Пётр I",
+        "en": "Peter the Great"
+      },
+      "years": {
+        "ru": "1672–1725, царь с 1682, император с 1721",
+        "en": "1672–1725, tsar from 1682, emperor from 1721"
+      },
+      "title": {
+        "ru": "Император Всероссийский",
+        "en": "Emperor of All Russia"
+      },
+      "archetypes": ["scholar", "seafarer"],
+      "peak": [5, 6],
+      "difficulty": 3,
+      "history": {
+        "ru": "Создал регулярную армию и флот, основал в 1703 году Санкт-Петербург, ввёл Табель о рангах и учредил Академию наук. После победы под Полтавой (1709) Россия вышла к Балтике.",
+        "en": "He created a regular army and navy, founded Saint Petersburg in 1703, introduced the Table of Ranks and established the Academy of Sciences. After Poltava (1709) Russia reached the Baltic."
+      },
+      "bonus": {
+        "id": "windowToEurope",
+        "name": {
+          "ru": "Окно в Европу",
+          "en": "Window to Europe"
+        },
+        "text": {
+          "ru": "+9% науки. Корабли на 15% сильнее. +10% производства (эпохи III–V).",
+          "en": "+9% science. Ships 15% stronger. +10% production (eras III–V)."
+        },
+        "effects": [
+          {
+            "k": "yield",
+            "res": "science",
+            "pct": 9
+          },
+          {
+            "k": "combat",
+            "vs": "naval",
+            "pct": 15
+          },
+          {
+            "k": "yield",
+            "res": "production",
+            "pct": 10,
+            "eras": [3, 5]
+          }
+        ]
+      },
+      "edict": {
+        "id": "grandEmbassy",
+        "name": {
+          "ru": "Великое посольство",
+          "en": "Grand Embassy"
+        },
+        "text": {
+          "ru": "Мгновенное озарение в текущей технологии. На 5 ходов: улучшение отрядов на 50% дешевле.",
+          "en": "An instant breakthrough in the current technology. For 5 turns: unit upgrades cost 50% less."
+        },
+        "cooldown": 12,
+        "duration": 5,
+        "effects": [
+          {
+            "k": "cost",
+            "what": "upgrades",
+            "pct": -50
+          }
+        ],
+        "instant": ["instantEureka"]
+      },
+      "goodAgainst": {
+        "ru": "Держав, застрявших в прошлой эпохе: реформы быстро догоняют.",
+        "en": "Empires stuck in a past era: reforms catch up fast."
+      },
+      "weakAgainst": {
+        "ru": "Ранних завоевателей: сила приходит поздно, модернизация дорога.",
+        "en": "Early conquerors: strength comes late and modernisation is costly."
+      }
+    }
+  ]
+}

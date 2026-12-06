@@ -1,0 +1,302 @@
+{
+  "$schema": "./civ.schema.json",
+  "id": "mughals",
+  "name": {
+    "ru": "Империя Великих Моголов",
+    "en": "Mughal Empire"
+  },
+  "color": "#2e7d32",
+  "arms": {
+    "field": "vert",
+    "second": "or",
+    "division": "plain",
+    "charge": "sun",
+    "chargeTincture": "or"
+  },
+  "history": {
+    "ru": "Империя, основанная Бабуром в 1526 году и объединившая большую часть Индийского субконтинента. Её правители строили великолепные крепости, мечети и сады.",
+    "en": "An empire founded by Babur in 1526 that united most of the Indian subcontinent. Its rulers built magnificent forts, mosques and gardens."
+  },
+  "bonuses": [
+    {
+      "id": "elephantsAndGuns",
+      "name": {
+        "ru": "Слоны и пушки",
+        "en": "Elephants and Guns"
+      },
+      "text": {
+        "ru": "Слоны: кавалерия пугает врага, соседние враги −5% к силе. Осадные машины на 10% сильнее.",
+        "en": "Elephants: cavalry unnerves the enemy, adjacent enemies −5% strength. Siege engines 10% stronger."
+      },
+      "effects": [
+        {
+          "k": "rule",
+          "id": "elephantCorps"
+        },
+        {
+          "k": "combat",
+          "vs": "siege",
+          "pct": 10
+        }
+      ]
+    },
+    {
+      "id": "mansabdari",
+      "name": {
+        "ru": "Мансабы",
+        "en": "Mansabdari"
+      },
+      "text": {
+        "ru": "+5% производства. +10% золота.",
+        "en": "+5% production. +10% gold."
+      },
+      "effects": [
+        {
+          "k": "yield",
+          "res": "production",
+          "pct": 5
+        },
+        {
+          "k": "yield",
+          "res": "gold",
+          "pct": 10
+        }
+      ]
+    }
+  ],
+  "penalty": {
+    "id": "vastRealm",
+    "name": {
+      "ru": "Огромная держава",
+      "en": "Vast Realm"
+    },
+    "text": {
+      "ru": "Управление городами на 30% дороже.",
+      "en": "Administration cost 30% more."
+    },
+    "effects": [
+      {
+        "k": "cost",
+        "what": "admin",
+        "pct": 30
+      }
+    ]
+  },
+  "uniqueUnit": {
+    "id": "mughalElephant",
+    "name": {
+      "ru": "Слон Моголов",
+      "en": "Mughal War Elephant"
+    },
+    "text": {
+      "ru": "Сильный и пугающий, но медленнее рейтара и дороже.",
+      "en": "Strong and fearsome, but slower than a Reiter and more expensive."
+    },
+    "replaces": "reiter",
+    "stats": {
+      "attack": 32,
+      "defense": 20,
+      "hp": 100,
+      "moves": 2,
+      "range": 0,
+      "vision": 2,
+      "cost": 145,
+      "upkeep": 3
+    },
+    "abilities": ["terror"]
+  },
+  "uniqueBuilding": {
+    "id": "diwanIAm",
+    "name": {
+      "ru": "Диван-и-ам",
+      "en": "Diwan-i-Am"
+    },
+    "text": {
+      "ru": "Зал публичных приёмов: стабильность, влияние и культура.",
+      "en": "Hall of public audience: stability, influence and culture."
+    },
+    "replaces": "court",
+    "cost": 110,
+    "effects": [
+      {
+        "k": "stability",
+        "n": 2
+      },
+      {
+        "k": "flat",
+        "res": "influence",
+        "n": 1
+      },
+      {
+        "k": "flat",
+        "res": "culture",
+        "n": 1
+      }
+    ]
+  },
+  "leaders": [
+    {
+      "id": "akbar",
+      "name": {
+        "ru": "Акбар",
+        "en": "Akbar"
+      },
+      "years": {
+        "ru": "1542–1605, правил с 1556",
+        "en": "1542–1605, reigned from 1556"
+      },
+      "title": {
+        "ru": "Падишах",
+        "en": "Padishah"
+      },
+      "archetypes": ["diplomat", "builder"],
+      "peak": [5, 5],
+      "difficulty": 1,
+      "history": {
+        "ru": "Провёл реформу управления и налогов, отменил налог с немусульман и проводил политику «мира со всеми». В его доме молитв спорили богословы разных вер.",
+        "en": "He reformed administration and taxes, abolished the tax on non-Muslims and followed a policy of “peace with all”. Theologians of many faiths debated in his house of worship."
+      },
+      "bonus": {
+        "id": "sulhIKul",
+        "name": {
+          "ru": "Мир со всеми",
+          "en": "Peace with All"
+        },
+        "text": {
+          "ru": "+5% культуры. Покорённые города не бунтуют, мятежники слабее.",
+          "en": "+5% culture. Conquered cities do not revolt; rebels are weaker."
+        },
+        "effects": [
+          {
+            "k": "yield",
+            "res": "culture",
+            "pct": 5
+          },
+          {
+            "k": "rule",
+            "id": "tolerance"
+          }
+        ]
+      },
+      "edict": {
+        "id": "ibadatKhana",
+        "name": {
+          "ru": "Дом молитв",
+          "en": "House of Worship"
+        },
+        "text": {
+          "ru": "Отношения со всеми соседями улучшаются. На 5 ходов: стабильность городов +2.",
+          "en": "Relations with all neighbours improve. For 5 turns: +2 city stability."
+        },
+        "cooldown": 10,
+        "duration": 5,
+        "effects": [
+          {
+            "k": "stability",
+            "add": 2
+          }
+        ],
+        "instant": ["instantRelations"]
+      },
+      "goodAgainst": {
+        "ru": "Держав, рассчитывающих на смуту: Акбар удерживает разные народы.",
+        "en": "Empires counting on unrest: Akbar holds diverse peoples together."
+      },
+      "weakAgainst": {
+        "ru": "Быстрых морских держав: управление огромной страной дорого.",
+        "en": "Fast maritime empires: running a vast land is costly."
+      }
+    },
+    {
+      "id": "babur",
+      "name": {
+        "ru": "Бабур",
+        "en": "Babur"
+      },
+      "years": {
+        "ru": "1483–1530",
+        "en": "1483–1530"
+      },
+      "title": {
+        "ru": "Основатель империи Моголов",
+        "en": "Founder of the Mughal Empire"
+      },
+      "archetypes": ["conqueror"],
+      "peak": [5, 5],
+      "difficulty": 2,
+      "history": {
+        "ru": "Потомок Темура, правивший Ферганой, а затем Кабулом. В 1526 году победил при Панипате, применив полевые пушки и стрелков, и основал империю. Автор «Бабур-наме» — одних из первых мемуаров правителя.",
+        "en": "A descendant of Timur who ruled Fergana and then Kabul. In 1526 he won at Panipat using field guns and musketeers and founded the empire. He wrote the Baburnama, one of the first rulers’ memoirs."
+      },
+      "bonus": {
+        "id": "ferganaRiders",
+        "name": {
+          "ru": "Ферганские всадники",
+          "en": "Riders of Fergana"
+        },
+        "text": {
+          "ru": "Кавалерия на 24% сильнее. Кавалерия: движение +1 (эпоха V). Поселенцы на 25% дешевле (эпохи I–II). +10% золота.",
+          "en": "Cavalry 24% stronger. Cavalry: +1 movement (era V). Settlers cost 25% less (eras I–II). +10% gold."
+        },
+        "effects": [
+          {
+            "k": "combat",
+            "vs": "cavalry",
+            "pct": 24
+          },
+          {
+            "k": "moves",
+            "who": "cavalry",
+            "add": 1,
+            "eras": [5, 5]
+          },
+          {
+            "k": "cost",
+            "what": "settlers",
+            "pct": -25,
+            "eras": [1, 2]
+          },
+          {
+            "k": "yield",
+            "res": "gold",
+            "pct": 10
+          }
+        ]
+      },
+      "edict": {
+        "id": "panipat",
+        "name": {
+          "ru": "Панипат",
+          "en": "Panipat"
+        },
+        "text": {
+          "ru": "На 4 ходов: кавалерия на 20% сильнее, осадные машины на 20% сильнее.",
+          "en": "For 4 turns: cavalry 20% stronger, siege engines 20% stronger."
+        },
+        "cooldown": 10,
+        "duration": 4,
+        "effects": [
+          {
+            "k": "combat",
+            "vs": "cavalry",
+            "pct": 20
+          },
+          {
+            "k": "combat",
+            "vs": "siege",
+            "pct": 20
+          }
+        ],
+        "instant": []
+      },
+      "goodAgainst": {
+        "ru": "Неподвижных армий: конница и полевые пушки бьют с разных сторон.",
+        "en": "Static armies: cavalry and field guns strike from several sides."
+      },
+      "weakAgainst": {
+        "ru": "Флота и дальних колоний: управление дорогое.",
+        "en": "Navies and distant colonies: administration is costly."
+      }
+    }
+  ]
+}

@@ -1,9 +1,18 @@
 {
   "$schema": "./civ.schema.json",
   "id": "england",
-  "name": { "ru": "Англия", "en": "England" },
+  "name": {
+    "ru": "Англия",
+    "en": "England"
+  },
   "color": "#a8201a",
-  "arms": { "field": "gules", "second": "or", "division": "chief", "charge": "bow", "chargeTincture": "or" },
+  "arms": {
+    "field": "gules",
+    "second": "or",
+    "division": "chief",
+    "charge": "bow",
+    "chargeTincture": "or"
+  },
   "history": {
     "ru": "Английское королевство сложилось в X веке. Шерсть была главным товаром его средневековой торговли, а длинный лук — оружием, прославившимся в Столетней войне.",
     "en": "The Kingdom of England took shape in the 10th century. Wool was the mainstay of its medieval trade, and the longbow became famous in the Hundred Years' War."
@@ -11,29 +20,69 @@
   "bonuses": [
     {
       "id": "longbow",
-      "name": { "ru": "Длинный лук", "en": "Longbow" },
-      "text": { "ru": "Стрелки на 10% сильнее.", "en": "Ranged units are 10% stronger." },
-      "effects": [{ "k": "combat", "vs": "ranged", "pct": 10 }]
+      "name": {
+        "ru": "Длинный лук",
+        "en": "Longbow"
+      },
+      "text": {
+        "ru": "Стрелки на 10% сильнее.",
+        "en": "Ranged units are 10% stronger."
+      },
+      "effects": [
+        {
+          "k": "combat",
+          "vs": "ranged",
+          "pct": 10
+        }
+      ]
     },
     {
       "id": "woolTrade",
-      "name": { "ru": "Торговля шерстью", "en": "Wool Trade" },
-      "text": { "ru": "Пастбища дают +1 золота, +10% золота.", "en": "Pastures give +1 gold; +10% gold." },
+      "name": {
+        "ru": "Торговля шерстью",
+        "en": "Wool Trade"
+      },
+      "text": {
+        "ru": "Пастбища дают +1 золота, +10% золота.",
+        "en": "Pastures give +1 gold; +10% gold."
+      },
       "effects": [
-        { "k": "rule", "id": "wool" },
-        { "k": "yield", "res": "gold", "pct": 10 }
+        {
+          "k": "rule",
+          "id": "wool"
+        },
+        {
+          "k": "yield",
+          "res": "gold",
+          "pct": 10
+        }
       ]
     }
   ],
   "penalty": {
     "id": "weakFootmen",
-    "name": { "ru": "Слабая лёгкая пехота", "en": "Weak Footmen" },
-    "text": { "ru": "Пехота на 15% слабее.", "en": "Infantry is 15% weaker." },
-    "effects": [{ "k": "combat", "vs": "infantry", "pct": -15 }]
+    "name": {
+      "ru": "Слабая лёгкая пехота",
+      "en": "Weak Footmen"
+    },
+    "text": {
+      "ru": "Пехота на 15% слабее.",
+      "en": "Infantry is 15% weaker."
+    },
+    "effects": [
+      {
+        "k": "combat",
+        "vs": "infantry",
+        "pct": -15
+      }
+    ]
   },
   "uniqueUnit": {
     "id": "yeoman",
-    "name": { "ru": "Йомен", "en": "Yeoman" },
+    "name": {
+      "ru": "Йомен",
+      "en": "Yeoman"
+    },
     "text": {
       "ru": "Лучник с длинным луком: стреляет дальше павезьера, но уязвим вблизи.",
       "en": "A longbowman who outranges the Pavise Crossbowman but is vulnerable up close."
@@ -53,21 +102,44 @@
   },
   "uniqueBuilding": {
     "id": "archersGuild",
-    "name": { "ru": "Гильдия лучников", "en": "Archers' Guild" },
-    "text": { "ru": "Опытные и дешёвые стрелки.", "en": "Experienced and cheaper archers." },
+    "name": {
+      "ru": "Гильдия лучников",
+      "en": "Archers' Guild"
+    },
+    "text": {
+      "ru": "Опытные и дешёвые стрелки.",
+      "en": "Experienced and cheaper archers."
+    },
     "replaces": "barracks",
     "cost": 45,
     "effects": [
-      { "k": "xp", "who": "ranged", "n": 25 },
-      { "k": "train", "who": "ranged", "pct": 20 }
+      {
+        "k": "xp",
+        "who": "ranged",
+        "n": 25
+      },
+      {
+        "k": "train",
+        "who": "ranged",
+        "pct": 20
+      }
     ]
   },
   "leaders": [
     {
       "id": "edward3",
-      "name": { "ru": "Эдуард III", "en": "Edward III" },
-      "years": { "ru": "1312–1377, правил с 1327", "en": "1312–1377, reigned from 1327" },
-      "title": { "ru": "Король Англии", "en": "King of England" },
+      "name": {
+        "ru": "Эдуард III",
+        "en": "Edward III"
+      },
+      "years": {
+        "ru": "1312–1377, правил с 1327",
+        "en": "1312–1377, reigned from 1327"
+      },
+      "title": {
+        "ru": "Король Англии",
+        "en": "King of England"
+      },
       "archetypes": ["conqueror"],
       "peak": [4, 4],
       "difficulty": 1,
@@ -77,19 +149,34 @@
       },
       "bonus": {
         "id": "orderOfGarter",
-        "name": { "ru": "Орден Подвязки", "en": "Order of the Garter" },
+        "name": {
+          "ru": "Орден Подвязки",
+          "en": "Order of the Garter"
+        },
         "text": {
           "ru": "+10% влияния. В эпохи I–II +5% еды.",
           "en": "+10% influence. +5% food in eras I–II."
         },
         "effects": [
-          { "k": "yield", "res": "influence", "pct": 10 },
-          { "k": "yield", "res": "food", "pct": 5, "eras": [1, 2] }
+          {
+            "k": "yield",
+            "res": "influence",
+            "pct": 10
+          },
+          {
+            "k": "yield",
+            "res": "food",
+            "pct": 5,
+            "eras": [1, 2]
+          }
         ]
       },
       "edict": {
         "id": "summonParliament",
-        "name": { "ru": "Созыв парламента", "en": "Summon Parliament" },
+        "name": {
+          "ru": "Созыв парламента",
+          "en": "Summon Parliament"
+        },
         "text": {
           "ru": "На 6 ходов стабильность +2 и +20% золота.",
           "en": "+2 stability and +20% gold for 6 turns."
@@ -97,8 +184,15 @@
         "cooldown": 14,
         "duration": 6,
         "effects": [
-          { "k": "stability", "add": 2 },
-          { "k": "yield", "res": "gold", "pct": 20 }
+          {
+            "k": "stability",
+            "add": 2
+          },
+          {
+            "k": "yield",
+            "res": "gold",
+            "pct": 20
+          }
         ],
         "instant": []
       },
@@ -109,6 +203,128 @@
       "weakAgainst": {
         "ru": "Тяжёлой пехоты и осадных машин в ближнем бою.",
         "en": "Heavy infantry and siege engines at close quarters."
+      }
+    },
+    {
+      "id": "elizabeth1",
+      "name": {
+        "ru": "Елизавета I",
+        "en": "Elizabeth I"
+      },
+      "years": {
+        "ru": "1533–1603, королева с 1558",
+        "en": "1533–1603, queen from 1558"
+      },
+      "title": {
+        "ru": "Королева Англии",
+        "en": "Queen of England"
+      },
+      "archetypes": ["seafarer", "diplomat"],
+      "peak": [5, 5],
+      "difficulty": 2,
+      "history": {
+        "ru": "В её правление английский флот отразил Непобедимую армаду (1588), а в 1600 году была учреждена Ост-Индская компания. Эпоху называют елизаветинской — временем Шекспира.",
+        "en": "In her reign the English fleet repelled the Spanish Armada (1588), and in 1600 the East India Company was chartered. The age bears her name — the age of Shakespeare."
+      },
+      "bonus": {
+        "id": "tradingCompanies",
+        "name": {
+          "ru": "Торговые компании",
+          "en": "Trading Companies"
+        },
+        "text": {
+          "ru": "+3% дохода от торговли. Торговые компании: заморские пути дают +2 золота. Корабли на 10% сильнее.",
+          "en": "+3% trade income. Trading companies: overseas routes give +2 gold. Ships 10% stronger."
+        },
+        "effects": [
+          {
+            "k": "trade",
+            "pct": 3
+          },
+          {
+            "k": "rule",
+            "id": "tradingCompanies"
+          },
+          {
+            "k": "combat",
+            "vs": "naval",
+            "pct": 10
+          }
+        ]
+      },
+      "penalty": {
+        "id": "smallLandArmy",
+        "name": {
+          "ru": "Малая сухопутная армия",
+          "en": "Small Land Army"
+        },
+        "text": {
+          "ru": "Пехота на 20% дороже.",
+          "en": "Infantry cost 20% more."
+        },
+        "effects": [
+          {
+            "k": "cost",
+            "what": "infantry",
+            "pct": 20
+          }
+        ]
+      },
+      "edict": {
+        "id": "royalCharter",
+        "name": {
+          "ru": "Королевская хартия",
+          "en": "Royal Charter"
+        },
+        "text": {
+          "ru": "На 6 ходов: +30% дохода от торговли, +20% влияния.",
+          "en": "For 6 turns: +30% trade income, +20% influence."
+        },
+        "cooldown": 12,
+        "duration": 6,
+        "effects": [
+          {
+            "k": "trade",
+            "pct": 30
+          },
+          {
+            "k": "yield",
+            "res": "influence",
+            "pct": 20
+          }
+        ],
+        "instant": []
+      },
+      "uniqueUnit": {
+        "id": "raceBuiltGalleon",
+        "name": {
+          "ru": "Быстрый галеон",
+          "en": "Race-built Galleon"
+        },
+        "text": {
+          "ru": "Низкий и быстрый галеон: обгоняет обычный, но легче вооружён.",
+          "en": "A low, fast galleon that outsails the ordinary kind but is lighter armed."
+        },
+        "replaces": "galleon",
+        "stats": {
+          "attack": 28,
+          "defense": 22,
+          "hp": 100,
+          "moves": 5,
+          "range": 1,
+          "vision": 2,
+          "cost": 135,
+          "upkeep": 2
+        },
+        "abilities": []
+      },
+      "goodAgainst": {
+        "ru": "Морских соперников: быстрые галеоны и торговля.",
+        "en": "Naval rivals: fast galleons and trade."
+      },
+      "weakAgainst": {
+        "ru": "Сухопутного вторжения: пехота слаба и дорога.",
+        "en": "Land invasion: the infantry is weak and costly."
       }
     }
   ]
