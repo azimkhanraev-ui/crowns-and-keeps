@@ -367,3 +367,77 @@ input[type='range'] {
 .settings input[type='text'] {
   min-width: 260px;
 }
+
+/* Сетевая игра */
+.online {
+  max-width: 520px;
+}
+.online-block {
+  margin: 14px 0;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(90, 58, 18, 0.35);
+}
+.online-block h3 {
+  margin: 0 0 8px;
+}
+.server-line {
+  font-size: 0.9rem;
+}
+.server-line code {
+  word-break: break-all;
+}
+button.link {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: #8e1b1b;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.dot {
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  margin-right: 0.45em;
+  border-radius: 50%;
+  background: #9a8a70;
+}
+.dot.on {
+  background: #3c8a3c;
+}
+.dot.bot {
+  background: #6b6b8a;
+}
+.room-code {
+  font-size: 2.6rem;
+  letter-spacing: 0.3em;
+  font-weight: 700;
+  margin: 6px 0 12px;
+  user-select: all;
+}
+.seats {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px;
+  text-align: left;
+}
+.seats li {
+  padding: 4px 0;
+}
+.code-input {
+  width: 8.5em;
+  font-size: 1.2rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.notice {
+  padding: 8px 12px;
+  margin: 8px 0;
+  border-left: 3px solid #8e1b1b;
+  background: rgba(142, 27, 27, 0.07);
+  text-align: left;
+}
+.notice p {
+  margin: 0 0 6px;
+}

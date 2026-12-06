@@ -1,3 +1,5 @@
+// Шейдеры и униформы PixiJS без new Function: иначе строгая CSP (настольная версия, сайт) оставляет карту чёрной.
+import 'pixi.js/unsafe-eval';
 import { Application, Container, CullerPlugin, Graphics, Rectangle, Sprite, extensions } from 'pixi.js';
 import {
   NO_RESOURCE,

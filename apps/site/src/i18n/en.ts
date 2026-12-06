@@ -69,7 +69,8 @@ export const en: Record<string, string> = {
   'feature.diplomacy.text':
     'Treaties, marriages, vassals, spies and the Council of Kings. Your ruler has traits, an age and an heir.',
   'feature.online.title': 'Online',
-  'feature.online.text': 'Simultaneous turns for 2–8 players, rooms by code, reconnection and spectators.',
+  'feature.online.text':
+    'Simultaneous turns for 2–8 players, rooms by code and reconnection. Needs a server: your own or a public one.',
 
   'kingdoms.title': 'Kingdoms',
   'kingdoms.lead':
@@ -238,7 +239,7 @@ export const en: Record<string, string> = {
   'servers.title': 'Servers',
   'servers.lead': 'Public servers for online play, and how to run your own.',
   'servers.status':
-    'Online play arrives in stage M8. The server is already in the repository and starts with a single command.',
+    'Online play works: rooms by code, simultaneous turns, reconnection. It needs a server: start your own with a single command, and friends connect to it by address.',
   'servers.none':
     'There are no public servers yet. When there are, this page will list them with their status.',
   'servers.online': 'online',

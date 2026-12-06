@@ -1,6 +1,7 @@
 import { signal } from '@preact/signals';
 import type { Command, GameEvent, GameSettings, PlayerView } from '@ck/shared';
 import { LocalEngine } from '../engine';
+import { leaveOnline, onlineGame, sendNetCommand } from './online';
 
 export const view = signal<PlayerView | null>(null);
 export const lastEvents = signal<GameEvent[]>([]);
@@ -48,20 +49,42 @@ async function run(
   }
 }
 
+/** Сетевая партия: сервер прислал новый вид карты. */
+export function applyRemoteState(v: PlayerView, events: GameEvent[]): void {
+  if (view.value === null) log.value = [];
+  const prevTurn = view.value?.turn;
+  view.value = v;
+  lastEvents.value = events;
+  canUndo.value = false;
+  busy.value = false;
+  const loggable = events.filter((e) => !e.path);
+  if (loggable.length > 0)
+    log.value = [...log.value, ...loggable.map((event) => ({ turn: v.turn, event }))].slice(-200);
+  if (prevTurn !== undefined && prevTurn !== v.turn) showToast('net.newTurn', { n: v.turn + 1 });
+}
+
 export function newGame(settings: GameSettings): Promise<boolean> {
   log.value = [];
   return run(getEngine().newGame(settings));
 }
 
 export function sendCommand(cmd: Command): Promise<boolean> {
+  if (onlineGame.value) return Promise.resolve(sendNetCommand(cmd));
   return run(getEngine().command(cmd));
 }
 
+/** Конец хода. В сетевой игре повторное нажатие отменяет готовность, пока другие думают. */
 export function endTurn(): Promise<boolean> {
+  if (onlineGame.value) {
+    const v = view.value;
+    const ended = v?.players[v.me]?.endedTurn;
+    return Promise.resolve(sendNetCommand({ type: ended ? 'cancelEndTurn' : 'endTurn' }));
+  }
   return run(getEngine().endTurn());
 }
 
 export function undo(): Promise<boolean> {
+  if (onlineGame.value) return Promise.resolve(false);
   return run(getEngine().undo());
 }
 
@@ -75,6 +98,7 @@ export interface SaveMeta {
 }
 
 export async function saveToSlot(): Promise<void> {
+  if (onlineGame.value) return; // сетевая партия хранится на сервере
   const r = await getEngine().save();
   if (!r.saved) return;
   localStorage.setItem(SAVE_KEY, r.saved);
@@ -116,6 +140,7 @@ export function loadFromJson(json: string): Promise<boolean> {
 }
 
 export function leaveGame(): void {
+  if (onlineGame.value) leaveOnline();
   engine?.dispose();
   engine = null;
   view.value = null;

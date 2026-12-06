@@ -1,29 +1,18 @@
 // Скриншоты игры для сайта: apps/site/src/assets/screenshots/<n>-<ключ>.png (подписи — shot.<ключ> в словарях сайта).
 // Использование: node scripts/capture-screenshots.mjs [url клиента]   (по умолчанию — vite preview клиента)
 // Нужен установленный Edge или Chrome (PW_CHANNEL=chrome).
-import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright-core';
+import { preview } from 'vite';
 
 const out = 'apps/site/src/assets/screenshots';
 let url = process.argv[2];
 let server;
 if (!url) {
-  server = spawn('npx vite preview --port 4174 --strictPort', {
-    cwd: 'apps/client',
-    shell: true,
-    stdio: 'ignore',
-  });
+  // Программный запуск: сервер гарантированно закрывается вместе со скриптом
+  server = await preview({ root: 'apps/client', preview: { port: 4174, strictPort: true } });
   url = 'http://localhost:4174/?lang=ru';
-  for (let i = 0; i < 50; i++) {
-    try {
-      if ((await fetch(url)).ok) break;
-    } catch {
-      // сервер ещё стартует
-    }
-    await new Promise((r) => setTimeout(r, 200));
-  }
 }
 
 fs.mkdirSync(out, { recursive: true });
@@ -54,7 +43,7 @@ await page.waitForTimeout(300);
 await shot('3-game');
 
 await browser.close();
-server?.kill();
+await server?.close();
 if (errors.length) {
   console.error('Ошибки на странице:\n' + errors.join('\n'));
   process.exit(1);

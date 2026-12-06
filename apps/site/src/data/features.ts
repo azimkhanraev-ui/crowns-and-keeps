@@ -51,8 +51,7 @@ export const FEATURES: readonly Feature[] = [
   },
   {
     id: 'online',
-    status: 'planned',
-    stage: 'M8',
+    status: 'ready',
     icon: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M2 12h20 M12 2c3 3 4 6 4 10s-1 7-4 10c-3-3-4-6-4-10s1-7 4-10z',
   },
 ];

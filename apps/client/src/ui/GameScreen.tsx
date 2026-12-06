@@ -36,6 +36,7 @@ import {
   undo,
   view,
 } from '../game/store';
+import { onlineGame, room } from '../game/online';
 
 /** Путь для предпросмотра (по знаниям игрока) и сколько шагов доступно в этот ход. */
 function previewPath(v: PlayerView, unit: Unit, to: number): { path: number[] | null; reachable: number } {
@@ -302,20 +303,32 @@ export function GameScreen() {
             </span>
             <span class="dim">{t('hud.turn', { n: v.turn + 1 })}</span>
             <span class="grow" />
-            <button
-              class="btn small secondary"
-              disabled={!canUndo.value || busy.value}
-              onClick={() => void undo()}
-              title="Ctrl+Z"
-            >
-              {t('hud.undo')}
-            </button>
-            <button class="btn small secondary" onClick={() => void saveToSlot()} title="F5">
-              {t('hud.save')}
-            </button>
-            <button class="btn small secondary" onClick={() => void exportSave()}>
-              {t('hud.export')}
-            </button>
+            {onlineGame.value ? (
+              <span class="dim" title={t('online.code')}>
+                {t('online.roomLabel', { code: room.value?.code ?? '' })} ·{' '}
+                {t('online.ready', {
+                  n: v.players.filter((p) => p.isHuman && p.alive && p.endedTurn).length,
+                  total: v.players.filter((p) => p.isHuman && p.alive).length,
+                })}
+              </span>
+            ) : (
+              <>
+                <button
+                  class="btn small secondary"
+                  disabled={!canUndo.value || busy.value}
+                  onClick={() => void undo()}
+                  title="Ctrl+Z"
+                >
+                  {t('hud.undo')}
+                </button>
+                <button class="btn small secondary" onClick={() => void saveToSlot()} title="F5">
+                  {t('hud.save')}
+                </button>
+                <button class="btn small secondary" onClick={() => void exportSave()}>
+                  {t('hud.export')}
+                </button>
+              </>
+            )}
             <button
               class="btn small secondary"
               onClick={() => {
@@ -331,7 +344,11 @@ export function GameScreen() {
             <canvas ref={miniRef} onPointerDown={onMiniPointer} onPointerMove={onMiniPointer} />
           </div>
           <button class="btn end-turn" disabled={busy.value} onClick={() => void endTurn()} title="Enter">
-            {busy.value ? t('hud.thinking') : t('hud.endTurn')}
+            {busy.value
+              ? t('hud.thinking')
+              : onlineGame.value && me.endedTurn
+                ? t('online.waiting')
+                : t('hud.endTurn')}
           </button>
           {hover.tile >= 0 && <TileTooltip v={v} tile={hover.tile} x={hover.x} y={hover.y} />}
         </>
