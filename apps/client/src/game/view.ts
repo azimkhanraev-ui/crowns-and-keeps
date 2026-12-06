@@ -15,6 +15,8 @@ import { controls, is } from './controls';
 export const loading = signal<string | null>('game.loadingMap');
 export const fps = signal(0);
 export const heroHud = signal<HeroHud | null>(null);
+/** Итог партии: null — идёт */
+export const gameOver = signal<{ won: boolean } | null>(null);
 
 /**
  * Партия на экране: поток симуляции, сцена, камеры и ввод. Создаётся экраном игры и живёт,
@@ -117,6 +119,12 @@ export class GameView {
     } else if (m.t === 'frame') {
       this.units.applySnapshot(m.tick, m.units, m.projectiles, m.tickMs);
       heroHud.value = m.hero;
+      if (m.winner >= 0 || m.winner === -2) {
+        if (!gameOver.value) {
+          gameOver.value = { won: m.won };
+          this.toRts();
+        }
+      }
       this.input?.refresh();
     } else if (m.t === 'error') {
       loading.value = null;
@@ -440,5 +448,6 @@ export class GameView {
     viewMode.value = 'rts';
     lockedOn.value = 0;
     heroHud.value = null;
+    gameOver.value = null;
   }
 }

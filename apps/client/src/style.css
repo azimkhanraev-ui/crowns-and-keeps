@@ -964,3 +964,69 @@ button.link {
 .radial-item.off {
   opacity: 0.45;
 }
+.king-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.8rem;
+}
+.king-status .chip {
+  background: rgba(30, 20, 10, 0.7);
+  border: 1px solid #a88a52;
+  border-radius: 10px;
+  padding: 1px 8px;
+}
+.king-status .chip.gold {
+  border-color: #ffd85a;
+  color: #ffd85a;
+}
+.king-status .chip.dim {
+  opacity: 0.6;
+}
+.end-card {
+  text-align: center;
+  max-width: 420px;
+}
+.end-crest {
+  font-size: 64px;
+  line-height: 1;
+}
+.end-card.won .end-crest {
+  color: #c9961e;
+}
+.end-card.lost .end-crest {
+  color: #8a2a1e;
+}
+.settings-sub {
+  margin: 14px 0 4px;
+  font-size: 1.05rem;
+}
+.field.check {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+}
+.keybinds {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 16px;
+  margin: 6px 0;
+}
+.keybind {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+.keybind .btn {
+  min-width: 76px;
+}
+.keybind .btn.on {
+  outline: 2px solid var(--gold);
+}
+.menu-card.settings {
+  max-height: 90vh;
+  overflow-y: auto;
+}

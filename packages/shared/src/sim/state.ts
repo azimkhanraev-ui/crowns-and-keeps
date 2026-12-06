@@ -78,6 +78,14 @@ export interface HeroState {
   /** Ранен (режим «ранение»): лечится в крепости до тика */
   woundedUntil: number;
   autopilot: 'keep' | 'army' | 'lead';
+  /** Король верхом; до какого тика садится или спешивается */
+  mounted: boolean;
+  mountUntil: number;
+  /** Боевой клич действует до тика, снова доступен с тика */
+  rallyUntil: number;
+  rallyReady: number;
+  /** Отдых у крепости снова доступен с тика */
+  restReady: number;
 }
 
 export interface Projectile {
@@ -122,4 +130,6 @@ export interface SimState {
   players: PlayerState[];
   units: Unit[];
   projectiles: Projectile[];
+  /** Победившая команда (номер игрока для команды 0) или −1, пока партия идёт */
+  winner: number;
 }

@@ -20,7 +20,7 @@ export const S = {
   moving: 10,
   flags: 11,
 } as const;
-export const FLAG = { manual: 1, block: 2, wounded: 4, hero: 8 } as const;
+export const FLAG = { manual: 1, block: 2, wounded: 4, hero: 8, mounted: 16, rally: 32 } as const;
 /** Снаряды: x0 y0 z0 x1 y1 z1 t0 t1 kind */
 export const PROJ_STRIDE = 9;
 
@@ -210,7 +210,7 @@ export class UnitRenderer {
 
   private drawUnit(v: UnitView, facing: number, far: boolean) {
     const type = UNIT_TYPE_IDS[v.type]!;
-    const model = UNIT_MODELS[type]!;
+    const model = (v.flags & FLAG.mounted ? UNIT_MODELS.kingMounted : UNIT_MODELS[type])!;
     const t = v.age;
     // Корень: позиция, поворот (вперёд — +X, угол симуляции к +Z), падение при смерти
     let fall = 0;

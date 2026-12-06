@@ -14,6 +14,8 @@ export type Command =
   | { type: 'kingControl'; manual: boolean }
   /** Режим автопилота короля */
   | { type: 'kingAutopilot'; mode: 'keep' | 'army' | 'lead' }
+  /** Действия короля: сесть на коня / спешиться, боевой клич, отдых у крепости */
+  | { type: 'kingAction'; action: KingAction }
   /** Ввод короля за тик (см. KingInput) */
   | { type: 'king'; input: KingInput };
 
@@ -21,6 +23,9 @@ export type Command =
  * Ввод короля в режиме от третьего лица. Передаётся каждый тик, пока игрок управляет королём.
  * Направления — в делениях круга (ANGLES) в координатах мира, сила — 0–255.
  */
+export const KING_ACTIONS = ['mount', 'rally', 'rest'] as const;
+export type KingAction = (typeof KING_ACTIONS)[number];
+
 export interface KingInput {
   moveDir: number;
   moveMag: number;
@@ -61,6 +66,8 @@ export function isCommand(v: unknown): v is Command {
       return isIds(c.units);
     case 'kingControl':
       return typeof c.manual === 'boolean';
+    case 'kingAction':
+      return (KING_ACTIONS as readonly unknown[]).includes(c.action);
     case 'kingAutopilot':
       return c.mode === 'keep' || c.mode === 'army' || c.mode === 'lead';
     case 'king': {

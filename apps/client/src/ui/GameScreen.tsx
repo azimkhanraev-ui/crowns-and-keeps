@@ -3,7 +3,7 @@ import type { MatchSettings } from '@ck/shared';
 import { t } from '../i18n';
 import { screen } from './App';
 import { Advisor } from './Advisor';
-import { GameView, fps, loading } from '../game/view';
+import { GameView, fps, gameOver, loading } from '../game/view';
 import { pendingOrder, selection } from '../input/rtsInput';
 import { viewMode } from '../game/kingMode';
 import { AUTOPILOT, KingHud, autopilot } from './KingHud';
@@ -14,6 +14,11 @@ export function GameScreen({ settings }: { settings: MatchSettings }) {
   const overlay = useRef<HTMLCanvasElement>(null);
   const [view, setView] = useState<GameView | null>(null);
   const [menu, setMenu] = useState(false);
+  const [watching, setWatching] = useState(false);
+  // Пауза: меню останавливает симуляцию
+  useEffect(() => {
+    view?.post({ t: 'pause', on: menu });
+  }, [menu, view]);
 
   useEffect(() => {
     loading.value = 'game.loadingMap';
@@ -44,6 +49,26 @@ export function GameScreen({ settings }: { settings: MatchSettings }) {
       {loading.value && (
         <div class="overlay">
           <div class="parchment loading-card">{t(loading.value)}</div>
+        </div>
+      )}
+      {gameOver.value && !watching && (
+        <div class="overlay">
+          <div class={`parchment menu-card end-card ${gameOver.value.won ? 'won' : 'lost'}`}>
+            <div class="end-crest">{gameOver.value.won ? '♔' : '⚑'}</div>
+            <h2 class="title">{t(gameOver.value.won ? 'game.victory' : 'game.defeat')}</h2>
+            <p>{t(gameOver.value.won ? 'game.victoryText' : 'game.defeatText')}</p>
+            <nav class="menu-list">
+              <button class="btn" onClick={() => (screen.value = { id: 'skirmish' })}>
+                {t('game.again')}
+              </button>
+              <button class="btn secondary" onClick={() => setWatching(true)}>
+                {t('game.watch')}
+              </button>
+              <button class="btn secondary" onClick={() => (screen.value = { id: 'menu' })}>
+                {t('game.exit')}
+              </button>
+            </nav>
+          </div>
         </div>
       )}
       {menu && (

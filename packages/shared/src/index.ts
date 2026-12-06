@@ -30,3 +30,4 @@ export * from './sim/commands';
 export * from './sim/nav';
 export * from './sim/hero';
 export * from './sim/sim';
+export * from './sim/bot';

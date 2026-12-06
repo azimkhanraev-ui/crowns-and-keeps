@@ -31,7 +31,20 @@ export function KingHud() {
         </div>
         <div class={`king-near${h.near ? ' on' : ''}`}>
           {t('king.near', { n: h.near })}
-          {h.near > 0 && <span class="aura">{t('king.aura')}</span>}
+          {h.near > 0 && <span class="aura">{t(h.rally > 0 ? 'king.auraRally' : 'king.aura')}</span>}
+        </div>
+        <div class="king-status">
+          {h.mounted && <span class="chip">♞ {t('king.mounted')}</span>}
+          {h.rally > 0 ? (
+            <span class="chip gold">📯 {t('king.rallyOn', { s: Math.ceil(h.rally) })}</span>
+          ) : h.rallyCd > 0 ? (
+            <span class="chip dim">📯 {Math.ceil(h.rallyCd)} с</span>
+          ) : (
+            <span class="chip">📯 {t('king.rallyReady')}</span>
+          )}
+          {h.nearKeep && h.restCd <= 0 && (
+            <span class="chip">♜ {t('king.restReady', { key: keyLabel(k.interact) })}</span>
+          )}
         </div>
         {h.wounded > 0 && <div class="king-wounded">{t('king.wounded', { s: Math.ceil(h.wounded) })}</div>}
       </div>
@@ -56,6 +69,15 @@ export function KingHud() {
         </span>
         <span>
           <kbd>ПКМ</kbd> {t('king.hint.block')}
+        </span>
+        <span>
+          <kbd>{keyLabel(k.mount)}</kbd> {t('king.hint.mount')}
+        </span>
+        <span>
+          <kbd>{keyLabel(k.edict)}</kbd> {t('king.hint.edict')}
+        </span>
+        <span>
+          <kbd>{keyLabel(k.interact)}</kbd> {t('king.hint.rest')}
         </span>
         <span>
           <kbd>{keyLabel(k.radial)}</kbd> {t('king.hint.radial')}

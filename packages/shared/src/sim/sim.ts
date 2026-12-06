@@ -12,11 +12,21 @@ import {
   walkable,
   type FlowField,
 } from './nav';
+import { botThink } from './bot';
 import { isCommand, type Command, type TimedCommand } from './commands';
 import type { MatchSettings } from './settings';
 import { ANIM, SIM_VERSION, type Order, type PlayerState, type SimState, type Unit } from './state';
 import { TPS, UNIT_TYPES, damage, unitType, type UnitTypeId } from './units';
-import { HERO, heroAttackCost, heroIncoming, heroStrike, heroTick, kingAura, newHero } from './hero';
+import {
+  HERO,
+  heroAction,
+  heroAttackCost,
+  heroIncoming,
+  heroStrike,
+  heroTick,
+  kingAura,
+  newHero,
+} from './hero';
 import type { KingInput } from './commands';
 
 /** Сторона площадки крепости в тайлах (крепость непроходима) */
@@ -57,7 +67,7 @@ export class Sim {
   private ys = new Int32Array(0);
   private alive = new Uint8Array(0);
   /** События тика для клиента (звуки, всплывающие сообщения) — не часть состояния */
-  events: { kind: 'hit' | 'death' | 'shot'; x: number; y: number }[] = [];
+  events: { kind: 'hit' | 'death' | 'shot' | 'rally'; x: number; y: number }[] = [];
 
   constructor(
     public state: SimState,
@@ -105,6 +115,7 @@ export class Sim {
       })),
       units: [],
       projectiles: [],
+      winner: -1,
     };
     const sim = new Sim(state, m);
     for (const p of state.players) sim.spawnStart(p);
@@ -236,6 +247,11 @@ export class Sim {
     if (!isCommand(cmd)) return { ok: false, error: 'error.badCommand' };
     const p = this.state.players[player];
     if (!p || p.defeated) return { ok: false, error: 'error.noPlayer' };
+    if (cmd.type === 'kingAction') {
+      const k = this.unit(p.king);
+      if (!k?.hero || k.dead) return { ok: false, error: 'error.noKing' };
+      return heroAction(this, k, cmd.action) ? { ok: true } : { ok: false, error: 'error.notNow' };
+    }
     if (cmd.type === 'king' || cmd.type === 'kingControl' || cmd.type === 'kingAutopilot') {
       const k = this.unit(p.king);
       if (!k?.hero) return { ok: false, error: 'error.noKing' };
@@ -411,6 +427,10 @@ export class Sim {
     }
     this.separate();
     this.flyProjectiles();
+    if (st.tick % TPS === 0) {
+      for (const p of st.players) if (!p.isHuman && !p.defeated) botThink(this, p.id);
+      this.checkVictory();
+    }
     // Павшие исчезают через CORPSE_TICKS
     if (st.tick % TPS === 0) {
       const before = st.units.length;
@@ -668,6 +688,24 @@ export class Sim {
     if (t.hp <= 0) this.kill(t);
   }
 
+  /** Поражение: пал король (режим «поражение») или погибло войско и король выбыл; победа — последняя сторона */
+  private checkVictory() {
+    const st = this.state;
+    if (st.winner >= 0) return;
+    for (const p of st.players) {
+      if (p.defeated) continue;
+      const army = st.units.some((u) => u.owner === p.id && !u.dead && !u.hero);
+      // Без войска держится, пока король в строю; ранен или пал — поражение
+      const k = this.unit(p.king);
+      const kingUp = !!k && !k.dead && k.hero!.woundedUntil <= st.tick;
+      if (!army && !kingUp) p.defeated = true;
+    }
+    const alive = st.players.filter((p) => !p.defeated);
+    const sides = new Set(alive.map((p) => (p.team ? -p.team : p.id)));
+    // Победитель — первый выживший игрок победившей стороны (его союзники тоже победили)
+    if (sides.size <= 1) st.winner = alive[0]?.id ?? -2;
+  }
+
   kill(t: Unit) {
     if (t.hero && this.state.settings.kingDeath !== 'defeat') {
       // Король не гибнет насовсем: ранение или возвращение в крепость (раздел 7)
@@ -873,9 +911,9 @@ function heroInput(k: Unit, input: KingInput, tick: number) {
   h.moveMag = input.moveMag;
   h.sprint = input.sprint;
   if (input.block && !h.block) h.blockAt = tick;
-  h.block = input.block && h.stunUntil <= tick;
+  h.block = input.block && !h.mounted && h.stunUntil <= tick;
   k.facing = input.facing;
-  if (input.dodge && h.dodgeUntil <= tick && h.stamina >= 25) {
+  if (input.dodge && !h.mounted && h.dodgeUntil <= tick && h.stamina >= 25) {
     h.dodgeUntil = tick + HERO.dodgeTicks;
     h.dodgeDir = input.moveMag > 0 ? input.moveDir : (input.facing + ANGLES / 2) % ANGLES;
     h.stamina -= 25;

@@ -19,6 +19,13 @@ export interface HeroHud {
   y: number;
   z: number;
   facing: number;
+  mounted: boolean;
+  /** Секунд до конца боевого клича и до его готовности */
+  rally: number;
+  rallyCd: number;
+  /** Секунд до готовности отдыха; рядом ли крепость */
+  restCd: number;
+  nearKeep: boolean;
 }
 
 /** Сообщения симуляции главному потоку */
@@ -31,6 +38,10 @@ export type FromWorker =
       units: Float32Array;
       projectiles: Float32Array;
       hero: HeroHud | null;
+      /** −1 — партия идёт; иначе победил этот игрок (и его союзники) */
+      winner: number;
+      /** Сторона игрока-человека: союзники победителя тоже победили */
+      won: boolean;
       events: { kind: string; x: number; y: number }[];
     }
   | { t: 'error'; message: string };

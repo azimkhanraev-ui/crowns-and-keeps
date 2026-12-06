@@ -26,6 +26,18 @@ export const HERO = {
   auraRadius: 10 * FX,
   auraBonus: 1.15,
   woundedTicks: 45 * TPS,
+  /** Конь: быстрее, но без блока и уклонения; копья бьют всадника сильнее */
+  mountTicks: TPS,
+  mountedMul: 1.8,
+  mountedSpearMul: 1.5,
+  /** Боевой клич: аура сильнее и шире на 10 с, перезарядка 60 с */
+  rallyTicks: 10 * TPS,
+  rallyCooldown: 60 * TPS,
+  rallyBonus: 1.3,
+  rallyRadius: 14 * FX,
+  /** Отдых у крепости: +35% здоровья и полная выносливость, раз в 30 с */
+  restRadius: 7 * FX,
+  restCooldown: 30 * TPS,
 } as const;
 
 export function newHero(): HeroState {
@@ -45,6 +57,11 @@ export function newHero(): HeroState {
     woundedUntil: 0,
     autopilot: 'army',
     blockAt: 0,
+    mounted: false,
+    mountUntil: 0,
+    rallyUntil: 0,
+    rallyReady: 0,
+    restReady: 0,
   };
 }
 
@@ -53,8 +70,11 @@ export function kingAura(sim: Sim, u: Unit): number {
   if (u.hero) return 1;
   const p = sim.state.players[u.owner];
   const k = p && sim.unit(p.king);
-  if (!k || k.hero!.woundedUntil > sim.state.tick) return 1;
-  return ilen(k.x - u.x, k.y - u.y) <= HERO.auraRadius ? HERO.auraBonus : 1;
+  if (!k || k.dead || k.hero!.woundedUntil > sim.state.tick) return 1;
+  const rally = k.hero!.rallyUntil > sim.state.tick;
+  const d = ilen(k.x - u.x, k.y - u.y);
+  if (rally && d <= HERO.rallyRadius) return HERO.rallyBonus;
+  return d <= HERO.auraRadius ? HERO.auraBonus : 1;
 }
 
 /** Каждый тик: выносливость, ранение, ручное движение или автопилот */
@@ -94,6 +114,8 @@ export function heroTick(sim: Sim, k: Unit) {
   }
   if (h.moveMag > 0) {
     let sp = Math.trunc((ut.speed * h.moveMag) / 255);
+    if (h.mounted) sp = Math.trunc(sp * HERO.mountedMul);
+    if (h.mountUntil > tick) sp = 0;
     if (h.block) sp = Math.trunc(sp / 2);
     else if (h.sprint && h.stamina > 1) {
       sp = Math.trunc(sp * HERO.sprintMul);
@@ -171,8 +193,9 @@ export function heroIncoming(sim: Sim, k: Unit, dmg: number, from: number, by?: 
     }
     return Math.max(1, Math.round(dmg * HERO.blockKeep));
   }
-  // Удар конницы на скаку сбивает с ног
-  if (by && unitType(by.type).cls === 'cavalry' && by.moving) {
+  if (h.mounted && by?.type === 'spearman') dmg = Math.round(dmg * HERO.mountedSpearMul);
+  // Удар конницы на скаку сбивает с ног (всадника — нет)
+  if (!h.mounted && by && unitType(by.type).cls === 'cavalry' && by.moving) {
     h.stunUntil = tick + Math.round(HERO.stunTicks * 0.6);
     k.anim = ANIM.hit;
     k.animAt = tick;
@@ -216,4 +239,34 @@ export function heroStrike(sim: Sim, k: Unit) {
 /** Ручной удар короля тратит выносливость */
 export function heroAttackCost(heavy: boolean): number {
   return heavy ? HERO.heavyCost : HERO.lightCost;
+}
+
+/** Действие короля (F — конь, Q — клич, E — отдых); false — сейчас нельзя */
+export function heroAction(sim: Sim, k: Unit, action: 'mount' | 'rally' | 'rest'): boolean {
+  const h = k.hero!;
+  const tick = sim.state.tick;
+  if (h.woundedUntil > tick || h.stunUntil > tick) return false;
+  if (action === 'mount') {
+    if (h.mountUntil > tick || k.strike) return false;
+    h.mounted = !h.mounted;
+    h.mountUntil = tick + HERO.mountTicks;
+    h.block = false;
+    return true;
+  }
+  if (action === 'rally') {
+    if (h.rallyReady > tick) return false;
+    h.rallyUntil = tick + HERO.rallyTicks;
+    h.rallyReady = tick + HERO.rallyCooldown;
+    sim.events.push({ kind: 'rally', x: k.x, y: k.y });
+    return true;
+  }
+  const p = sim.state.players[k.owner]!;
+  const kx = p.keepX * FX + FX / 2;
+  const ky = p.keepY * FX + FX / 2;
+  if (h.restReady > tick || ilen(k.x - kx, k.y - ky) > HERO.restRadius) return false;
+  const max = unitType(k.type).hp;
+  k.hp = Math.min(max, k.hp + Math.round(max * 0.35));
+  h.stamina = HERO.staminaMax;
+  h.restReady = tick + HERO.restCooldown;
+  return true;
 }

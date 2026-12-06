@@ -8,6 +8,7 @@ import {
   defaultMatch,
   icos,
   isin,
+  kingAura,
   type KingInput,
   type TimedCommand,
   type UnitTypeId,
@@ -207,4 +208,56 @@ describe('детерминизм (раздел 16)', () => {
     };
     expect(run()).toBe(run());
   }, 60000);
+});
+
+describe('король: конь, клич, отдых', () => {
+  function solo() {
+    const s = defaultMatch('actions');
+    s.mapSize = 'tiny';
+    const sim = Sim.create(s);
+    const k = sim.unit(sim.state.players[0]!.king)!;
+    sim.step([{ tick: 0, player: 0, cmd: { type: 'kingControl', manual: true } }]);
+    return { sim, k };
+  }
+  const run = (sim: Sim, n: number) => {
+    const k = sim.unit(sim.state.players[0]!.king)!;
+    const x0 = k.x;
+    for (let i = 0; i < n; i++)
+      sim.step([{ tick: sim.state.tick, player: 0, cmd: { type: 'king', input: input({ moveMag: 255 }) } }]);
+    return k.x - x0;
+  };
+
+  it('верхом король быстрее, но не блокирует', () => {
+    const a = solo();
+    const foot = run(a.sim, 20);
+    const b = solo();
+    b.sim.step([{ tick: b.sim.state.tick, player: 0, cmd: { type: 'kingAction', action: 'mount' } }]);
+    for (let i = 0; i < HERO.mountTicks + 1; i++) b.sim.step();
+    expect(b.k.hero!.mounted).toBe(true);
+    const horse = run(b.sim, 20);
+    expect(horse).toBeGreaterThan(foot * 1.5);
+    b.sim.step([{ tick: b.sim.state.tick, player: 0, cmd: { type: 'king', input: input({ block: true }) } }]);
+    expect(b.k.hero!.block).toBe(false);
+  });
+
+  it('клич усиливает ауру и уходит на перезарядку', () => {
+    const { sim, k } = solo();
+    const near = sim.spawn(0, 'spearman', k.x + 12 * FX, k.y);
+    expect(kingAura(sim, near)).toBe(1);
+    expect(sim.apply(0, { type: 'kingAction', action: 'rally' })).toMatchObject({ ok: true });
+    expect(kingAura(sim, near)).toBe(HERO.rallyBonus);
+    expect(sim.apply(0, { type: 'kingAction', action: 'rally' })).toMatchObject({ ok: false });
+  });
+
+  it('отдых лечит только у крепости', () => {
+    const { sim, k } = solo();
+    const p = sim.state.players[0]!;
+    k.hp = 100;
+    k.x = p.keepX * FX + 20 * FX;
+    expect(sim.apply(0, { type: 'kingAction', action: 'rest' })).toMatchObject({ ok: false });
+    k.x = p.keepX * FX + 3 * FX;
+    k.y = p.keepY * FX;
+    expect(sim.apply(0, { type: 'kingAction', action: 'rest' })).toMatchObject({ ok: true });
+    expect(k.hp).toBeGreaterThan(100);
+  });
 });

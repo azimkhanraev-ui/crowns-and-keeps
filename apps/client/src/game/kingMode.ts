@@ -41,6 +41,7 @@ export class KingMode {
   private radialVec = { x: 0, y: 0 };
   private hasPred = false;
   private time = 0;
+  private hud: HeroHud | null = null;
 
   constructor(
     private ground: (x: number, z: number) => number,
@@ -118,16 +119,28 @@ export class KingMode {
       lockedOn.value = lockedOn.value ? 0 : (this.pickTarget(views, me)?.id ?? 0);
       return true;
     }
+    const hud = this.hud;
     if (is('mount', e.code)) {
-      showToast('king.soonHorse');
+      if (!e.repeat && hud && !hud.wounded) this.send({ type: 'kingAction', action: 'mount' });
       return true;
     }
     if (is('edict', e.code)) {
-      showToast('king.soonEdict');
+      if (e.repeat || !hud) return true;
+      if (hud.rallyCd > 0) showToast('king.rallyWait', { s: Math.ceil(hud.rallyCd) });
+      else {
+        this.send({ type: 'kingAction', action: 'rally' });
+        showToast('king.rallied');
+      }
       return true;
     }
     if (is('interact', e.code)) {
-      showToast('king.soonInteract');
+      if (e.repeat || !hud) return true;
+      if (!hud.nearKeep) showToast('king.restFar');
+      else if (hud.restCd > 0) showToast('king.restWait', { s: Math.ceil(hud.restCd) });
+      else {
+        this.send({ type: 'kingAction', action: 'rest' });
+        showToast('king.rested');
+      }
       return true;
     }
     if (/^Digit[1-4]$/.test(e.code)) return true;
@@ -205,6 +218,7 @@ export class KingMode {
     camera: THREE.PerspectiveCamera,
   ) {
     this.time += dt;
+    this.hud = hud;
     const k = controls.value.keys;
     const down = (a: keyof typeof k) => keys.has(k[a]) || (k[a] === 'ShiftLeft' && keys.has('ShiftRight'));
     // Удержание ЛКМ — сильный удар срабатывает сразу по достижении порога
@@ -252,7 +266,8 @@ export class KingMode {
       }
       if (mag && !wounded) {
         let sp = KING_SPEED;
-        if (this.block) sp /= 2;
+        if (hud?.mounted) sp *= HERO.mountedMul;
+        if (this.block && !hud?.mounted) sp /= 2;
         else if (sprint && hud && hud.stamina > 1) sp *= HERO.sprintMul;
         this.pred.x += (mx / mag) * sp * dt;
         this.pred.z += (mz / mag) * sp * dt;

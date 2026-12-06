@@ -50,6 +50,8 @@ function snapshot() {
       if (u.hero.manual) f |= FLAG.manual;
       if (u.hero.block) f |= FLAG.block;
       if (u.hero.woundedUntil > st.tick) f |= FLAG.wounded;
+      if (u.hero.mounted) f |= FLAG.mounted;
+      if (u.hero.rallyUntil > st.tick) f |= FLAG.rally;
     }
     units[o + S.flags] = f;
   });
@@ -72,7 +74,8 @@ function snapshot() {
     );
   });
   let hero: HeroHud | null = null;
-  const k = s.unit(st.players[HUMAN]!.king);
+  const me = st.players[HUMAN]!;
+  const k = s.unit(me.king);
   if (k?.hero) {
     let near = 0;
     for (const u of st.units)
@@ -89,12 +92,27 @@ function snapshot() {
       y: s.ground(k.x, k.y) / FX,
       z: k.y / FX,
       facing: k.facing * RAD,
+      mounted: k.hero.mounted,
+      rally: Math.max(0, (k.hero.rallyUntil - st.tick) / TPS),
+      rallyCd: Math.max(0, (k.hero.rallyReady - st.tick) / TPS),
+      restCd: Math.max(0, (k.hero.restReady - st.tick) / TPS),
+      nearKeep: ilen(k.x - (me.keepX * FX + FX / 2), k.y - (me.keepY * FX + FX / 2)) <= HERO.restRadius,
     };
   }
-  post({ t: 'frame', tick: st.tick, tickMs, units, projectiles, hero, events: s.events }, [
-    units.buffer,
-    projectiles.buffer,
-  ]);
+  post(
+    {
+      t: 'frame',
+      tick: st.tick,
+      tickMs,
+      units,
+      projectiles,
+      hero,
+      events: s.events,
+      winner: st.winner,
+      won: st.winner === HUMAN || (st.winner >= 0 && !s.enemies(HUMAN, st.winner)),
+    },
+    [units.buffer, projectiles.buffer],
+  );
 }
 
 function loop() {

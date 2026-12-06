@@ -119,3 +119,18 @@ describe('контрсистема', () => {
     expect(damage(T.knight, T.archer)).toBeGreaterThan(damage(T.knight, T.spearman));
   });
 });
+
+describe('партия до конца', () => {
+  it('бот нападает сам, и партия заканчивается победой одной стороны', () => {
+    const s = defaultMatch('war');
+    s.mapSize = 'tiny';
+    s.players.forEach((p) => {
+      p.isHuman = false;
+      p.difficulty = 'king';
+    });
+    const sim = Sim.create(s);
+    for (let i = 0; i < 20 * 60 * 8 && sim.state.winner < 0; i++) sim.step();
+    expect(sim.state.winner).toBeGreaterThanOrEqual(0);
+    expect(sim.state.players.filter((p) => p.defeated).length).toBe(1);
+  }, 60000);
+});

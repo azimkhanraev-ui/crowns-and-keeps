@@ -253,4 +253,26 @@ export const UNIT_MODELS: Record<string, UnitModel> = {
       shield: 'shield',
     }),
   },
+  /** Король верхом (F) */
+  kingMounted: {
+    scale: 1.1,
+    mounted: true,
+    parts: [
+      { key: 'horse', joint: 'root', pivot: [0, 0, 0] },
+      { key: 'horseCloth', joint: 'root', pivot: [0, 0, 0], team: true },
+      { key: 'horseLeg', joint: 'hlegFL', pivot: [0.32, 0.56, -0.1] },
+      { key: 'horseLeg', joint: 'hlegFR', pivot: [0.32, 0.56, 0.1] },
+      { key: 'horseLeg', joint: 'hlegBL', pivot: [-0.32, 0.56, -0.1] },
+      { key: 'horseLeg', joint: 'hlegBR', pivot: [-0.32, 0.56, 0.1] },
+      { key: 'legRider', joint: 'root', pivot: [0, RIDE + 0.1, -0.12] },
+      { key: 'legRider', joint: 'root', pivot: [0, RIDE + 0.1, 0.12] },
+      { key: 'torsoKing', joint: 'root', pivot: [0, RIDE + 0.1, 0], team: true },
+      { key: 'torsoKingTrim', joint: 'root', pivot: [0, RIDE + 0.1, 0] },
+      { key: 'head', joint: 'head', pivot: [0, RIDE + 0.48, 0] },
+      { key: 'crown', joint: 'head', pivot: [0, RIDE + 0.48, 0], detail: true },
+      { key: 'armMail', joint: 'armL', pivot: [0, RIDE + 0.44, -0.19] },
+      { key: 'armMail', joint: 'armR', pivot: [0, RIDE + 0.44, 0.19] },
+      { key: 'kingSword', joint: 'armR', pivot: [0, RIDE + 0.44, 0.19], detail: true },
+    ],
+  },
 };
