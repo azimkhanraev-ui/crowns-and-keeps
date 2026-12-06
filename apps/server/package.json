@@ -1,0 +1,14 @@
+{
+  "name": "@ck/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "start": "node dist/main.js",
+    "build": "esbuild src/main.ts --bundle --platform=node --format=esm --target=node22 --outfile=dist/main.js --packages=external --alias:@ck/shared=../../packages/shared/src/index.ts"
+  },
+  "dependencies": {
+    "ws": "^8.23.1"
+  }
+}

@@ -1,0 +1,35 @@
+import js from '@eslint/js';
+import tseslint from 'typescript-eslint';
+
+export default tseslint.config(
+  { ignores: ['**/dist/**', '**/node_modules/**', '**/coverage/**'] },
+  js.configs.recommended,
+  ...tseslint.configs.recommended,
+  {
+    rules: {
+      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+      '@typescript-eslint/consistent-type-imports': 'error',
+    },
+  },
+  {
+    files: ['packages/shared/src/**/*.ts'],
+    rules: {
+      'no-restricted-properties': [
+        'error',
+        { object: 'Math', property: 'random', message: 'Используйте state.rng — логика детерминирована.' },
+        { object: 'Date', property: 'now', message: 'Логика не должна зависеть от времени.' },
+        {
+          object: 'Math',
+          property: 'sin',
+          message: 'Тригонометрия не побитово воспроизводима между движками.',
+        },
+        {
+          object: 'Math',
+          property: 'cos',
+          message: 'Тригонометрия не побитово воспроизводима между движками.',
+        },
+      ],
+      'no-restricted-globals': ['error', 'window', 'document', 'localStorage'],
+    },
+  },
+);
