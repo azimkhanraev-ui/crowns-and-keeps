@@ -1,5 +1,5 @@
 import { useMemo } from 'preact/hooks';
-import { armsToSvg, generateArms } from './heraldry';
+import { armsToSvg, generateArms } from '@ck/shared';
 
 let uidCounter = 0;
 

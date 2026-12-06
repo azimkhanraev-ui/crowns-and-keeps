@@ -1,0 +1,73 @@
+---
+import { LOCALES, LOCALE_NAMES, localeHref, useT, type Locale } from '../i18n';
+import Arms from './Arms.astro';
+import { NAV } from '../data/nav';
+
+interface Props {
+  lang: Locale;
+  route: string;
+}
+const { lang, route } = Astro.props;
+const t = useT(lang);
+const homeArms = { field: 'gules', second: 'or', division: 'chief', charge: 'crown', chargeTincture: 'or' } as const;
+const isActive = (r: string) => (r === '/' ? route === '/' : route.startsWith(r));
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href={localeHref(lang, '/')}>
+      <Arms arms={homeArms} uid="brand" size="sm" />
+      <span class="brand-name">{t('site.name')}</span>
+    </a>
+    <nav class="nav-desktop" aria-label={t('nav.main')}>
+      <ul class="nav-list">
+          {
+            NAV.map((item) => (
+              <li>
+                <a href={localeHref(lang, item.route)} aria-current={isActive(item.route) ? 'page' : undefined}>
+                  {t(item.key)}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+    </nav>
+    <details class="nav-mobile">
+      <summary class="nav-toggle">{t('nav.menu')}</summary>
+      <nav aria-label={t('nav.main')}>
+        <ul class="nav-list">
+          {
+            NAV.map((item) => (
+              <li>
+                <a href={localeHref(lang, item.route)} aria-current={isActive(item.route) ? 'page' : undefined}>
+                  {t(item.key)}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </details>
+    <div class="header-tools">
+      <ul class="lang-switch" aria-label={t('nav.lang')}>
+        {
+          LOCALES.map((l) => (
+            <li>
+              <a href={localeHref(l, route)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>
+                {l.toUpperCase()}
+                <span class="visually-hidden"> — {LOCALE_NAMES[l]}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <button class="theme-toggle" type="button" data-theme-toggle hidden aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path class="sun" d="M12 7a5 5 0 1 0 0 10a5 5 0 0 0 0-10Z M12 1v3 M12 20v3 M1 12h3 M20 12h3 M4.2 4.2l2.1 2.1 M17.7 17.7l2.1 2.1 M4.2 19.8l2.1-2.1 M17.7 6.3l2.1-2.1"></path>
+          <path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"></path>
+        </svg>
+        <span class="visually-hidden">{t('theme.toggle')}</span>
+      </button>
+    </div>
+  </div>
+</header>

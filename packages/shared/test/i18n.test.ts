@@ -15,3 +15,15 @@ describe('i18n', () => {
     expect(translate('ru', 'event.newYear', { year: 1004 })).toBe('Наступил 1004 год');
   });
 });
+
+describe('королевства', () => {
+  it('у каждого королевства есть все тексты на обоих языках', async () => {
+    const { KINGDOMS, KINGDOM_TEXT_FIELDS } = await import('../src');
+    expect(KINGDOMS.length).toBeGreaterThanOrEqual(8);
+    for (const k of KINGDOMS)
+      for (const f of KINGDOM_TEXT_FIELDS) {
+        expect(DICTS.ru[`kingdom.${k.id}.${f}`]).toBeTruthy();
+        expect(DICTS.en[`kingdom.${k.id}.${f}`]).toBeTruthy();
+      }
+  });
+});

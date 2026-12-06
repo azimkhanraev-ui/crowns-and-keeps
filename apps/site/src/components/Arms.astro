@@ -1,0 +1,17 @@
+---
+import { armsToSvg, type CoatOfArms } from '@ck/shared';
+
+interface Props {
+  arms: CoatOfArms;
+  /** Уникальный id на странице */
+  uid: string;
+  /** Подпись для скринридеров; без неё герб декоративный */
+  title?: string;
+  size?: 'sm' | 'md' | 'lg' | 'xl';
+  class?: string;
+}
+const { arms, uid, title, size = 'md', class: cls = '' } = Astro.props;
+const svg = armsToSvg(arms, uid, title);
+---
+
+<span class:list={['arms', `arms-${size}`, cls]} set:html={svg} />

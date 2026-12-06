@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Arms from '../components/Arms.astro';
+import { localeHref, useT, type Locale } from '../i18n';
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const arms = { field: 'gules', second: 'or', division: 'chief', charge: 'crown', chargeTincture: 'or' } as const;
+---
+
+<Base lang={lang} route="/">
+  <section class="section">
+    <div class="container section-head">
+      <Arms arms={arms} uid="hero" size="xl" />
+      <h1>{t('site.name')}</h1>
+      <p class="lead">{t('site.tagline')}</p>
+      <p>
+        <a class="btn btn-primary" href={localeHref(lang, '/download/')}>{t('hero.downloadAll')}</a>
+        <a class="btn btn-secondary" href={localeHref(lang, '/play/')}>{t('hero.play')}</a>
+      </p>
+    </div>
+  </section>
+</Base>
