@@ -112,6 +112,7 @@ export function createGame(settings: GameSettings): GameState {
     leaderId: choices[i]!.leaderId,
     isHuman: p.isHuman,
     difficulty: p.difficulty,
+    handicap: p.handicap ?? false,
     personality: p.personality === 'random' ? pick(rng, PERSONALITIES) : p.personality,
     color: PLAYER_COLORS[i % PLAYER_COLORS.length] as number,
     alive: true,
@@ -131,7 +132,9 @@ export function createGame(settings: GameSettings): GameState {
     nextId: 1,
   };
   for (const p of players) {
-    for (const type of startUnitsFor(settings.gameLength)) {
+    // Гандикап новичка: пока экономики нет — лишний разведчик; с экономикой добавится +10% ресурсов (CIVS.md, V11)
+    const units = [...startUnitsFor(settings.gameLength), ...(p.handicap ? (['scout'] as const) : [])];
+    for (const type of units) {
       const probe = { id: -1, owner: p.id, type, tile: p.startTile, moves: 0, hp: 0 };
       const spot = [p.startTile, ...neighbors(p.startTile, map.width, map.height)].find((t) =>
         canStopAt(state, { ...probe, tile: t }, t),

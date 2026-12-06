@@ -4,6 +4,9 @@ import { allHumansEnded, applyCommand, type Command, type GameEvent } from '../r
 import { createGame, defaultSettings } from '../rules/game';
 import { resolveTurn } from '../rules/turn';
 import { getPlayerView } from '../rules/view';
+import { hashValue } from '../core/hash';
+import { CIVS } from '../data/civRegistry';
+import { applyBan, applyPick, finalChoices, initPicks, needsPicks, viewPicks, type PickState } from './draft';
 import {
   ONLINE_LIMITS,
   ROOM_CODE_ALPHABET,
@@ -30,6 +33,7 @@ interface Seat {
   nick: string;
   peer: Peer | null;
   playerId: number;
+  beginner: boolean;
 }
 
 export interface Room {
@@ -38,11 +42,16 @@ export interface Room {
   seats: Seat[];
   hostToken: string;
   state: GameState | null;
+  /** Выбор держав до старта */
+  picks: PickState;
   /** Когда комната опустела (для уборки) */
   emptySince: number | null;
 }
 
 export const ROOM_TTL_MS = 10 * 60 * 1000;
+
+/** Отпечаток данных держав (показывается в лобби: совпадают ли данные у всех) */
+export const CIVS_DATA_HASH = hashValue(CIVS);
 
 /** Источники случайности и времени (ядро не трогает Math.random и Date.now само). */
 export interface RoomsEnv {
@@ -88,9 +97,10 @@ export class Rooms {
     const room: Room = {
       code,
       options,
-      seats: [{ token: peer.token, nick: peer.nick, peer, playerId: 0 }],
+      seats: [{ token: peer.token, nick: peer.nick, peer, playerId: 0, beginner: false }],
       hostToken: peer.token,
       state: null,
+      picks: initPicks(options, 1),
       emptySince: null,
     };
     this.rooms.set(code, room);
@@ -115,7 +125,15 @@ export class Rooms {
     if (room.state) return 'net.alreadyStarted';
     if (room.seats.length >= ONLINE_LIMITS.maxHumans) return 'net.roomFull';
     this.leave(peer);
-    room.seats.push({ token: peer.token, nick: peer.nick, peer, playerId: room.seats.length });
+    room.seats.push({
+      token: peer.token,
+      nick: peer.nick,
+      peer,
+      playerId: room.seats.length,
+      beginner: false,
+    });
+    // Состав изменился — выбор держав начинается заново
+    room.picks = initPicks(room.options, room.seats.length);
     room.emptySince = null;
     this.byToken.set(peer.token, code);
     this.broadcastRoom(room);
@@ -147,6 +165,7 @@ export class Rooms {
     } else {
       room.seats = room.seats.filter((s) => s !== seat);
       room.seats.forEach((s, i) => (s.playerId = i));
+      room.picks = initPicks(room.options, room.seats.length);
       this.byToken.delete(peer.token);
       if (room.hostToken === peer.token && room.seats[0]) room.hostToken = room.seats[0].token;
     }
@@ -180,10 +199,50 @@ export class Rooms {
     if (room.hostToken !== peer.token) return 'net.notHost';
     if (room.state) return 'net.alreadyStarted';
     if (room.seats.length + room.options.bots < 2) return 'net.needPlayers';
+    if (needsPicks(room.options) && room.picks.phase !== 'done') return 'net.picksPending';
     room.state = createGame(buildSettings(room, this.env));
     for (const s of room.seats) this.sendState(room, s, []);
     this.broadcastRoom(room);
     return null;
+  }
+
+  /** Запрет державы (баны по кругу) */
+  ban(peer: Peer, civId: string): string | null {
+    const found = this.seatOf(peer);
+    if (!found) return 'net.noRoom';
+    if (found.room.state) return 'net.alreadyStarted';
+    const err = applyBan(found.room.picks, found.room.options, found.index, civId);
+    if (!err) this.broadcastRoom(found.room);
+    return err;
+  }
+
+  /** Выбор державы и правителя (фиксируется сразу) */
+  pick(peer: Peer, civId: string, leaderId: string): string | null {
+    const found = this.seatOf(peer);
+    if (!found) return 'net.noRoom';
+    if (found.room.state) return 'net.alreadyStarted';
+    const err = applyPick(found.room.picks, found.room.options, found.index, civId, leaderId);
+    if (!err) this.broadcastRoom(found.room);
+    return err;
+  }
+
+  /** Хост включает или выключает гандикап новичка для места */
+  setBeginner(peer: Peer, seat: number, on: boolean): string | null {
+    const room = this.roomOf(peer.token);
+    if (!room) return 'net.noRoom';
+    if (room.hostToken !== peer.token) return 'net.notHost';
+    if (room.state) return 'net.alreadyStarted';
+    const s = room.seats[seat];
+    if (!s) return 'net.badMessage';
+    s.beginner = on;
+    this.broadcastRoom(room);
+    return null;
+  }
+
+  private seatOf(peer: Peer): { room: Room; index: number } | null {
+    const room = this.roomOf(peer.token);
+    const index = room ? room.seats.findIndex((s) => s.token === peer.token) : -1;
+    return room && index >= 0 ? { room, index } : null;
   }
 
   command(peer: Peer, cmd: Command): string | null {
@@ -237,9 +296,16 @@ export class Rooms {
         online: !!s.peer,
         host: s.token === room.hostToken,
         playerId: room.state ? s.playerId : undefined,
+        beginner: s.beginner,
       })),
       options: room.options,
       started: !!room.state,
+      picks: viewPicks(
+        room.picks,
+        room.options,
+        room.seats.findIndex((s) => s.token === token),
+      ),
+      dataHash: CIVS_DATA_HASH,
     };
   }
 
@@ -270,16 +336,22 @@ export function buildSettings(room: Room, env: RoomsEnv): GameSettings {
     room.options.worldType === 'random' ? worlds[env.randomInt(worlds.length)]! : room.options.worldType;
   const human = base.players[0]!;
   const bot = base.players[1]!;
+  const choices = finalChoices(room.picks, room.options, room.options.bots, base.seed);
   return {
     ...base,
+    gameLength: room.options.gameLength,
     mapSize: room.options.mapSize,
     width: size.width,
     height: size.height,
     worldType,
     fogOfWar: room.options.fogOfWar,
     players: [
-      ...room.seats.map((s) => ({ ...human, name: s.nick })),
-      ...Array.from({ length: room.options.bots }, (_, i) => ({ ...bot, name: `Бот ${i + 1}` })),
+      ...room.seats.map((s, i) => ({ ...human, ...choices[i]!, name: s.nick, handicap: s.beginner })),
+      ...Array.from({ length: room.options.bots }, (_, i) => ({
+        ...bot,
+        ...choices[room.seats.length + i]!,
+        name: `Бот ${i + 1}`,
+      })),
     ],
   };
 }

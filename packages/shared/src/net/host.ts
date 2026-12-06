@@ -132,6 +132,21 @@ export class GameHost {
         case 'cmd':
           error = rooms.command(peer, msg.cmd);
           break;
+        case 'ban':
+          error = typeof msg.civId === 'string' ? rooms.ban(peer, msg.civId) : 'net.badMessage';
+          break;
+        case 'pick':
+          error =
+            typeof msg.civId === 'string' && typeof msg.leaderId === 'string'
+              ? rooms.pick(peer, msg.civId, msg.leaderId)
+              : 'net.badMessage';
+          break;
+        case 'beginner':
+          error =
+            Number.isInteger(msg.seat) && typeof msg.on === 'boolean'
+              ? rooms.setBeginner(peer, msg.seat, msg.on)
+              : 'net.badMessage';
+          break;
       }
       if (error) send({ t: 'error', code: error });
     };

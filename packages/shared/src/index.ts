@@ -33,3 +33,5 @@ export * from './data/civRegistry';
 export * from './data/civValidate';
 export * from './core/migrate';
 export * from './data/describe';
+export * from './net/draft';
+export * from './portrait';

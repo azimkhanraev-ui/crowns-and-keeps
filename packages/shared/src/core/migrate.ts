@@ -56,6 +56,7 @@ export function migrateState(raw: unknown): GameState {
         civId: resolved[i]!.civId,
         leaderId: resolved[i]!.leaderId,
         techs: rest.techs ?? startingTechs(settings.gameLength),
+        handicap: rest.handicap ?? false,
       };
     }),
   };

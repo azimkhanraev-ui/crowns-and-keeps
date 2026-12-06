@@ -2,16 +2,18 @@
 import type { Command, GameEvent } from '../rules/commands';
 import type { PlayerView } from '../rules/view';
 import type { MapSizeId, WorldType } from '../data/settings';
+import { isPickRules, type PickRules, type PickView } from './draft';
 
-export const PROTOCOL_VERSION = 2;
+/** 3 — выбор держав в лобби: длина партии, режим выбора, баны, драфт */
+export const PROTOCOL_VERSION = 3;
 
 /** Сетевой размер карты: без «огромной» и «своей» — сервер считает партии всех комнат. */
 export const ONLINE_MAP_SIZES = ['tiny', 'small', 'medium', 'large'] as const;
 export type OnlineMapSize = (typeof ONLINE_MAP_SIZES)[number] & MapSizeId;
 export const ONLINE_LIMITS = { maxHumans: 8, maxBots: 6, codeLength: 5, nickMax: 24 } as const;
 
-/** Параметры комнаты, которые выбирает хост. */
-export interface RoomOptions {
+/** Параметры комнаты, которые выбирает хост (включая правила выбора держав). */
+export interface RoomOptions extends PickRules {
   mapSize: OnlineMapSize;
   worldType: Exclude<WorldType, 'random'> | 'random';
   bots: number;
@@ -24,6 +26,8 @@ export interface SeatInfo {
   host: boolean;
   /** Номер игрока в партии (после старта) */
   playerId?: number;
+  /** Хост включил этому игроку гандикап новичка */
+  beginner: boolean;
 }
 
 export interface RoomInfo {
@@ -32,6 +36,10 @@ export interface RoomInfo {
   seats: SeatInfo[];
   options: RoomOptions;
   started: boolean;
+  /** Состояние выбора держав (то, что видно этому игроку) */
+  picks: PickView;
+  /** Отпечаток данных держав у хозяина партии: если не совпадает со своим — данные правили вручную */
+  dataHash: string;
 }
 
 export type ClientMessage =
@@ -41,6 +49,9 @@ export type ClientMessage =
   | { t: 'join'; code: string; nick?: string }
   | { t: 'leave' }
   | { t: 'start' }
+  | { t: 'ban'; civId: string }
+  | { t: 'pick'; civId: string; leaderId: string }
+  | { t: 'beginner'; seat: number; on: boolean }
   | { t: 'cmd'; cmd: Command };
 
 export type ServerMessage =
@@ -51,7 +62,18 @@ export type ServerMessage =
   | { t: 'left' }
   | { t: 'state'; view: PlayerView; events: GameEvent[] };
 
-const CLIENT_TYPES = new Set(['hello', 'ping', 'create', 'join', 'leave', 'start', 'cmd']);
+const CLIENT_TYPES = new Set([
+  'hello',
+  'ping',
+  'create',
+  'join',
+  'leave',
+  'start',
+  'cmd',
+  'ban',
+  'pick',
+  'beginner',
+]);
 
 /** Только форма сообщения; содержимое проверяет обработчик (сообщение пришло из сети). */
 export function isClientMessage(v: unknown): v is ClientMessage {
@@ -72,7 +94,8 @@ export function isRoomOptions(v: unknown): v is RoomOptions {
     Number.isInteger(o.bots) &&
     o.bots >= 0 &&
     o.bots <= ONLINE_LIMITS.maxBots &&
-    typeof o.fogOfWar === 'boolean'
+    typeof o.fogOfWar === 'boolean' &&
+    isPickRules(o)
   );
 }
 

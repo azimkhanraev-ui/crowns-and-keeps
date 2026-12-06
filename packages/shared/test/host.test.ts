@@ -30,7 +30,17 @@ function setup() {
   return { host, client, hello };
 }
 
-const OPTS = { mapSize: 'tiny', worldType: 'plains', bots: 0, fogOfWar: true } as const;
+const OPTS = {
+  mapSize: 'tiny',
+  worldType: 'plains',
+  bots: 0,
+  fogOfWar: true,
+  gameLength: 'world',
+  pickMode: 'randomUnique',
+  bans: 0,
+  blind: false,
+  duplicates: false,
+} as const;
 
 describe('хост P2P', () => {
   it('комнату с кодом хоста создаёт только его собственный игрок', () => {

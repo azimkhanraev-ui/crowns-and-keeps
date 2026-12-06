@@ -396,3 +396,18 @@ export function leaveOnline(): void {
   netRole.value = null;
   netStatus.value = 'idle';
 }
+
+/** Выбор державы в лобби */
+export function sendPick(civId: string, leaderId: string): void {
+  link?.send({ t: 'pick', civId, leaderId });
+}
+
+/** Запрет державы в лобби */
+export function sendBan(civId: string): void {
+  link?.send({ t: 'ban', civId });
+}
+
+/** Хост: гандикап новичка для места */
+export function sendBeginner(seat: number, on: boolean): void {
+  link?.send({ t: 'beginner', seat, on });
+}

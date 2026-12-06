@@ -65,6 +65,16 @@ try {
   await host.getByText('Боб').waitFor({ timeout: 30000 });
   console.log('гость подключился напрямую');
 
+  // Свободный выбор держав: каждый выбирает в окне выбора
+  for (const p of [host, guest]) {
+    await p.getByRole('button', { name: 'Выбрать державу…' }).click();
+    await p.locator('.picker').waitFor();
+    if (p === host) await shot(p, 'civ-picker');
+    await p.getByRole('button', { name: 'Выбрать', exact: true }).click();
+  }
+  await host.getByText('Все выбрали').waitFor({ timeout: 10000 });
+  await shot(host, 'p2p-lobby-picked');
+
   await host.getByRole('button', { name: 'Начать партию' }).click();
   await host.waitForSelector('.topbar', { timeout: 20000 });
   await guest.waitForSelector('.topbar', { timeout: 20000 });

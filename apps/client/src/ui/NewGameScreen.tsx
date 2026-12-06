@@ -29,6 +29,8 @@ import {
 import { lang, t } from '../i18n';
 import { screen } from './App';
 import { busy, newGame } from '../game/store';
+import { CivArms, CivPicker, Portrait } from './CivPicker';
+import { findCiv, findLeader } from '@ck/shared';
 
 const SIZE_IDS: MapSizeId[] = ['tiny', 'small', 'medium', 'large', 'huge', 'custom'];
 const FREQS: EventFrequency[] = ['off', 'rare', 'normal', 'frequent'];
@@ -100,6 +102,7 @@ function initialSettings(): GameSettings {
 
 export function NewGameScreen() {
   const [s, setS] = useState<GameSettings>(initialSettings);
+  const [picking, setPicking] = useState(false);
   const update = (patch: Partial<GameSettings>) => setS({ ...s, ...patch });
   const bots = s.players.filter((p) => !p.isHuman);
   const human = s.players[0] as PlayerSetup;
@@ -235,6 +238,24 @@ export function NewGameScreen() {
                 }
               />
             </label>
+            <div class="field">
+              <span>{t('setup.civ')}</span>
+              <button class="btn small secondary civ-choice" onClick={() => setPicking(true)}>
+                {(() => {
+                  const civ = findCiv(human.civId);
+                  const leader = findLeader(human.civId, human.leaderId);
+                  return civ && leader ? (
+                    <>
+                      <Portrait civ={civ} leader={leader} size={28} />
+                      {loc(leader.name, lang.value)} · {loc(civ.name, lang.value)}
+                      <CivArms civ={civ} size={18} />
+                    </>
+                  ) : (
+                    t('civ.random')
+                  );
+                })()}
+              </button>
+            </div>
             <label class="field">
               <span>{t('setup.fog')}</span>
               <input
@@ -379,6 +400,17 @@ export function NewGameScreen() {
           </section>
         </div>
 
+        {picking && (
+          <CivPicker
+            length={s.gameLength}
+            disabled={new Set(bots.filter((b) => b.civId !== 'random').map((b) => b.civId))}
+            onClose={() => setPicking(false)}
+            onPick={(civId, leaderId) => {
+              setPicking(false);
+              update({ players: [{ ...human, civId, leaderId }, ...bots] });
+            }}
+          />
+        )}
         {isHeavyGame(s) && <p class="warning">{t('setup.heavyWarning')}</p>}
         {crowded && <p class="warning">{t('setup.crowded', { max: maxPlayers })}</p>}
         {errors.map((e) => (

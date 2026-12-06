@@ -5,9 +5,26 @@ import {
   ONLINE_MAP_SIZES,
   WORLD_TYPES,
   normalizeRoomCode,
+  CIVS_DATA_HASH,
+  ERA_ROMAN,
+  GAME_LENGTHS,
+  GAME_LENGTH_IDS,
+  MAX_BANS,
+  PICK_MODES,
+  PICK_SPREAD_WARN,
+  findCiv,
+  findLeader,
+  loc,
+  pickSpread,
+  type CivChoice,
+  type GameLength,
+  type PickMode,
+  type RoomInfo,
   type RoomOptions,
 } from '@ck/shared';
-import { t } from '../i18n';
+import { lang, t } from '../i18n';
+import { CivArms, CivPicker, Portrait } from './CivPicker';
+import { sendBan, sendBeginner, sendPick } from '../game/online';
 import { screen } from './App';
 import { getServerUrl } from '../config';
 import { netError, netRole } from '../game/online';
@@ -24,7 +41,17 @@ import {
 } from '../game/online';
 
 const OPTIONS_KEY = 'ck.roomOptions';
-const DEFAULT_OPTIONS: RoomOptions = { mapSize: 'small', worldType: 'continents', bots: 1, fogOfWar: true };
+const DEFAULT_OPTIONS: RoomOptions = {
+  mapSize: 'small',
+  worldType: 'continents',
+  bots: 1,
+  fogOfWar: true,
+  gameLength: 'world',
+  pickMode: 'free',
+  bans: 0,
+  blind: false,
+  duplicates: false,
+};
 
 function loadOptions(): RoomOptions {
   try {
@@ -42,6 +69,7 @@ export function OnlineScreen() {
   const [nick, setNick] = useState(savedNick());
   const [code, setCode] = useState('');
   const [opts, setOpts] = useState<RoomOptions>(loadOptions);
+  const [picker, setPicker] = useState<'pick' | 'ban' | null>(null);
   const status = netStatus.value;
   const r = room.value;
 
@@ -84,6 +112,19 @@ export function OnlineScreen() {
                 {s.nick}
                 {s.host && <small> · {t('online.host')}</small>}
                 {i === r.you && <small> · {t('online.you')}</small>}
+                <SeatPick room={r} seat={i} />
+                {me?.host ? (
+                  <label class="check" title={t('online.beginnerHint')}>
+                    <input
+                      type="checkbox"
+                      checked={s.beginner}
+                      onChange={(e) => sendBeginner(i, (e.target as HTMLInputElement).checked)}
+                    />
+                    {t('online.beginner')}
+                  </label>
+                ) : (
+                  s.beginner && <small title={t('online.beginnerHint')}> · {t('online.beginner')}</small>
+                )}
               </li>
             ))}
             {Array.from({ length: r.options.bots }, (_, i) => (
@@ -95,13 +136,52 @@ export function OnlineScreen() {
           </ul>
           <p class="dim">
             {t(`mapSize.${r.options.mapSize}`)} · {t(`worldType.${r.options.worldType}`)} ·{' '}
-            {r.options.fogOfWar ? t('setup.fog') : t('online.noFog')}
+            {r.options.fogOfWar ? t('setup.fog') : t('online.noFog')} ·{' '}
+            {loc(GAME_LENGTHS[r.options.gameLength].name, lang.value)} · {t(`pickMode.${r.options.pickMode}`)}
+            {r.options.blind ? ` · ${t('online.blind')}` : ''}
           </p>
+          <PickPhase room={r} onOpen={setPicker} />
+          {r.dataHash !== CIVS_DATA_HASH && <p class="warning">{t('online.dataMismatch')}</p>}
+          {(() => {
+            const chosen = r.picks.seats.map((x) => x.choice).filter((c): c is CivChoice => !!c);
+            const n = pickSpread(chosen, r.options.gameLength);
+            return n > PICK_SPREAD_WARN ? <p class="warning">{t('online.spreadWarn', { n })}</p> : null;
+          })()}
+          {picker && (
+            <CivPicker
+              length={r.options.gameLength}
+              mode={picker}
+              allowRandom={false}
+              disabled={
+                new Set([
+                  ...r.picks.bans,
+                  ...(picker === 'ban' || !r.options.duplicates
+                    ? r.picks.seats.map((x) => x.choice?.civId ?? '')
+                    : []),
+                ])
+              }
+              onClose={() => setPicker(null)}
+              onPick={(civId, leaderId) => {
+                setPicker(null);
+                if (picker === 'ban') sendBan(civId);
+                else sendPick(civId, leaderId);
+              }}
+            />
+          )}
           {netRole.value === 'host' && <p class="notice">{t('online.hostNote')}</p>}
           {status === 'reconnecting' && <p class="error">{t('online.reconnecting')}</p>}
           <div class="row">
             {me?.host ? (
-              <button class="btn" disabled={total < 2 || busy} onClick={startRoom}>
+              <button
+                class="btn"
+                disabled={
+                  total < 2 ||
+                  busy ||
+                  (r.picks.phase !== 'done' &&
+                    (r.options.pickMode === 'free' || r.options.pickMode === 'draft'))
+                }
+                onClick={startRoom}
+              >
                 {t('online.start')}
               </button>
             ) : (
@@ -230,6 +310,66 @@ export function OnlineScreen() {
               onChange={(e) => update({ fogOfWar: (e.target as HTMLInputElement).checked })}
             />
           </label>
+          <label class="field">
+            <span>{t('setup.gameLength')}</span>
+            <select
+              value={opts.gameLength}
+              onChange={(e) => update({ gameLength: (e.target as HTMLSelectElement).value as GameLength })}
+            >
+              {GAME_LENGTH_IDS.map((id) => (
+                <option key={id} value={id}>
+                  {loc(GAME_LENGTHS[id].name, lang.value)} ({ERA_ROMAN[GAME_LENGTHS[id].from]}–
+                  {ERA_ROMAN[GAME_LENGTHS[id].to]})
+                </option>
+              ))}
+            </select>
+          </label>
+          <label class="field">
+            <span>{t('online.pickMode')}</span>
+            <select
+              value={opts.pickMode}
+              onChange={(e) => update({ pickMode: (e.target as HTMLSelectElement).value as PickMode })}
+            >
+              {PICK_MODES.map((m) => (
+                <option key={m} value={m}>
+                  {t(`pickMode.${m}`)}
+                </option>
+              ))}
+            </select>
+          </label>
+          {(opts.pickMode === 'free' || opts.pickMode === 'draft') && (
+            <>
+              <label class="field">
+                <span>{t('online.bans')}</span>
+                <select
+                  value={String(opts.bans)}
+                  onChange={(e) => update({ bans: Number((e.target as HTMLSelectElement).value) })}
+                >
+                  {Array.from({ length: MAX_BANS + 1 }, (_, i) => (
+                    <option key={i} value={String(i)}>
+                      {i}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label class="field">
+                <span>{t('online.blind')}</span>
+                <input
+                  type="checkbox"
+                  checked={opts.blind}
+                  onChange={(e) => update({ blind: (e.target as HTMLInputElement).checked })}
+                />
+              </label>
+              <label class="field">
+                <span>{t('online.duplicates')}</span>
+                <input
+                  type="checkbox"
+                  checked={opts.duplicates}
+                  onChange={(e) => update({ duplicates: (e.target as HTMLInputElement).checked })}
+                />
+              </label>
+            </>
+          )}
           <button class="btn" disabled={busy} onClick={() => createRoom(nick, opts)}>
             {t('online.createBtn')}
           </button>
@@ -239,6 +379,66 @@ export function OnlineScreen() {
           {t('menu.back')}
         </button>
       </div>
+    </div>
+  );
+}
+
+/** Выбор места в лобби: портрет и имя, «скрыто» при слепом выборе или «ещё выбирает». */
+function SeatPick({ room, seat }: { room: RoomInfo; seat: number }) {
+  const p = room.picks.seats[seat];
+  if (!p || room.picks.phase === 'ban') return null;
+  const civ = p.choice ? findCiv(p.choice.civId) : undefined;
+  const leader = p.choice ? findLeader(p.choice.civId, p.choice.leaderId) : undefined;
+  if (civ && leader)
+    return (
+      <span class="civ-choice">
+        {' '}
+        · <Portrait civ={civ} leader={leader} size={22} /> {loc(leader.name, lang.value)} (
+        {loc(civ.name, lang.value)})
+      </span>
+    );
+  return <small class="dim"> · {t(p.locked ? 'online.hidden' : 'online.notPicked')}</small>;
+}
+
+/** Строка фазы выбора и кнопка «выбрать / запретить», когда очередь ваша. */
+function PickPhase({ room, onOpen }: { room: RoomInfo; onOpen(mode: 'pick' | 'ban'): void }) {
+  const ph = room.picks;
+  const free = room.options.pickMode === 'free' || room.options.pickMode === 'draft';
+  if (!free) return null;
+  const nick = room.seats[ph.turn]?.nick ?? '';
+  const myTurn = ph.turn === room.you || (ph.turn === -1 && !ph.seats[room.you]?.locked);
+  const line =
+    ph.phase === 'ban'
+      ? t('online.phase.ban', { nick })
+      : ph.phase === 'done'
+        ? t('online.phase.done')
+        : ph.turn >= 0
+          ? t('online.phase.pickTurn', { nick })
+          : t('online.phase.pick');
+  return (
+    <div class="notice">
+      <p>{line}</p>
+      {ph.bans.length > 0 && (
+        <p class="dim">
+          {t('online.banned', {
+            list: ph.bans
+              .map((id) => {
+                const c = findCiv(id);
+                return c ? loc(c.name, lang.value) : id;
+              })
+              .join(', '),
+          })}
+          {ph.bans.map((id) => {
+            const c = findCiv(id);
+            return c ? <CivArms key={id} civ={c} size={16} /> : null;
+          })}
+        </p>
+      )}
+      {ph.phase !== 'done' && myTurn && (
+        <button class="btn small" onClick={() => onOpen(ph.phase === 'ban' ? 'ban' : 'pick')}>
+          {t(ph.phase === 'ban' ? 'online.yourBan' : 'online.yourPick')}
+        </button>
+      )}
     </div>
   );
 }

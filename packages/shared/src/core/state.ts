@@ -20,6 +20,8 @@ export interface PlayerSetup {
   isHuman: boolean;
   difficulty: Difficulty;
   personality: Personality | 'random';
+  /** Гандикап новичка: небольшой бонус ресурсов (по решению хоста) */
+  handicap?: boolean;
 }
 
 export interface GameSettings {
@@ -52,6 +54,8 @@ export interface Player {
   isHuman: boolean;
   difficulty: Difficulty;
   personality: Personality;
+  /** Гандикап новичка (см. PlayerSetup.handicap) */
+  handicap: boolean;
   color: number;
   alive: boolean;
   endedTurn: boolean;

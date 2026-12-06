@@ -48,10 +48,18 @@ export interface CivChoice {
  * Разрешает «случайный» выбор детерминированно по seed. Свой генератор (`civs:` + seed)
  * не сдвигает основной поток случайности партии. Сначала занимаются явные выборы,
  * затем случайные берут свободные державы (повторы — только если свободных не осталось).
+ * exclude — запрещённые державы (баны), их не получит никто из случайных.
  */
-export function resolveChoices(choices: readonly CivChoice[], seed: string, length: GameLength): CivChoice[] {
+export function resolveChoices(
+  choices: readonly CivChoice[],
+  seed: string,
+  length: GameLength,
+  exclude: readonly string[] = [],
+): CivChoice[] {
   const rng = createRng('civs:' + seed);
-  const pool = picksFor(length);
+  const all = picksFor(length);
+  const allowed = all.filter((p) => !exclude.includes(p.civ.id));
+  const pool = allowed.length > 0 ? allowed : all;
   const taken = new Set(choices.filter((c) => c.civId !== RANDOM).map((c) => c.civId));
   return choices.map((c) => {
     const civ = c.civId === RANDOM ? undefined : findCiv(c.civId);
