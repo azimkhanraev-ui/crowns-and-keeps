@@ -4,23 +4,25 @@ import { t } from '../i18n';
 import { screen } from './App';
 import { Advisor } from './Advisor';
 import { GameView, fps, loading } from '../game/view';
+import { pendingOrder, selection } from '../input/rtsInput';
 
 /** Экран партии: холст мира и интерфейс поверх него */
 export function GameScreen({ settings }: { settings: MatchSettings }) {
   const host = useRef<HTMLCanvasElement>(null);
+  const overlay = useRef<HTMLCanvasElement>(null);
   const [view, setView] = useState<GameView | null>(null);
   const [menu, setMenu] = useState(false);
 
   useEffect(() => {
     loading.value = 'game.loadingMap';
-    const v = new GameView(host.current!, settings);
+    const v = new GameView(host.current!, overlay.current!, settings);
     setView(v);
     return () => v.dispose();
   }, [settings]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.code === 'Escape') setMenu((m) => !m);
+      if (e.code === 'Escape' && !pendingOrder.value && !e.defaultPrevented) setMenu((m) => !m);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -29,6 +31,7 @@ export function GameScreen({ settings }: { settings: MatchSettings }) {
   return (
     <div class="game-screen">
       <canvas ref={host} class="world-canvas" />
+      <canvas ref={overlay} class="world-overlay" />
       <TopBar />
       <BottomPanel view={view} />
       <div class="fps">{fps.value} FPS</div>
@@ -71,18 +74,62 @@ function TopBar() {
   );
 }
 
+const ORDERS = ['move', 'attack', 'hold', 'stop', 'patrol', 'retreat'] as const;
+const TYPE_ICON: Record<string, string> = {
+  spearman: '↟',
+  swordsman: '⚔',
+  archer: '➶',
+  crossbowman: '⇶',
+  knight: '♞',
+  king: '♔',
+};
+
 function BottomPanel({ view }: { view: GameView | null }) {
+  const sel = selection.value;
+  const any = sel.length > 0;
+  const order = (o: (typeof ORDERS)[number]) => {
+    const input = view?.input;
+    if (!input) return;
+    const ids = input.selectedIds();
+    if (!ids.length) return;
+    if (o === 'attack' || o === 'patrol') pendingOrder.value = o;
+    else if (o === 'hold') view.command({ type: 'hold', units: ids });
+    else if (o === 'stop') view.command({ type: 'stop', units: ids });
+    else if (o === 'retreat') view.command({ type: 'retreat', units: ids });
+  };
   return (
     <div class="hud-bottom">
       <div class="hud-orders">
-        {['move', 'attack', 'hold', 'stop', 'patrol', 'retreat'].map((o) => (
-          <button key={o} class="order-btn" disabled title={t(`order.${o}`)}>
+        {ORDERS.map((o) => (
+          <button
+            key={o}
+            class={`order-btn${pendingOrder.value === o ? ' on' : ''}`}
+            disabled={!any || o === 'move'}
+            title={t(`order.${o}`) + (HOTKEY[o] ? ` (${HOTKEY[o]})` : '')}
+            onClick={() => order(o)}
+          >
             <i class={`ord ord-${o}`} />
           </button>
         ))}
       </div>
       <div class="hud-selection">
-        <span class="dim">{t('hud.nothingSelected')}</span>
+        {any ? (
+          sel.map((c) => (
+            <button
+              key={c.type}
+              class="unit-card"
+              title={t(`unit.${c.type}`)}
+              onClick={() => view?.input?.onlyType(c.type)}
+            >
+              <span class="unit-icon">{TYPE_ICON[c.type] ?? '•'}</span>
+              <span class="unit-count">{c.count}</span>
+              <span class="unit-hp" style={{ width: `${Math.round(c.hp * 100)}%` }} />
+              <span class="unit-name">{t(`unit.${c.type}`)}</span>
+            </button>
+          ))
+        ) : (
+          <span class="dim">{t('hud.nothingSelected')}</span>
+        )}
       </div>
       <div class="hud-right">
         <Minimap view={view} />
@@ -103,6 +150,14 @@ function BottomPanel({ view }: { view: GameView | null }) {
     </div>
   );
 }
+
+const HOTKEY: Partial<Record<(typeof ORDERS)[number], string>> = {
+  attack: 'G',
+  hold: 'H',
+  stop: 'X',
+  patrol: 'P',
+  retreat: 'Backspace',
+};
 
 function Minimap({ view }: { view: GameView | null }) {
   const ref = useRef<HTMLCanvasElement>(null);

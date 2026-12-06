@@ -180,4 +180,10 @@ export const en: Record<string, string> = {
   'order.patrol': 'Patrol',
   'order.retreat': 'Retreat',
   'hud.nothingSelected': 'Nothing selected',
+  'unit.spearman': 'Spearmen',
+  'unit.swordsman': 'Swordsmen',
+  'unit.archer': 'Archers',
+  'unit.crossbowman': 'Crossbowmen',
+  'unit.knight': 'Knights',
+  'unit.king': 'King',
 };

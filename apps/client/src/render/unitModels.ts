@@ -1,0 +1,253 @@
+import * as THREE from 'three';
+import { assemble, box, cone, cyl, ico, sphere, type Part } from './geom';
+
+/**
+ * Процедурные модели бойцов. Каждый боец — набор частей; часть крепится к суставу (бедро,
+ * плечо, корпус) и поворачивается анимацией. Вперёд — ось +X, вверх — +Y, тайл = 1.
+ * Цвет команды: части с team=true рисуются белыми и окрашиваются цветом игрока (instanceColor).
+ */
+export type Joint =
+  'root' | 'legL' | 'legR' | 'armL' | 'armR' | 'head' | 'hlegFL' | 'hlegFR' | 'hlegBL' | 'hlegBR';
+
+export interface ModelPart {
+  key: string;
+  joint: Joint;
+  /** Положение сустава относительно корня */
+  pivot: [number, number, number];
+  team?: boolean;
+  /** Мелкая деталь — не рисуется издалека */
+  detail?: boolean;
+}
+
+export interface UnitModel {
+  parts: ModelPart[];
+  scale: number;
+  mounted: boolean;
+}
+
+const SKIN = 0xd9a77f;
+const CLOTH = 0x6b5338;
+const LEATHER = 0x5a3d22;
+const STEEL = 0xa9adb3;
+const DARK_STEEL = 0x6c7077;
+const WOOD = 0x7a5530;
+const GOLD = 0xd6a21e;
+const WHITE = 0xffffff;
+
+/** Геометрии частей; у каждой начало координат — в суставе */
+export function partGeometries(): Record<string, THREE.BufferGeometry> {
+  const g: Record<string, Part[]> = {
+    // Ноги: от бедра вниз
+    leg: [
+      { geo: box(0.11, 0.34, 0.12), color: CLOTH, at: [0, -0.17, 0] },
+      { geo: box(0.14, 0.08, 0.13), color: LEATHER, at: [0.02, -0.38, 0] },
+    ],
+    legArmored: [
+      { geo: box(0.12, 0.34, 0.13), color: DARK_STEEL, at: [0, -0.17, 0] },
+      { geo: box(0.15, 0.08, 0.14), color: LEATHER, at: [0.02, -0.38, 0] },
+    ],
+    // Нога всадника: согнута вперёд
+    legRider: [
+      { geo: box(0.24, 0.1, 0.12), color: DARK_STEEL, at: [0.1, -0.03, 0] },
+      { geo: box(0.1, 0.24, 0.12), color: DARK_STEEL, at: [0.22, -0.16, 0] },
+    ],
+    // Корпус: туника цвета команды (белая — окрашивается), пояс
+    torso: [
+      { geo: box(0.2, 0.34, 0.3), color: WHITE, at: [0, 0.17, 0] },
+      { geo: box(0.21, 0.05, 0.31), color: LEATHER, at: [0, 0.02, 0] },
+    ],
+    torsoMail: [
+      { geo: box(0.21, 0.36, 0.31), color: WHITE, at: [0, 0.18, 0] },
+      { geo: box(0.22, 0.12, 0.32), color: STEEL, at: [0, 0.3, 0] },
+      { geo: box(0.22, 0.05, 0.32), color: LEATHER, at: [0, 0.02, 0] },
+    ],
+    torsoKing: [
+      { geo: box(0.22, 0.36, 0.32), color: WHITE, at: [0, 0.18, 0] },
+      { geo: box(0.23, 0.08, 0.33), color: GOLD, at: [0, 0.32, 0] },
+      // Плащ
+      { geo: box(0.04, 0.5, 0.36), color: 0x7a1a1a, at: [-0.13, 0.12, 0] },
+    ],
+    head: [{ geo: ico(0.1, 1), color: SKIN, at: [0, 0.1, 0] }],
+    // Шлемы
+    helmKettle: [
+      { geo: cyl(0.1, 0.11, 0.08, 8), color: STEEL, at: [0, 0.18, 0] },
+      { geo: cyl(0.18, 0.18, 0.015, 10), color: STEEL, at: [0, 0.14, 0] },
+    ],
+    helmCone: [
+      { geo: cone(0.115, 0.17, 8), color: STEEL, at: [0, 0.24, 0] },
+      { geo: box(0.03, 0.1, 0.02), color: STEEL, at: [0.1, 0.1, 0] },
+    ],
+    helmGreat: [{ geo: cyl(0.115, 0.115, 0.22, 8), color: STEEL, at: [0, 0.12, 0] }],
+    helmCap: [{ geo: sphere(0.11, 8, 4), color: 0x4a6a3a, at: [0, 0.15, 0], scale: [1, 0.6, 1] }],
+    crown: [
+      { geo: cyl(0.11, 0.11, 0.07, 10), color: GOLD, at: [0, 0.2, 0] },
+      { geo: cone(0.025, 0.07, 4), color: GOLD, at: [0, 0.26, 0.1] },
+      { geo: cone(0.025, 0.07, 4), color: GOLD, at: [0, 0.26, -0.1] },
+      { geo: cone(0.025, 0.07, 4), color: GOLD, at: [0.1, 0.26, 0] },
+      { geo: cone(0.025, 0.07, 4), color: GOLD, at: [-0.1, 0.26, 0] },
+    ],
+    // Руки: от плеча вниз
+    arm: [
+      { geo: box(0.08, 0.3, 0.08), color: CLOTH, at: [0, -0.15, 0] },
+      { geo: box(0.07, 0.06, 0.07), color: SKIN, at: [0, -0.32, 0] },
+    ],
+    armMail: [
+      { geo: box(0.09, 0.3, 0.09), color: STEEL, at: [0, -0.15, 0] },
+      { geo: box(0.08, 0.06, 0.08), color: LEATHER, at: [0, -0.32, 0] },
+    ],
+    // Оружие в правой руке (крепится к плечу, кисть на −0.32)
+    spear: [
+      { geo: cyl(0.015, 0.015, 1.5, 5), color: WOOD, at: [0.1, -0.32, 0], rot: [0, 0, Math.PI / 2 - 0.15] },
+      { geo: cone(0.035, 0.14, 4), color: STEEL, at: [0.84, -0.21, 0], rot: [0, 0, -Math.PI / 2 - 0.15] },
+    ],
+    sword: [
+      { geo: box(0.05, 0.03, 0.12), color: GOLD, at: [0.02, -0.34, 0] },
+      { geo: box(0.04, 0.5, 0.02), color: 0xd5d8dc, at: [0.02, -0.6, 0] },
+    ],
+    bow: [
+      {
+        geo: new THREE.TorusGeometry(0.32, 0.015, 4, 10, Math.PI * 0.9),
+        color: WOOD,
+        at: [0.08, -0.3, 0],
+        rot: [Math.PI / 2, 0, -Math.PI * 0.45],
+      },
+    ],
+    crossbow: [
+      { geo: box(0.4, 0.05, 0.05), color: WOOD, at: [0.16, -0.32, 0] },
+      { geo: box(0.04, 0.03, 0.36), color: DARK_STEEL, at: [0.32, -0.3, 0] },
+    ],
+    lance: [
+      { geo: cyl(0.02, 0.03, 2.0, 6), color: 0xc9b07a, at: [0.6, -0.3, 0], rot: [0, 0, Math.PI / 2 - 0.05] },
+      { geo: cone(0.04, 0.16, 5), color: STEEL, at: [1.6, -0.25, 0], rot: [0, 0, -Math.PI / 2] },
+    ],
+    kingSword: [
+      { geo: box(0.05, 0.035, 0.16), color: GOLD, at: [0.02, -0.34, 0] },
+      { geo: box(0.045, 0.62, 0.022), color: 0xe8ebee, at: [0.02, -0.68, 0] },
+    ],
+    // Щит на левой руке: лицо — цвет команды
+    shield: [
+      { geo: cyl(0.2, 0.2, 0.03, 10), color: WHITE, at: [0.08, -0.22, -0.06], rot: [Math.PI / 2, 0, 0] },
+    ],
+    shieldKite: [{ geo: box(0.03, 0.46, 0.28), color: WHITE, at: [0.08, -0.25, -0.06] }],
+    quiver: [{ geo: cyl(0.04, 0.05, 0.3, 6), color: LEATHER, at: [-0.12, 0.2, 0.08], rot: [0.3, 0, 0.2] }],
+    // Конь: корпус, шея с головой, ноги
+    horse: [
+      { geo: box(0.85, 0.32, 0.3), color: 0x6e4a2e, at: [0, 0.68, 0] },
+      { geo: box(0.2, 0.36, 0.16), color: 0x6e4a2e, at: [0.46, 0.92, 0], rot: [0, 0, -0.5] },
+      { geo: box(0.3, 0.13, 0.13), color: 0x6e4a2e, at: [0.62, 1.06, 0], rot: [0, 0, -0.3] },
+      { geo: box(0.04, 0.2, 0.17), color: 0x2a1c12, at: [0.42, 1.05, 0], rot: [0, 0, -0.5] },
+      { geo: box(0.06, 0.34, 0.05), color: 0x2a1c12, at: [-0.46, 0.6, 0], rot: [0, 0, 0.4] },
+    ],
+    horseCloth: [{ geo: box(0.7, 0.3, 0.34), color: WHITE, at: [-0.02, 0.62, 0] }],
+    horseLeg: [
+      { geo: box(0.08, 0.46, 0.08), color: 0x5e3e26, at: [0, -0.23, 0] },
+      { geo: box(0.09, 0.06, 0.09), color: 0x2a1c12, at: [0, -0.48, 0] },
+    ],
+  };
+  return Object.fromEntries(Object.entries(g).map(([k, parts]) => [k, assemble(parts)]));
+}
+
+const HIP = 0.42;
+const SHOULDER = 0.74;
+/** Пешая фигура: ноги, корпус, руки, голова, шлем, оружие */
+function foot(opts: {
+  torso: string;
+  leg: string;
+  arm: string;
+  helm?: string;
+  weapon?: string;
+  shield?: string;
+  extra?: ModelPart[];
+}): ModelPart[] {
+  const p: ModelPart[] = [
+    { key: opts.leg, joint: 'legL', pivot: [0, HIP, 0.07] },
+    { key: opts.leg, joint: 'legR', pivot: [0, HIP, -0.07] },
+    { key: opts.torso, joint: 'root', pivot: [0, HIP, 0], team: true },
+    { key: 'head', joint: 'head', pivot: [0, SHOULDER + 0.04, 0] },
+    { key: opts.arm, joint: 'armL', pivot: [0, SHOULDER, 0.19] },
+    { key: opts.arm, joint: 'armR', pivot: [0, SHOULDER, -0.19] },
+  ];
+  if (opts.helm) p.push({ key: opts.helm, joint: 'head', pivot: [0, SHOULDER + 0.04, 0], detail: true });
+  if (opts.weapon) p.push({ key: opts.weapon, joint: 'armR', pivot: [0, SHOULDER, -0.19], detail: true });
+  if (opts.shield)
+    p.push({ key: opts.shield, joint: 'armL', pivot: [0, SHOULDER, 0.19], team: true, detail: true });
+  return [...p, ...(opts.extra ?? [])];
+}
+
+const RIDE = 0.78;
+export const UNIT_MODELS: Record<string, UnitModel> = {
+  spearman: {
+    scale: 1,
+    mounted: false,
+    parts: foot({
+      torso: 'torso',
+      leg: 'leg',
+      arm: 'arm',
+      helm: 'helmCone',
+      weapon: 'spear',
+      shield: 'shield',
+    }),
+  },
+  swordsman: {
+    scale: 1.03,
+    mounted: false,
+    parts: foot({
+      torso: 'torsoMail',
+      leg: 'legArmored',
+      arm: 'armMail',
+      helm: 'helmGreat',
+      weapon: 'sword',
+      shield: 'shieldKite',
+    }),
+  },
+  archer: {
+    scale: 0.98,
+    mounted: false,
+    parts: foot({
+      torso: 'torso',
+      leg: 'leg',
+      arm: 'arm',
+      helm: 'helmCap',
+      weapon: 'bow',
+      extra: [{ key: 'quiver', joint: 'root', pivot: [0, HIP, 0], detail: true }],
+    }),
+  },
+  crossbowman: {
+    scale: 1,
+    mounted: false,
+    parts: foot({ torso: 'torsoMail', leg: 'leg', arm: 'arm', helm: 'helmKettle', weapon: 'crossbow' }),
+  },
+  knight: {
+    scale: 1.05,
+    mounted: true,
+    parts: [
+      { key: 'horse', joint: 'root', pivot: [0, 0, 0] },
+      { key: 'horseCloth', joint: 'root', pivot: [0, 0, 0], team: true, detail: true },
+      { key: 'horseLeg', joint: 'hlegFL', pivot: [0.32, 0.56, 0.1] },
+      { key: 'horseLeg', joint: 'hlegFR', pivot: [0.32, 0.56, -0.1] },
+      { key: 'horseLeg', joint: 'hlegBL', pivot: [-0.32, 0.56, 0.1] },
+      { key: 'horseLeg', joint: 'hlegBR', pivot: [-0.32, 0.56, -0.1] },
+      { key: 'legRider', joint: 'root', pivot: [0, RIDE + 0.1, 0.12] },
+      { key: 'legRider', joint: 'root', pivot: [0, RIDE + 0.1, -0.12] },
+      { key: 'torsoMail', joint: 'root', pivot: [0, RIDE + 0.1, 0], team: true },
+      { key: 'head', joint: 'head', pivot: [0, RIDE + 0.46, 0] },
+      { key: 'helmGreat', joint: 'head', pivot: [0, RIDE + 0.46, 0], detail: true },
+      { key: 'armMail', joint: 'armL', pivot: [0, RIDE + 0.42, 0.19] },
+      { key: 'armMail', joint: 'armR', pivot: [0, RIDE + 0.42, -0.19] },
+      { key: 'lance', joint: 'armR', pivot: [0, RIDE + 0.42, -0.19], detail: true },
+      { key: 'shieldKite', joint: 'armL', pivot: [0, RIDE + 0.42, 0.19], team: true, detail: true },
+    ],
+  },
+  king: {
+    scale: 1.14,
+    mounted: false,
+    parts: foot({
+      torso: 'torsoKing',
+      leg: 'legArmored',
+      arm: 'armMail',
+      helm: 'crown',
+      weapon: 'kingSword',
+      shield: 'shield',
+    }),
+  },
+};

@@ -180,4 +180,10 @@ export const ru: Record<string, string> = {
   'order.patrol': 'Патруль',
   'order.retreat': 'Отступить',
   'hud.nothingSelected': 'Ничего не выбрано',
+  'unit.spearman': 'Копейщики',
+  'unit.swordsman': 'Мечники',
+  'unit.archer': 'Лучники',
+  'unit.crossbowman': 'Арбалетчики',
+  'unit.knight': 'Рыцари',
+  'unit.king': 'Король',
 };

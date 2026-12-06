@@ -28,7 +28,8 @@
     "check:desktop-csp": "node scripts/check-desktop-csp.mjs",
     "civs": "tsx scripts/civs.ts",
     "civs:check": "tsx scripts/civs.ts --check",
-    "balance": "tsx scripts/balance.ts"
+    "balance": "tsx scripts/balance.ts",
+    "bench": "tsx scripts/bench.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
