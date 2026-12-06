@@ -19,3 +19,8 @@ export * from './data/balanceSim';
 export * from './net/draft';
 export * from './rules/antiSnowball';
 export * from './net/lockstep';
+export * from './sim/fixed';
+export * from './world/terrain';
+export * from './world/map';
+export * from './world/mapgen';
+export * from './sim/settings';

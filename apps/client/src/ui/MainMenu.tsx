@@ -11,7 +11,7 @@ interface Item {
 
 export function MainMenu() {
   const items: Item[] = [
-    { key: 'menu.skirmish', stage: 'M1' },
+    { key: 'menu.skirmish', action: () => (screen.value = { id: 'skirmish' }) },
     { key: 'menu.siege', stage: 'M6' },
     { key: 'menu.online', stage: 'M11' },
     { key: 'menu.tutorial', stage: 'M12' },
