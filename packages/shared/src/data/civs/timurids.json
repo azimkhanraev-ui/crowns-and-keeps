@@ -157,14 +157,14 @@
           "en": "Timur's Campaigns"
         },
         "text": {
-          "ru": "Все отряды на 1% сильнее. Поселенцы на 25% дешевле (эпохи I–II). +10% еды (эпохи I–II).",
-          "en": "All units 1% stronger. Settlers cost 25% less (eras I–II). +10% food (eras I–II)."
+          "ru": "Осадные машины на 5% сильнее. Поселенцы на 25% дешевле (эпохи I–II). +10% еды (эпохи I–II).",
+          "en": "Siege engines 5% stronger. Settlers cost 25% less (eras I–II). +10% food (eras I–II)."
         },
         "effects": [
           {
             "k": "combat",
-            "vs": "all",
-            "pct": 1
+            "vs": "siege",
+            "pct": 5
           },
           {
             "k": "cost",
