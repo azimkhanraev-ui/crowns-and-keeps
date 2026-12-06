@@ -789,3 +789,178 @@ button.link {
   font-style: italic;
   color: var(--ink-soft);
 }
+
+/* ---- Режим короля ---- */
+.ord-ap-army::before {
+  content: '⚑';
+}
+.ord-ap-lead::before {
+  content: '➹';
+}
+.ord-ap-keep::before {
+  content: '♜';
+}
+.ord-r-follow::before {
+  content: '⚑';
+}
+.ord-r-hold::before {
+  content: '⛨';
+}
+.ord-r-attack::before {
+  content: '⚔';
+}
+.ord-r-retreat::before {
+  content: '⤺';
+}
+.ord-r-wall::before {
+  content: '▦';
+}
+.ord-r-gate::before {
+  content: '⛩';
+}
+.king-btn {
+  background: linear-gradient(#f3d77a, #c99a2e);
+}
+.crosshair {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+.king-hud {
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  pointer-events: none;
+  color: #fff;
+  text-shadow: 0 1px 2px #000;
+}
+.king-bars .bar {
+  position: relative;
+  height: 16px;
+  border: 2px solid #3b2a14;
+  border-radius: 4px;
+  background: rgba(20, 14, 8, 0.7);
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+.king-bars .bar.stamina {
+  height: 9px;
+}
+.king-bars .bar span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  transition: width 0.12s linear;
+}
+.king-bars .hp span {
+  background: linear-gradient(#e0503a, #9c2416);
+}
+.king-bars .stamina span {
+  background: linear-gradient(#f0d36a, #b8902a);
+}
+.king-bars .bar b {
+  position: relative;
+  display: block;
+  font-size: 11px;
+  padding-left: 6px;
+  line-height: 13px;
+}
+.king-bars .bar.hp {
+  height: 18px;
+}
+.king-near {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+.king-near.on {
+  opacity: 1;
+}
+.king-near .aura {
+  margin-left: 8px;
+  color: #ffd85a;
+}
+.king-wounded {
+  color: #ff9a7a;
+  font-weight: bold;
+}
+.king-hints {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  font-size: 0.8rem;
+  color: #fff;
+  text-shadow: 0 1px 2px #000;
+  pointer-events: none;
+  opacity: 0.85;
+}
+.king-hints kbd {
+  font: inherit;
+  font-weight: bold;
+  background: rgba(30, 20, 10, 0.7);
+  border: 1px solid #a88a52;
+  border-radius: 3px;
+  padding: 0 4px;
+}
+.radial {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.radial-center {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: rgba(30, 20, 10, 0.75);
+  border: 2px solid #c9a55a;
+  color: #f4e6c4;
+  font-size: 0.8rem;
+}
+.radial-item {
+  position: absolute;
+  left: -46px;
+  top: -34px;
+  width: 92px;
+  height: 68px;
+  border-radius: 10px;
+  background: rgba(241, 227, 194, 0.92);
+  border: 2px solid #8a6a3a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  font-size: 0.78rem;
+}
+.radial-item .ord {
+  font-style: normal;
+  font-size: 22px;
+}
+.radial-item.on {
+  background: #ffe9a8;
+  box-shadow: 0 0 0 3px var(--gold);
+}
+.radial-item.off {
+  opacity: 0.45;
+}

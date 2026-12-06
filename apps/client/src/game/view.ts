@@ -9,6 +9,8 @@ import { buildKeeps } from '../render/keep';
 import { PLAYER_COLORS } from '../render/palette';
 import { RtsInput } from '../input/rtsInput';
 import type { FromWorker, HeroHud, ToWorker } from '../sim/protocol';
+import { KingMode, lockedOn, viewMode } from './kingMode';
+import { controls, is } from './controls';
 
 export const loading = signal<string | null>('game.loadingMap');
 export const fps = signal(0);
@@ -37,6 +39,9 @@ export class GameView {
   private fpsT = 0;
   private disposers: (() => void)[] = [];
   private overlay: CanvasRenderingContext2D;
+  king: KingMode | null = null;
+  /** Перелёт камеры между видами: откуда и сколько прошло (0..1) */
+  private flight: { pos: THREE.Vector3; quat: THREE.Quaternion; t: number } | null = null;
 
   constructor(
     private canvas: HTMLCanvasElement,
@@ -98,6 +103,16 @@ export class GameView {
         this.me,
         (c) => this.command(c),
       );
+      const keeps = m.players.map((p) => ({
+        x: p.keepX,
+        z: p.keepY,
+        top: this.world.ground(p.keepX, p.keepY) + 6.5,
+      }));
+      this.king = new KingMode(
+        this.world.ground,
+        (c) => this.command(c),
+        (x, y, z) => keeps.some((k) => Math.abs(x - k.x) < 2.5 && Math.abs(z - k.z) < 2.5 && y < k.top),
+      );
       loading.value = null;
     } else if (m.t === 'frame') {
       this.units.applySnapshot(m.tick, m.units, m.projectiles, m.tickMs);
@@ -124,13 +139,40 @@ export class GameView {
     this.bind(window, 'resize', () => this.resize());
     this.bind(window, 'keydown', (e) => {
       if ((e.target as HTMLElement)?.tagName === 'INPUT') return;
+      // F5 в партии — переключение вида, а не перезагрузка страницы (D10)
+      if (is('kingToggle', e.code) || is('kingToggleAlt', e.code)) {
+        e.preventDefault();
+        if (!e.repeat) this.toggleKing();
+        return;
+      }
       this.keys.add(e.code);
+      if (viewMode.value === 'king') {
+        if (is('backToRts', e.code)) {
+          e.preventDefault();
+          this.toRts();
+          return;
+        }
+        const hero = heroHud.value;
+        if (this.king?.keyDown(e, this.units.views, this.me, hero?.id ?? 0)) e.preventDefault();
+        return;
+      }
       if (this.input?.keyDown(e)) e.preventDefault();
     });
-    this.bind(window, 'keyup', (e) => this.keys.delete(e.code));
+    this.bind(window, 'keyup', (e) => {
+      this.keys.delete(e.code);
+      if (viewMode.value === 'king') this.king?.keyUp(e, this.units.views, this.me, heroHud.value?.id ?? 0);
+    });
+    this.bind(window, 'beforeunload', (e) => {
+      e.preventDefault();
+      e.returnValue = '';
+    });
     this.bind(window, 'blur', () => this.keys.clear());
     this.bind(c, 'mousemove', (e) => {
       this.mouse = { x: e.clientX, y: e.clientY, inside: true };
+      if (viewMode.value === 'king') {
+        if (document.pointerLockElement === c) this.king?.mouseMove(e.movementX, e.movementY);
+        return;
+      }
       if (this.pan && this.rts) {
         const dx = e.clientX - this.pan.x;
         const dy = e.clientY - this.pan.y;
@@ -141,6 +183,12 @@ export class GameView {
     });
     this.bind(c, 'mouseleave', () => (this.mouse.inside = false));
     this.bind(c, 'mousedown', (e) => {
+      if (viewMode.value === 'king') {
+        e.preventDefault();
+        if (document.pointerLockElement !== c) this.lockPointer();
+        else this.king?.mouseDown(e.button);
+        return;
+      }
       if (e.button === 1) {
         e.preventDefault();
         this.pan = { x: e.clientX, y: e.clientY };
@@ -149,6 +197,10 @@ export class GameView {
       this.input?.mouseDown(e);
     });
     this.bind(window, 'mouseup', (e) => {
+      if (viewMode.value === 'king') {
+        this.king?.mouseUp(e.button);
+        return;
+      }
       if (e.button === 1) this.pan = null;
       this.input?.mouseUp(e);
     });
@@ -157,11 +209,51 @@ export class GameView {
       'wheel',
       (e) => {
         e.preventDefault();
-        this.rts?.zoom(Math.sign(e.deltaY) * 0.12);
+        if (viewMode.value === 'king') this.king?.cam.zoom(Math.sign(e.deltaY) * 0.12);
+        else this.rts?.zoom(Math.sign(e.deltaY) * 0.12);
       },
       { passive: false },
     );
     this.bind(c, 'contextmenu', (e) => e.preventDefault());
+  }
+
+  private lockPointer() {
+    try {
+      const p = this.canvas.requestPointerLock() as unknown as Promise<void> | undefined;
+      p?.catch?.(() => {});
+    } catch {
+      /* без захвата мыши камера крутится, только пока курсор над окном */
+    }
+  }
+
+  private startFlight() {
+    const cam = this.world.camera;
+    this.flight = { pos: cam.position.clone(), quat: cam.quaternion.clone(), t: 0 };
+  }
+
+  /** F5 / V / кнопка на панели: из RTS-вида в короля и обратно */
+  toggleKing() {
+    if (viewMode.value === 'king') {
+      this.toRts();
+      return;
+    }
+    const hero = heroHud.value;
+    if (!this.king || !hero) return;
+    this.startFlight();
+    this.king.enter(hero);
+    this.input?.select([]);
+    viewMode.value = 'king';
+    this.lockPointer();
+  }
+
+  /** Tab: обратно в RTS-вид над королём */
+  toRts() {
+    if (viewMode.value !== 'king' || !this.king) return;
+    this.startFlight();
+    this.king.leave();
+    this.rts?.jumpTo(this.king.pred.x, this.king.pred.z);
+    viewMode.value = 'rts';
+    if (document.pointerLockElement === this.canvas) document.exitPointerLock();
   }
 
   private resize() {
@@ -182,14 +274,40 @@ export class GameView {
       this.frames = 0;
       this.fpsT = 0;
     }
-    if (this.rts) {
+    const cam = this.world.camera;
+    let override: { id: number; pos: THREE.Vector3; facing: number } | undefined;
+    const king = viewMode.value === 'king' && this.king;
+    if (king) {
+      const hero = heroHud.value;
+      if (!hero) this.toRts();
+      else {
+        king.frame(dt, this.keys, hero, this.units.views.get(hero.id), this.units.views, cam);
+        const p = king.pred;
+        this.world.focus(p.x, p.y, p.z, 14);
+        override = { id: hero.id, pos: p, facing: king.facing };
+      }
+    }
+    if (!king && this.rts) {
       this.updateRtsInput(dt);
-      this.rts.update(this.world.camera, dt);
+      this.rts.update(cam, dt);
       const t = this.rts.target;
       this.world.focus(t.x, t.y, t.z, this.rts.dist);
     }
-    this.world.camera.updateMatrixWorld();
-    this.units.update(this.world.camera, dt);
+    // Плавный перелёт камеры между видами
+    if (this.flight) {
+      this.flight.t = Math.min(1, this.flight.t + dt / 0.75);
+      const e = this.flight.t * this.flight.t * (3 - 2 * this.flight.t);
+      cam.position.lerpVectors(this.flight.pos, cam.position, e);
+      cam.quaternion.slerpQuaternions(this.flight.quat, cam.quaternion, e);
+      if (this.flight.t >= 1) this.flight = null;
+    }
+    const fov = viewMode.value === 'king' ? controls.value.fov : 45;
+    if (Math.abs(cam.fov - fov) > 0.05) {
+      cam.fov += (fov - cam.fov) * (1 - Math.exp(-dt * 6));
+      cam.updateProjectionMatrix();
+    }
+    cam.updateMatrixWorld();
+    this.units.update(cam, dt, override);
     this.world.render();
     this.drawOverlay();
     this.raf = requestAnimationFrame(this.loop);
@@ -243,7 +361,24 @@ export class GameView {
       g.fillStyle = u.hp > 0.5 ? '#5bd34a' : u.hp > 0.25 ? '#e3c23a' : '#e0452f';
       g.fillRect(x - w / 2, y, w * u.hp, 3);
     }
-    const d = this.input?.dragRect;
+    const lock = lockedOn.value ? this.units.views.get(lockedOn.value) : undefined;
+    if (lock && viewMode.value === 'king') {
+      v.set(lock.pos.x, lock.pos.y + 0.9, lock.pos.z).project(cam);
+      if (v.z < 1) {
+        const x = ((v.x + 1) / 2) * W;
+        const y = ((1 - v.y) / 2) * H;
+        g.strokeStyle = '#ff5a3c';
+        g.lineWidth = 2;
+        g.beginPath();
+        g.moveTo(x, y - 9);
+        g.lineTo(x + 9, y);
+        g.lineTo(x, y + 9);
+        g.lineTo(x - 9, y);
+        g.closePath();
+        g.stroke();
+      }
+    }
+    const d = viewMode.value === 'rts' ? this.input?.dragRect : null;
     if (d) {
       g.strokeStyle = '#9dff7a';
       g.fillStyle = 'rgba(140,255,110,0.12)';
@@ -301,6 +436,9 @@ export class GameView {
     this.worker.terminate();
     for (const d of this.disposers) d();
     this.world.dispose();
+    if (document.pointerLockElement === this.canvas) document.exitPointerLock();
+    viewMode.value = 'rts';
+    lockedOn.value = 0;
     heroHud.value = null;
   }
 }

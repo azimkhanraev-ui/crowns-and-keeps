@@ -5,6 +5,8 @@ import { screen } from './App';
 import { Advisor } from './Advisor';
 import { GameView, fps, loading } from '../game/view';
 import { pendingOrder, selection } from '../input/rtsInput';
+import { viewMode } from '../game/kingMode';
+import { AUTOPILOT, KingHud, autopilot } from './KingHud';
 
 /** Экран партии: холст мира и интерфейс поверх него */
 export function GameScreen({ settings }: { settings: MatchSettings }) {
@@ -22,18 +24,22 @@ export function GameScreen({ settings }: { settings: MatchSettings }) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.code === 'Escape' && !pendingOrder.value && !e.defaultPrevented) setMenu((m) => !m);
+      if (e.code === 'Escape' && !pendingOrder.value && !e.defaultPrevented) {
+        // В режиме короля Esc сначала отпускает мышь и возвращает в RTS-вид
+        if (viewMode.value === 'king') view?.toRts();
+        setMenu((m) => !m);
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, []);
+  }, [view]);
 
   return (
     <div class="game-screen">
       <canvas ref={host} class="world-canvas" />
       <canvas ref={overlay} class="world-overlay" />
       <TopBar />
-      <BottomPanel view={view} />
+      {viewMode.value === 'king' ? <KingHud /> : <BottomPanel view={view} />}
       <div class="fps">{fps.value} FPS</div>
       {loading.value && (
         <div class="overlay">
@@ -111,6 +117,20 @@ function BottomPanel({ view }: { view: GameView | null }) {
             <i class={`ord ord-${o}`} />
           </button>
         ))}
+        <button class="order-btn king-btn" title={t('king.toggle')} onClick={() => view?.toggleKing()}>
+          <i class="ord ord-king" />
+        </button>
+        <button
+          class="order-btn"
+          title={t('king.autopilot') + ': ' + t(`autopilot.${autopilot.value}`)}
+          onClick={() => {
+            const next = AUTOPILOT[(AUTOPILOT.indexOf(autopilot.value) + 1) % AUTOPILOT.length]!;
+            autopilot.value = next;
+            view?.command({ type: 'kingAutopilot', mode: next });
+          }}
+        >
+          <i class={`ord ord-ap-${autopilot.value}`} />
+        </button>
       </div>
       <div class="hud-selection">
         {any ? (

@@ -52,20 +52,21 @@ export function partGeometries(): Record<string, THREE.BufferGeometry> {
       { geo: box(0.1, 0.24, 0.12), color: DARK_STEEL, at: [0.22, -0.16, 0] },
     ],
     // Корпус: туника цвета команды (белая — окрашивается), пояс
-    torso: [
-      { geo: box(0.2, 0.34, 0.3), color: WHITE, at: [0, 0.17, 0] },
-      { geo: box(0.21, 0.05, 0.31), color: LEATHER, at: [0, 0.02, 0] },
-    ],
-    torsoMail: [
-      { geo: box(0.21, 0.36, 0.31), color: WHITE, at: [0, 0.18, 0] },
+    // Туника — только белая, её целиком красит цвет игрока; отделка — отдельной частью
+    torso: [{ geo: box(0.2, 0.34, 0.3), color: WHITE, at: [0, 0.17, 0] }],
+    torsoTrim: [{ geo: box(0.21, 0.05, 0.31), color: LEATHER, at: [0, 0.02, 0] }],
+    torsoMail: [{ geo: box(0.21, 0.36, 0.31), color: WHITE, at: [0, 0.18, 0] }],
+    torsoMailTrim: [
       { geo: box(0.22, 0.12, 0.32), color: STEEL, at: [0, 0.3, 0] },
       { geo: box(0.22, 0.05, 0.32), color: LEATHER, at: [0, 0.02, 0] },
     ],
-    torsoKing: [
-      { geo: box(0.22, 0.36, 0.32), color: WHITE, at: [0, 0.18, 0] },
+    torsoKing: [{ geo: box(0.22, 0.36, 0.32), color: WHITE, at: [0, 0.18, 0] }],
+    torsoKingTrim: [
       { geo: box(0.23, 0.08, 0.33), color: GOLD, at: [0, 0.32, 0] },
-      // Плащ
-      { geo: box(0.04, 0.5, 0.36), color: 0x7a1a1a, at: [-0.13, 0.12, 0] },
+      { geo: box(0.23, 0.05, 0.33), color: LEATHER, at: [0, 0.02, 0] },
+      // Плащ за спиной
+      { geo: box(0.04, 0.52, 0.38), color: 0xb02a2a, at: [-0.13, 0.1, 0] },
+      { geo: box(0.06, 0.06, 0.4), color: GOLD, at: [-0.12, 0.36, 0] },
     ],
     head: [{ geo: ico(0.1, 1), color: SKIN, at: [0, 0.1, 0] }],
     // Шлемы
@@ -160,17 +161,18 @@ function foot(opts: {
   extra?: ModelPart[];
 }): ModelPart[] {
   const p: ModelPart[] = [
-    { key: opts.leg, joint: 'legL', pivot: [0, HIP, 0.07] },
-    { key: opts.leg, joint: 'legR', pivot: [0, HIP, -0.07] },
+    { key: opts.leg, joint: 'legL', pivot: [0, HIP, -0.07] },
+    { key: opts.leg, joint: 'legR', pivot: [0, HIP, 0.07] },
     { key: opts.torso, joint: 'root', pivot: [0, HIP, 0], team: true },
+    { key: opts.torso + 'Trim', joint: 'root', pivot: [0, HIP, 0] },
     { key: 'head', joint: 'head', pivot: [0, SHOULDER + 0.04, 0] },
-    { key: opts.arm, joint: 'armL', pivot: [0, SHOULDER, 0.19] },
-    { key: opts.arm, joint: 'armR', pivot: [0, SHOULDER, -0.19] },
+    { key: opts.arm, joint: 'armL', pivot: [0, SHOULDER, -0.19] },
+    { key: opts.arm, joint: 'armR', pivot: [0, SHOULDER, 0.19] },
   ];
   if (opts.helm) p.push({ key: opts.helm, joint: 'head', pivot: [0, SHOULDER + 0.04, 0], detail: true });
-  if (opts.weapon) p.push({ key: opts.weapon, joint: 'armR', pivot: [0, SHOULDER, -0.19], detail: true });
+  if (opts.weapon) p.push({ key: opts.weapon, joint: 'armR', pivot: [0, SHOULDER, 0.19], detail: true });
   if (opts.shield)
-    p.push({ key: opts.shield, joint: 'armL', pivot: [0, SHOULDER, 0.19], team: true, detail: true });
+    p.push({ key: opts.shield, joint: 'armL', pivot: [0, SHOULDER, -0.19], team: true, detail: true });
   return [...p, ...(opts.extra ?? [])];
 }
 
@@ -230,12 +232,13 @@ export const UNIT_MODELS: Record<string, UnitModel> = {
       { key: 'legRider', joint: 'root', pivot: [0, RIDE + 0.1, 0.12] },
       { key: 'legRider', joint: 'root', pivot: [0, RIDE + 0.1, -0.12] },
       { key: 'torsoMail', joint: 'root', pivot: [0, RIDE + 0.1, 0], team: true },
+      { key: 'torsoMailTrim', joint: 'root', pivot: [0, RIDE + 0.1, 0] },
       { key: 'head', joint: 'head', pivot: [0, RIDE + 0.46, 0] },
       { key: 'helmGreat', joint: 'head', pivot: [0, RIDE + 0.46, 0], detail: true },
-      { key: 'armMail', joint: 'armL', pivot: [0, RIDE + 0.42, 0.19] },
-      { key: 'armMail', joint: 'armR', pivot: [0, RIDE + 0.42, -0.19] },
-      { key: 'lance', joint: 'armR', pivot: [0, RIDE + 0.42, -0.19], detail: true },
-      { key: 'shieldKite', joint: 'armL', pivot: [0, RIDE + 0.42, 0.19], team: true, detail: true },
+      { key: 'armMail', joint: 'armL', pivot: [0, RIDE + 0.42, -0.19] },
+      { key: 'armMail', joint: 'armR', pivot: [0, RIDE + 0.42, 0.19] },
+      { key: 'lance', joint: 'armR', pivot: [0, RIDE + 0.42, 0.19], detail: true },
+      { key: 'shieldKite', joint: 'armL', pivot: [0, RIDE + 0.42, -0.19], team: true, detail: true },
     ],
   },
   king: {
