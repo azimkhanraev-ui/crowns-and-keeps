@@ -1,10 +1,10 @@
 // Тема: до отрисовки применяем сохранённый выбор, затем включаем кнопку переключения.
 (function () {
   var root = document.documentElement;
-  var saved = null;
+  var saved;
   try {
     saved = localStorage.getItem('ck-theme');
-  } catch (e) {
+  } catch {
     saved = null;
   }
   if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
@@ -28,7 +28,7 @@
       root.setAttribute('data-theme', next);
       try {
         localStorage.setItem('ck-theme', next);
-      } catch (e) {
+      } catch {
         /* приватный режим — тема просто не запомнится */
       }
       sync();
