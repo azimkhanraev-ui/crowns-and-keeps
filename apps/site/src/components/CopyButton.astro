@@ -1,0 +1,39 @@
+---
+import { useT, type Locale } from '../i18n';
+
+interface Props {
+  text: string;
+  lang: Locale;
+}
+const { text, lang } = Astro.props;
+const t = useT(lang);
+---
+
+<button
+  type="button"
+  class="copy-btn"
+  hidden
+  data-copy={text}
+  data-label-idle={t('dl.copy')}
+  data-label-done={t('dl.copied')}
+  data-label-fail={t('dl.copyFail')}
+>
+  <span data-copy-status aria-live="polite">{t('dl.copy')}</span>
+</button>
+
+<style>
+  .copy-btn {
+    font: inherit;
+    font-size: 0.85rem;
+    min-height: 2.25rem;
+    padding: 0.2rem 0.8rem;
+    color: var(--ink);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .copy-btn[hidden] {
+    display: none;
+  }
+</style>

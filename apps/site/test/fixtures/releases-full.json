@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "releases": [
+    {
+      "version": "0.2.0",
+      "date": "2027-02-01",
+      "changelog": "- Города",
+      "files": [
+        {
+          "platform": "windows",
+          "arch": "x64",
+          "kind": "msi",
+          "name": "ck_0.2.0_x64.msi",
+          "size": 9000000,
+          "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "url": "https://example.test/ck_0.2.0_x64.msi",
+          "downloads": 3
+        },
+        {
+          "platform": "windows",
+          "arch": "x64",
+          "kind": "nsis",
+          "name": "ck_0.2.0_x64-setup.exe",
+          "size": 8000000,
+          "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+          "url": "https://example.test/ck_0.2.0_x64-setup.exe",
+          "downloads": 5
+        },
+        {
+          "platform": "windows",
+          "arch": "x64",
+          "kind": "portable",
+          "name": "ck_0.2.0_x64-portable.zip",
+          "size": 8500000,
+          "sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+          "url": "https://example.test/ck_0.2.0_x64-portable.zip"
+        },
+        {
+          "platform": "macos",
+          "arch": "universal",
+          "kind": "dmg",
+          "name": "ck_0.2.0_universal.dmg",
+          "size": 15000000,
+          "sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+          "url": "https://example.test/ck_0.2.0_universal.dmg"
+        },
+        {
+          "platform": "linux",
+          "arch": "x64",
+          "kind": "deb",
+          "name": "ck_0.2.0_amd64.deb",
+          "size": 9000000,
+          "sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+          "url": "https://example.test/ck_0.2.0_amd64.deb"
+        },
+        {
+          "platform": "linux",
+          "arch": "x64",
+          "kind": "appimage",
+          "name": "ck_0.2.0_amd64.AppImage",
+          "size": 80000000,
+          "sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+          "url": "https://example.test/ck_0.2.0_amd64.AppImage"
+        },
+        {
+          "platform": "linux",
+          "arch": "x64",
+          "kind": "deb",
+          "name": "broken",
+          "size": 0,
+          "sha256": "zz",
+          "url": "http://insecure.test/x"
+        }
+      ]
+    },
+    {
+      "version": "0.1.0",
+      "date": "2027-01-10",
+      "changelog": "- Первый выпуск",
+      "files": [
+        {
+          "platform": "windows",
+          "arch": "x64",
+          "kind": "nsis",
+          "name": "ck_0.1.0_x64-setup.exe",
+          "size": 7000000,
+          "sha256": "7777777777777777777777777777777777777777777777777777777777777777",
+          "url": "https://example.test/ck_0.1.0_x64-setup.exe",
+          "downloads": 10
+        }
+      ]
+    }
+  ]
+}

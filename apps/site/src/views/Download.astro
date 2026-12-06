@@ -1,0 +1,314 @@
+---
+import Base from '../layouts/Base.astro';
+import Ornament from '../components/Ornament.astro';
+import CopyButton from '../components/CopyButton.astro';
+import { localeHref, useT, type Locale } from '../i18n';
+import { SITE } from '../data/site';
+import { loadReleases } from '../lib/load-releases';
+import { buildDownloadModel, formatSize, type ReleasePlatform } from '../lib/releases';
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const loc = lang === 'ru' ? 'ru-RU' : 'en-US';
+const { data, source, offline } = await loadReleases();
+const model = buildDownloadModel(data);
+const fmtDate = (d: string) =>
+  d ? new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(d)) : '';
+const DESKTOP: ReleasePlatform[] = ['windows', 'macos', 'linux'];
+const osName: Record<ReleasePlatform, string> = {
+  windows: t('os.windows'),
+  macos: t('os.macos'),
+  linux: t('os.linux'),
+  android: t('os.android'),
+};
+const verify: Record<string, string> = {
+  windows: 'certutil -hashfile <файл> SHA256',
+  macos: 'shasum -a 256 <файл>',
+  linux: 'sha256sum <файл>',
+};
+if (lang === 'en') for (const k of Object.keys(verify)) verify[k] = verify[k]!.replace('<файл>', '<file>');
+---
+
+<Base lang={lang} route="/download/" title={t('page.download.title')}>
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h1>{t('dl.title')}</h1>
+        <p class="lead">{t('dl.lead')}</p>
+        {
+          model.latest && (
+            <p class="dl-version">{t('dl.version', { version: model.latest.version, date: fmtDate(model.latest.date) })}</p>
+          )
+        }
+        {model.totalDownloads > 0 && <p class="dim">{t('dl.downloads', { n: model.totalDownloads.toLocaleString(loc) })}</p>}
+        {source === 'sample' && <p class="notice">{t('dl.sample')}</p>}
+        {offline && <p class="notice">{t('dl.offline')}</p>}
+      </div>
+
+      {
+        !model.latest ? (
+          <div class="parchment dl-none">
+            <h2>{t('dl.none.title')}</h2>
+            <p>{t('dl.none.text')}</p>
+            <p>
+              <a class="btn btn-primary" href={localeHref(lang, '/play/')}>
+                {t('dl.playInstead')}
+              </a>
+            </p>
+            {SITE.repoUrl && (
+              <p>
+                <a href={`${SITE.repoUrl}/releases`}>{t('dl.allReleases')}</a>
+              </p>
+            )}
+          </div>
+        ) : (
+          <div class="platforms">
+            {DESKTOP.map((p) => {
+              const group = model.groups.find((g) => g.platform === p);
+              return (
+                <section id={p} class="platform parchment" aria-labelledby={`h-${p}`}>
+                  <header class="platform-head">
+                    <h2 id={`h-${p}`}>{osName[p]}</h2>
+                    <span class="badge badge-ready" data-yours hidden>
+                      {t('dl.yours')}
+                    </span>
+                  </header>
+                  {group ? (
+                    <ul class="files" role="list">
+                      {group.files.map((f, i) => (
+                        <li class="file">
+                          <div class="file-main">
+                            <a class:list={['btn', i === 0 ? 'btn-primary' : 'btn-secondary', 'file-btn']} href={f.url} download>
+                              {t(`kind.${f.kind}`)}
+                              <small>
+                                {t(`arch.${f.arch}`)} · {formatSize(f.size, loc)}
+                                {i === 0 && ` · ${t('dl.recommended')}`}
+                              </small>
+                            </a>
+                          </div>
+                          <div class="file-sha">
+                            <span class="sha-label">{t('dl.sha')}</span>
+                            <code class="sha">{f.sha256}</code>
+                            <CopyButton text={f.sha256} lang={lang} />
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p class="dim">{t('dl.none.title')}</p>
+                  )}
+                  <p class="install">{t(`install.${p}`)}</p>
+                  <details class="warn">
+                    <summary>{t(`warn.${p}.title`)}</summary>
+                    <p>{t(`warn.${p}.text`)}</p>
+                  </details>
+                  <p class="verify-cmd">
+                    <code>{verify[p]}</code>
+                  </p>
+                </section>
+              );
+            })}
+          </div>
+        )
+      }
+
+      <section class="section verify" aria-labelledby="verify-title">
+        <Ornament />
+        <h2 id="verify-title">{t('dl.verify.title')}</h2>
+        <p>{t('dl.verify.text')}</p>
+        <dl class="verify-list">
+          {
+            DESKTOP.map((p) => (
+              <>
+                <dt>{osName[p]}</dt>
+                <dd>
+                  <code>{verify[p]}</code>
+                </dd>
+              </>
+            ))
+          }
+        </dl>
+        <p class="dim">{t('dl.verify.sums')}</p>
+      </section>
+
+      {
+        model.archive.length > 0 && (
+          <section class="archive" aria-labelledby="archive-title">
+            <h2 id="archive-title">{t('dl.archive')}</h2>
+            {model.archive.map((r) => (
+              <details class="parchment archive-item">
+                <summary>
+                  {r.version} — {fmtDate(r.date)}
+                </summary>
+                <ul role="list">
+                  {r.files.map((f) => (
+                    <li>
+                      <a href={f.url} download>
+                        {osName[f.platform]} · {t(`kind.${f.kind}`)} · {t(`arch.${f.arch}`)} · {formatSize(f.size, loc)}
+                      </a>
+                      <br />
+                      <code class="sha">{f.sha256}</code>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ))}
+          </section>
+        )
+      }
+      {
+        model.latest && SITE.repoUrl && (
+          <p class="all-releases">
+            <a href={`${SITE.repoUrl}/releases`}>{t('dl.allReleases')}</a>
+          </p>
+        )
+      }
+    </div>
+  </section>
+</Base>
+
+<script>
+  import '../scripts/download-page';
+</script>
+
+<style>
+  .dl-version {
+    font-size: var(--step-1);
+    font-family: var(--font-head);
+    font-weight: 700;
+  }
+  .dim {
+    color: var(--ink-soft);
+  }
+  .dl-none {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 2rem;
+    text-align: center;
+  }
+  .platforms {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .platform {
+    padding: 1.5rem;
+  }
+  :global(.platform.is-yours) {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+  }
+  .platform-head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .platform-head h2 {
+    margin: 0;
+  }
+  .files {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  .file {
+    display: grid;
+    gap: 0.6rem;
+    grid-template-columns: minmax(16rem, auto) 1fr;
+    align-items: center;
+    padding-bottom: 1rem;
+    border-bottom: 1px dashed var(--line);
+  }
+  @media (max-width: 760px) {
+    .file {
+      grid-template-columns: 1fr;
+    }
+  }
+  .file-btn {
+    width: 100%;
+    flex-direction: column;
+    font-size: 1.15rem;
+    border-radius: 12px;
+  }
+  .file-sha {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+  .sha-label {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+  .sha {
+    word-break: break-all;
+    font-size: 0.8rem;
+    padding: 0.2rem 0.4rem;
+    background: var(--surface-2);
+    border-radius: 3px;
+    user-select: all;
+  }
+  .install {
+    margin-top: 1rem;
+  }
+  .warn summary {
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0.4rem 0;
+  }
+  .verify-cmd code,
+  .verify-list code {
+    background: var(--surface-2);
+    padding: 0.2rem 0.5rem;
+    border-radius: 3px;
+  }
+  .verify {
+    text-align: center;
+    max-width: 46rem;
+    margin: 0 auto;
+  }
+  .verify-list {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.5rem 1rem;
+    text-align: left;
+    max-width: 30rem;
+    margin: 0 auto 1rem;
+  }
+  .verify-list dt {
+    font-weight: 600;
+  }
+  .verify-list dd {
+    margin: 0;
+  }
+  .archive {
+    max-width: 52rem;
+    margin: 0 auto;
+  }
+  .archive-item {
+    padding: 0.5rem 1.25rem;
+    margin-bottom: 0.75rem;
+  }
+  .archive-item summary {
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0.4rem 0;
+  }
+  .archive-item ul {
+    list-style: none;
+    padding: 0;
+  }
+  .archive-item li {
+    margin-bottom: 0.75rem;
+  }
+  .all-releases {
+    text-align: center;
+    margin-top: 2rem;
+  }
+</style>

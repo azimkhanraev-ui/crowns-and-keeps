@@ -7,6 +7,8 @@ import Screenshots from '../components/Screenshots.astro';
 import { KINGDOMS } from '@ck/shared';
 import { FEATURES } from '../data/features';
 import { localeHref, useT, type Locale } from '../i18n';
+import { loadReleases } from '../lib/load-releases';
+import { buildDownloadModel, primaryFile } from '../lib/releases';
 
 interface Props {
   lang: Locale;
@@ -16,6 +18,9 @@ const t = useT(lang);
 const heroArms = { field: 'gules', second: 'or', division: 'chief', charge: 'crown', chargeTincture: 'or' } as const;
 const downloadHref = localeHref(lang, '/download/');
 const faq = [1, 2, 3, 4, 5, 6];
+// Прямые ссылки на рекомендуемый файл — только проверенные (см. load-releases.ts)
+const model = buildDownloadModel((await loadReleases()).data);
+const direct = (p: 'windows' | 'macos' | 'linux') => primaryFile(model, p)?.url;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -47,6 +52,9 @@ const jsonLd = {
           data-label-windows={t('hero.download', { os: t('os.windows') })}
           data-label-macos={t('hero.download', { os: t('os.macos') })}
           data-label-linux={t('hero.download', { os: t('os.linux') })}
+          data-url-windows={direct('windows')}
+          data-url-macos={direct('macos')}
+          data-url-linux={direct('linux')}
         >
           <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path d="M12 3v12 M7 10l5 5 5-5 M4 20h16"></path>

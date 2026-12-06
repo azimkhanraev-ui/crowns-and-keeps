@@ -131,4 +131,53 @@ export const en: Record<string, string> = {
   'shot.setup': 'Game setup',
   'shot.game': 'The start of a game',
   'shot.huge': 'A huge map without fog of war',
+  'dl.title': 'Download the game',
+  'dl.lead': 'Desktop versions for Windows, macOS and Linux. Single player works offline.',
+  'dl.version': 'Version {version}, released {date}',
+  'dl.none.title': 'The first release is on its way',
+  'dl.none.text':
+    'Desktop builds will appear here as soon as the first release is published — we never show links to files that do not exist. Meanwhile, you can play right in the browser.',
+  'dl.sample': 'Demo data for layout testing: the links are not real.',
+  'dl.offline':
+    'The site build could not verify the release files, so the links are hidden. All releases are available on the GitHub releases page.',
+  'dl.yours': 'Your system',
+  'dl.recommended': 'recommended',
+  'dl.size': 'Size',
+  'dl.sha': 'SHA256',
+  'dl.copy': 'Copy',
+  'dl.copied': 'Copied',
+  'dl.copyFail': 'Could not copy',
+  'dl.downloads': 'Downloads all time: {n}',
+  'dl.allReleases': 'All releases on GitHub',
+  'dl.archive': 'Previous versions',
+  'dl.changes': "What's new",
+  'dl.verify.title': 'How to verify the file',
+  'dl.verify.text':
+    'Compare the checksum of the downloaded file with the SHA256 above. If they differ, do not run the file — download it again.',
+  'dl.verify.sums': 'The full list is in the SHA256SUMS file of every release.',
+  'kind.nsis': 'Installer (.exe)',
+  'kind.msi': 'MSI installer',
+  'kind.portable': 'Portable (.zip)',
+  'kind.dmg': 'Disk image (.dmg)',
+  'kind.appimage': 'AppImage',
+  'kind.deb': '.deb package (Debian, Ubuntu)',
+  'kind.apk': 'APK',
+  'arch.x64': 'x64',
+  'arch.arm64': 'ARM64',
+  'arch.universal': 'Intel and Apple Silicon',
+  'install.windows':
+    'Run the .exe installer and follow the steps. For the portable version, unzip it anywhere and run the executable. WebView2 is required — Windows 10 and 11 usually have it, and the installer adds it if missing.',
+  'install.macos': 'Open the .dmg and drag the app into Applications.',
+  'install.linux':
+    'AppImage: make the file executable (chmod +x) and run it. .deb package: sudo apt install ./file-name.deb.',
+  'warn.windows.title': 'Why Windows SmartScreen shows a warning',
+  'warn.windows.text':
+    'Builds are not yet signed with a paid certificate, so SmartScreen says "Windows protected your PC". Verify the SHA256 first, then click "More info" → "Run anyway".',
+  'warn.macos.title': 'Why macOS Gatekeeper will not open the app',
+  'warn.macos.text':
+    'The app is not notarized by Apple. Verify the SHA256, then right-click the app → Open → Open. On macOS 15 and later: System Settings → Privacy & Security → Open Anyway.',
+  'warn.linux.title': 'Linux',
+  'warn.linux.text':
+    'On some graphics drivers the window may stay blank — then start the game with WEBKIT_DISABLE_DMABUF_RENDERER=1.',
+  'dl.playInstead': 'Play in the browser',
 };

@@ -624,3 +624,7 @@ ul.grid {
     height: 2.5rem;
   }
 }
+
+[hidden] {
+  display: none !important;
+}

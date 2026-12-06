@@ -136,4 +136,5 @@ GitHub Actions: release.yml (on push tag v*.*.*)
 
 - [x] S0
 - [x] S1 (Lighthouse локально: 100/100/100/100 на / и /en/)
-- [ ] S2 … S6
+- [x] S2
+- [ ] S3 … S6
