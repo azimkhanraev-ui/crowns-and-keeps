@@ -31,6 +31,7 @@ export const en: Record<string, string> = {
   'setup.bots': 'Bots',
   'setup.civ': 'Civilization and leader',
   'setup.gameLength': 'Game length',
+  'setup.gameLength.hint': 'Only leaders whose prime falls in these eras are offered.',
   'setup.personality': 'Personality',
   'setup.difficulty': 'Difficulty',
   'setup.heavyWarning': 'A big map with many bots may be slow on a weak PC.',
@@ -147,6 +148,8 @@ export const en: Record<string, string> = {
   'unit.moved': 'Unit moved',
 
   'event.newYear': 'The year {year} has begun',
+  'event.newYearBc': 'The year {year} BC has begun',
+  'year.bc': '{year} BC',
   'season.spring': 'Spring',
   'season.summer': 'Summer',
   'season.autumn': 'Autumn',

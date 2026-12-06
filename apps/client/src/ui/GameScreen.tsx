@@ -16,10 +16,11 @@ import {
   tileDefense,
   tileYields,
   yearOf,
+  loc,
   type PlayerView,
   type Unit,
 } from '@ck/shared';
-import { t } from '../i18n';
+import { lang, t } from '../i18n';
 import { screen } from './App';
 import { Crest } from './Crest';
 import { MapRenderer } from '../render/MapRenderer';
@@ -117,7 +118,7 @@ function TileTooltip({ v, tile, x, y }: { v: PlayerView; tile: number; x: number
             class="swatch"
             style={{ background: `#${(v.players[u.owner]?.color ?? 0).toString(16).padStart(6, '0')}` }}
           />
-          {t(`unit.${u.type}`)} — {v.players[u.owner]?.name}
+          {UNITS[u.type] ? loc(UNITS[u.type]!.name, lang.value) : u.type} — {v.players[u.owner]?.name}
         </div>
       ))}
       <div class="dim">
@@ -131,7 +132,7 @@ function UnitPanel({ unit, v }: { unit: Unit; v: PlayerView }) {
   const def = UNITS[unit.type];
   return (
     <div class="unit-panel parchment">
-      <b>{t(`unit.${unit.type}`)}</b>
+      <b>{def ? loc(def.name, lang.value) : unit.type}</b>
       <div>
         {t('unit.moves')}: {unit.moves}/{def?.moves ?? 0}
       </div>
@@ -147,6 +148,8 @@ function UnitPanel({ unit, v }: { unit: Unit; v: PlayerView }) {
     </div>
   );
 }
+
+const formatYear = (y: number) => (y < 0 ? t('year.bc', { year: -y }) : String(y));
 
 export function GameScreen() {
   const host = useRef<HTMLDivElement>(null);
@@ -299,7 +302,7 @@ export function GameScreen() {
             <b>{me.name}</b>
             <span class="sep" />
             <span>
-              {t(`season.${seasonOf(v.turn)}`)} {yearOf(v.turn)}
+              {t(`season.${seasonOf(v.turn)}`)} {formatYear(yearOf(v.turn, v.settings.gameLength))}
             </span>
             <span class="dim">{t('hud.turn', { n: v.turn + 1 })}</span>
             <span class="grow" />

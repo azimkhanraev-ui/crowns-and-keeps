@@ -9,6 +9,9 @@ import {
   WORLD_TYPES,
   defaultSettings,
   isHeavyGame,
+  ERA_ROMAN,
+  GAME_LENGTHS,
+  GAME_LENGTH_IDS,
   loc,
   migrateSettings,
   picksFor,
@@ -16,6 +19,7 @@ import {
   validateSettings,
   type Difficulty,
   type EventFrequency,
+  type GameLength,
   type GameSettings,
   type MapSizeId,
   type Personality,
@@ -238,6 +242,33 @@ export function NewGameScreen() {
                 checked={s.fogOfWar}
                 onChange={(e) => update({ fogOfWar: (e.target as HTMLInputElement).checked })}
               />
+            </label>
+            <label class="field">
+              <span>{t('setup.gameLength')}</span>
+              <select
+                value={s.gameLength}
+                title={t('setup.gameLength.hint')}
+                onChange={(e) => {
+                  const gameLength = (e.target as HTMLSelectElement).value as GameLength;
+                  // Правители вне диапазона эпох становятся «случайными»
+                  const ok = new Set(picksFor(gameLength).map((p) => p.leader.id));
+                  update({
+                    gameLength,
+                    players: s.players.map((p) =>
+                      p.civId === 'random' || ok.has(p.leaderId)
+                        ? p
+                        : { ...p, civId: 'random', leaderId: 'random' },
+                    ),
+                  });
+                }}
+              >
+                {GAME_LENGTH_IDS.map((id) => (
+                  <option key={id} value={id}>
+                    {loc(GAME_LENGTHS[id].name, lang.value)} ({ERA_ROMAN[GAME_LENGTHS[id].from]}–
+                    {ERA_ROMAN[GAME_LENGTHS[id].to]})
+                  </option>
+                ))}
+              </select>
             </label>
             <label class="field">
               <span>{t('setup.turnLimit')}</span>

@@ -1,5 +1,5 @@
 import type { UnitSlot, UnitStats } from './civTypes';
-import type { Era, Localized } from './eras';
+import type { Era, GameLength, Localized } from './eras';
 
 /**
  * Базовые юниты: 5 боевых слотов × 6 эпох + разведчик и поселенец.
@@ -109,3 +109,8 @@ export function baseUnit(slot: UnitSlot, era: Era): UnitDef | undefined {
 
 /** Стартовый набор юнитов каждого игрока. */
 export const START_UNITS: readonly string[] = ['settler', 'militia', 'scout'];
+
+/** Стартовый набор по длине партии: в «Средневековье» эпохи I–II уже пройдены */
+export function startUnitsFor(length: GameLength): readonly string[] {
+  return length === 'medieval' ? ['settler', 'swordsman', 'scout'] : START_UNITS;
+}

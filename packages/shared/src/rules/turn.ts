@@ -14,7 +14,12 @@ export function resolveTurn(state: GameState): GameEvent[] {
     if (p.alive) updateExplored(state, p.id);
   }
   if (seasonOf(state.turn) === 'spring') {
-    events.push({ key: 'event.newYear', params: { year: yearOf(state.turn) } });
+    const year = yearOf(state.turn, state.settings.gameLength);
+    events.push(
+      year < 0
+        ? { key: 'event.newYearBc', params: { year: -year } }
+        : { key: 'event.newYear', params: { year } },
+    );
   }
   return events;
 }

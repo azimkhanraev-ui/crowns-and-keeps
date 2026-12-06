@@ -11,7 +11,8 @@ import {
   PLAYER_COLORS,
   type VictoryType,
 } from '../data/settings';
-import { START_UNITS } from '../data/units';
+import { startUnitsFor } from '../data/units';
+import { startingTechs } from '../data/techs';
 import { GAME_LENGTHS } from '../data/eras';
 import { RANDOM, findCiv, findLeader, resolveChoices } from '../data/civRegistry';
 import { generateMap } from '../map/mapgen';
@@ -117,6 +118,7 @@ export function createGame(settings: GameSettings): GameState {
     endedTurn: false,
     startTile: starts[i] as number,
     explored: emptyBits(n),
+    techs: startingTechs(settings.gameLength),
   }));
   const state: GameState = {
     version: STATE_VERSION,
@@ -129,7 +131,7 @@ export function createGame(settings: GameSettings): GameState {
     nextId: 1,
   };
   for (const p of players) {
-    for (const type of START_UNITS) {
+    for (const type of startUnitsFor(settings.gameLength)) {
       const probe = { id: -1, owner: p.id, type, tile: p.startTile, moves: 0, hp: 0 };
       const spot = [p.startTile, ...neighbors(p.startTile, map.width, map.height)].find((t) =>
         canStopAt(state, { ...probe, tile: t }, t),

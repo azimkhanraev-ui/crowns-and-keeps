@@ -31,6 +31,7 @@ export const ru: Record<string, string> = {
   'setup.bots': 'Боты',
   'setup.civ': 'Держава и правитель',
   'setup.gameLength': 'Длина партии',
+  'setup.gameLength.hint': 'В выборе державы показываются правители, чей расцвет приходится на эти эпохи.',
   'setup.personality': 'Личность',
   'setup.difficulty': 'Сложность',
   'setup.heavyWarning': 'Большая карта и много ботов — партия может тормозить на слабом ПК.',
@@ -147,6 +148,8 @@ export const ru: Record<string, string> = {
   'unit.moved': 'Отряд передвинулся',
 
   'event.newYear': 'Наступил {year} год',
+  'event.newYearBc': 'Наступил {year} год до н. э.',
+  'year.bc': '{year} до н. э.',
   'season.spring': 'Весна',
   'season.summer': 'Лето',
   'season.autumn': 'Осень',

@@ -59,6 +59,8 @@ export interface Player {
   startTile: number;
   /** Исследованные тайлы — упакованный битсет в base64 */
   explored: string;
+  /** Изученные технологии (data/techs) */
+  techs: string[];
 }
 
 export interface GameState {

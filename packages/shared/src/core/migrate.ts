@@ -1,4 +1,5 @@
 import { LEGACY_KINGDOMS, RANDOM, resolveChoices } from '../data/civRegistry';
+import { startingTechs } from '../data/techs';
 import { STATE_VERSION, type GameSettings, type GameState, type PlayerSetup } from './state';
 
 /**
@@ -50,7 +51,12 @@ export function migrateState(raw: unknown): GameState {
     players: players.map((p, i) => {
       const { kingdomId: _drop, ...rest } = p;
       void _drop;
-      return { ...rest, civId: resolved[i]!.civId, leaderId: resolved[i]!.leaderId };
+      return {
+        ...rest,
+        civId: resolved[i]!.civId,
+        leaderId: resolved[i]!.leaderId,
+        techs: rest.techs ?? startingTechs(settings.gameLength),
+      };
     }),
   };
 }

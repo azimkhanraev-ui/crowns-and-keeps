@@ -24,6 +24,8 @@ export * from './net/rooms';
 export * from './net/host';
 export * from './heraldry';
 export * from './data/eras';
+export * from './data/techs';
+export * from './data/wonders';
 export * from './data/civTypes';
 export * from './data/budget';
 export * from './data/buildings';
