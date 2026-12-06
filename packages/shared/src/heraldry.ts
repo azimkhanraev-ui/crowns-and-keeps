@@ -167,3 +167,24 @@ export function armsToSvg(arms: CoatOfArms, uid: string, title?: string): string
   const t = title ? `<title>${title.replace(/[<&>"]/g, '')}</title>` : '';
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 110"${title ? ' role="img"' : ' aria-hidden="true"'}>${t}<defs><clipPath id="sh-${uid}"><path d="${SHIELD}"/></clipPath><linearGradient id="gl-${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><g clip-path="url(#sh-${uid})"><rect width="100" height="110" fill="${f}"/>${divisionSvg(arms.division, sec)}${chargeSvg(arms.charge, ch)}<rect width="100" height="110" fill="url(#gl-${uid})"/></g><path d="${SHIELD}" fill="none" stroke="#3a2812" stroke-width="3"/></svg>`;
 }
+
+/** Герб игры — основа иконок приложения, favicon и OG-картинок. */
+export const GAME_ARMS: CoatOfArms = {
+  field: 'gules',
+  second: 'or',
+  division: 'chief',
+  charge: 'crown',
+  chargeTincture: 'or',
+};
+
+/** Квадратная иконка приложения: герб на пергаментном круге с восковой каймой. */
+export function appIconSvg(size: number, padding = 0.1): string {
+  const pad = size * padding;
+  const w = size - pad * 2;
+  const inner = armsToSvg(GAME_ARMS, 'icon').replace(
+    '<svg ',
+    `<svg x="${pad + w * 0.1}" y="${pad + w * 0.05}" width="${w * 0.8}" height="${w * 0.88}" `,
+  );
+  const c = size / 2;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${c}" cy="${c}" r="${c}" fill="#f1e3c2"/><circle cx="${c}" cy="${c}" r="${c - size * 0.025}" fill="none" stroke="#8e1b1b" stroke-width="${size * 0.03}"/>${inner}</svg>`;
+}

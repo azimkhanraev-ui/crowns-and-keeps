@@ -1,6 +1,7 @@
 import { t } from '../i18n';
 import { screen } from './App';
 import { Crest } from './Crest';
+import { APP_VERSION } from '../config';
 
 interface Item {
   key: string;
@@ -35,6 +36,7 @@ export function MainMenu() {
             </button>
           ))}
         </nav>
+        <p class="version">{t('menu.version', { v: APP_VERSION })}</p>
       </div>
     </div>
   );

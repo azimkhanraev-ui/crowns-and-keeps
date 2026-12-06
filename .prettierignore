@@ -4,3 +4,5 @@ coverage
 package-lock.json
 apps/site/dist/
 .astro
+apps/desktop/src-tauri/target
+apps/desktop/src-tauri/gen

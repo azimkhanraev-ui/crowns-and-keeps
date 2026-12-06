@@ -247,4 +247,8 @@ export const en: Record<string, string> = {
   'kingdom.venice.building': 'Arsenal — fast shipbuilding',
   'kingdom.venice.edict': '"Trade Privilege": trade agreements are easier to make',
   'kingdom.beginner': 'Good for beginners',
+  'menu.version': 'Version {v}',
+  'settings.server': 'Online game server',
+  'settings.serverInvalid': 'The address must start with ws:// or wss://',
+  'settings.serverReset': 'Default server',
 };

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Crowns and Keeps",
+  "mainBinaryName": "crowns-and-keeps",
+  "version": "0.1.0",
+  "identifier": "io.github.azimkhanraev-ui.crownsandkeeps",
+  "build": {
+    "beforeDevCommand": "npm run dev -w @ck/client",
+    "devUrl": "http://localhost:5173",
+    "beforeBuildCommand": "npm run build -w @ck/client",
+    "frontendDist": "../../client/dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Короны и Крепости",
+        "width": 1280,
+        "height": 800,
+        "minWidth": 960,
+        "minHeight": 600,
+        "center": true,
+        "resizable": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' ipc: http://ipc.localhost; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' ipc: http://ipc.localhost ws: wss:"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "msi", "dmg", "app", "appimage", "deb"],
+    "createUpdaterArtifacts": true,
+    "category": "StrategyGame",
+    "shortDescription": "Средневековая пошаговая 4X-стратегия",
+    "longDescription": "Короны и Крепости — пошаговая стратегия в средневековом мире: исследуй, расширяйся, развивайся, воюй и договаривайся.",
+    "copyright": "Crowns and Keeps contributors",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper" },
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": ["Russian", "English"],
+        "displayLanguageSelector": true
+      },
+      "wix": { "language": ["ru-RU", "en-US"] }
+    },
+    "macOS": { "minimumSystemVersion": "11.0" },
+    "linux": { "deb": { "depends": ["libwebkit2gtk-4.1-0", "libgtk-3-0"] } }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEIxRTRCNEU2RUM3RDlFOUEKUldTYW5uM3M1clRrc1RSRVAwdnl5bHRlSmUrTUZxRmViSmV0cHo1aHJ1SEZVYmdtcHFkdS9HZjMK",
+      "endpoints": [
+        "https://github.com/azimkhanraev-ui/crowns-and-keeps/releases/latest/download/latest.json"
+      ],
+      "windows": { "installMode": "passive" }
+    }
+  }
+}

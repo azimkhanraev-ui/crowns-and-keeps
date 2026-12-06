@@ -1,0 +1,18 @@
+name: Desktop
+
+# Проверочная сборка настольных версий при изменениях клиента или обёртки (без публикации).
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/desktop/**'
+      - '.github/workflows/desktop*.yml'
+  pull_request:
+    paths:
+      - 'apps/desktop/**'
+  workflow_dispatch:
+
+jobs:
+  build:
+    uses: ./.github/workflows/desktop-build.yml
+    secrets: inherit

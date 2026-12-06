@@ -358,3 +358,12 @@ input[type='range'] {
 .yi-influence::before {
   background: #8e1b1b;
 }
+
+.version {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+.settings input[type='text'] {
+  min-width: 260px;
+}

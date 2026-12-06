@@ -1,31 +1,13 @@
 import sharp from 'sharp';
-import { armsToSvg, type CoatOfArms } from '@ck/shared';
-
-/** Герб игры — основа favicon, иконок приложения и OG-картинок. */
-export const GAME_ARMS: CoatOfArms = {
-  field: 'gules',
-  second: 'or',
-  division: 'chief',
-  charge: 'crown',
-  chargeTincture: 'or',
-};
+import { GAME_ARMS, appIconSvg, armsToSvg } from '@ck/shared';
 
 export async function svgToPng(svg: string, width: number, height: number): Promise<ArrayBuffer> {
   const buf = await sharp(Buffer.from(svg)).resize(width, height).png({ compressionLevel: 9 }).toBuffer();
   return buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength) as ArrayBuffer;
 }
 
-/** Квадратная иконка: герб на пергаментном круге. */
-export function iconSvg(size: number, padding = 0.1): string {
-  const inner = armsToSvg(GAME_ARMS, 'icon');
-  const pad = size * padding;
-  const w = size - pad * 2;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
-<circle cx="${size / 2}" cy="${size / 2}" r="${size / 2}" fill="#f1e3c2"/>
-<circle cx="${size / 2}" cy="${size / 2}" r="${size / 2 - size * 0.025}" fill="none" stroke="#8e1b1b" stroke-width="${size * 0.03}"/>
-${inner.replace('<svg ', `<svg x="${pad + w * 0.1}" y="${pad + w * 0.05}" width="${w * 0.8}" height="${w * 0.88}" `)}
-</svg>`;
-}
+/** Квадратная иконка (общая с настольной версией). */
+export const iconSvg = appIconSvg;
 
 function escapeXml(s: string): string {
   return s.replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' })[c]!);

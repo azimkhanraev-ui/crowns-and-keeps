@@ -1,0 +1,16 @@
+{
+  "name": "@ck/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "icons": "tsx scripts/make-icons.mjs",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.0",
+    "sharp": "^0.35.6"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Окно игры: только базовые возможности, без доступа к файлам и оболочке",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

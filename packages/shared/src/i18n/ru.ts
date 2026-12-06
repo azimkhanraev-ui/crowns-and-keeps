@@ -248,4 +248,8 @@ export const ru: Record<string, string> = {
   'kingdom.venice.building': 'Арсенал — быстрая постройка кораблей',
   'kingdom.venice.edict': '«Торговая привилегия»: торговые договоры заключаются легче',
   'kingdom.beginner': 'Подходит новичкам',
+  'menu.version': 'Версия {v}',
+  'settings.server': 'Сервер для онлайн-игры',
+  'settings.serverInvalid': 'Адрес должен начинаться с ws:// или wss://',
+  'settings.serverReset': 'Сервер по умолчанию',
 };
