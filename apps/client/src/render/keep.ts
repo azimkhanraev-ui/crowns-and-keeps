@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 import { assemble, box, cone, cyl, modelMaterial, type Part } from './geom';
+import { triplanarMaterial } from './materials';
+import { masonryTexture, shingleTexture } from './textures';
 
 const STONE = 0xa7a196;
 const STONE_DARK = 0x8c867b;
@@ -20,8 +22,13 @@ function merlons(w: number, y: number, color: number): Part[] {
   return out;
 }
 
-/** Крепость (Keep): квадратная каменная башня с угловыми башенками, зубцами и воротами */
-export function keepGeometry(): THREE.BufferGeometry {
+/** Крепость (Keep): квадратная каменная башня с угловыми башенками, зубцами и воротами.
+ *  Части делятся на камень (кладка), крышу (черепица) и прочее (ворота, окна, древко) */
+export function keepGeometry(): {
+  stone: THREE.BufferGeometry;
+  roof: THREE.BufferGeometry;
+  other: THREE.BufferGeometry;
+} {
   const W = 3.4;
   const H = 4.2;
   const parts: Part[] = [
@@ -63,7 +70,15 @@ export function keepGeometry(): THREE.BufferGeometry {
   }
   // Флагшток
   parts.push({ geo: cyl(0.04, 0.04, 1.6, 5), color: WOOD, at: [0, H + 0.8, 0] });
-  return assemble(parts);
+  // Кладке и черепице цвет вершин — лишь оттенок поверх текстуры
+  const stone = parts.filter((p) => p.color === STONE || p.color === STONE_DARK);
+  const roof = parts.filter((p) => p.color === ROOF);
+  const other = parts.filter((p) => !stone.includes(p) && !roof.includes(p));
+  return {
+    stone: assemble(stone.map((p) => ({ ...p, color: p.color === STONE ? 0xf2efe8 : 0xd2cec4 }))),
+    roof: assemble(roof.map((p) => ({ ...p, color: 0xffffff }))),
+    other: assemble(other),
+  };
 }
 
 /** Флаг цвета игрока (отдельно, чтобы покрасить instanceColor) */
@@ -100,7 +115,19 @@ export interface CampSpot {
 export function buildKeeps(spots: CampSpot[], ground: (x: number, z: number) => number): THREE.Group {
   const g = new THREE.Group();
   const mat = modelMaterial();
-  const keep = new THREE.InstancedMesh(keepGeometry(), mat, spots.length);
+  const kg = keepGeometry();
+  const stoneMat = triplanarMaterial(masonryTexture(), {
+    scale: 0.42,
+    space: 'object',
+    bump: 2.2,
+    flat: true,
+  });
+  const roofMat = triplanarMaterial(shingleTexture(), { scale: 1.1, space: 'object', bump: 1.5, flat: true });
+  const keepParts = [
+    new THREE.InstancedMesh(kg.stone, stoneMat, spots.length),
+    new THREE.InstancedMesh(kg.roof, roofMat, spots.length),
+    new THREE.InstancedMesh(kg.other, mat, spots.length),
+  ];
   const flag = new THREE.InstancedMesh(flagGeometry(), mat, spots.length);
   flag.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(spots.length * 3), 3);
   const tent = tentGeometry();
@@ -114,7 +141,7 @@ export function buildKeeps(spots: CampSpot[], ground: (x: number, z: number) => 
   spots.forEach((s, i) => {
     q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), -s.face);
     m.compose(new THREE.Vector3(s.x, s.y, s.z), q, new THREE.Vector3(1, 1, 1));
-    keep.setMatrixAt(i, m);
+    for (const k of keepParts) k.setMatrixAt(i, m);
     m.compose(new THREE.Vector3(s.x, s.y + 5.1, s.z), q, new THREE.Vector3(1, 1, 1));
     flag.setMatrixAt(i, m);
     flag.setColorAt(i, c.set(s.color));
@@ -134,7 +161,7 @@ export function buildKeeps(spots: CampSpot[], ground: (x: number, z: number) => 
       stripes.setColorAt(i * perCamp + k, c.set(s.color));
     }
   });
-  for (const mesh of [keep, flag, bodies, stripes]) {
+  for (const mesh of [...keepParts, flag, bodies, stripes]) {
     mesh.castShadow = true;
     mesh.receiveShadow = true;
     mesh.computeBoundingSphere();

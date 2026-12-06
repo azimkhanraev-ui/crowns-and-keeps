@@ -31,7 +31,8 @@ export function colored(geo: THREE.BufferGeometry, color: number): THREE.BufferG
   return g;
 }
 
-export function assemble(parts: Part[]): THREE.BufferGeometry {
+/** smooth: сохранить гладкие нормали частей (иначе — плоские грани, чёткий low-poly) */
+export function assemble(parts: Part[], opts: { smooth?: boolean } = {}): THREE.BufferGeometry {
   const m = new THREE.Matrix4();
   const q = new THREE.Quaternion();
   const e = new THREE.Euler();
@@ -44,7 +45,7 @@ export function assemble(parts: Part[]): THREE.BufferGeometry {
     return g;
   });
   const merged = mergeGeometries(geos, false)!;
-  merged.computeVertexNormals();
+  if (!opts.smooth) merged.computeVertexNormals();
   merged.computeBoundingSphere();
   return merged;
 }

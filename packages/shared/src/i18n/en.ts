@@ -257,4 +257,9 @@ export const en: Record<string, string> = {
   'action.lockOn': 'Lock on',
   'action.backToRts': 'Back to map',
   'king.auraRally': 'Inspired +30%',
+  'settings.quality': 'Graphics quality',
+  'quality.high': 'High',
+  'quality.medium': 'Medium',
+  'quality.low': 'Low',
+  'quality.auto': 'Auto (by GPU)',
 };

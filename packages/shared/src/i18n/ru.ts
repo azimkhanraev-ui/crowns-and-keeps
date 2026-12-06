@@ -257,4 +257,9 @@ export const ru: Record<string, string> = {
   'action.lockOn': 'Захват цели',
   'action.backToRts': 'Обратно к карте',
   'king.auraRally': 'Воодушевление +30%',
+  'settings.quality': 'Качество графики',
+  'quality.high': 'Высокое',
+  'quality.medium': 'Среднее',
+  'quality.low': 'Низкое',
+  'quality.auto': 'Авто (по видеокарте)',
 };

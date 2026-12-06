@@ -2,7 +2,16 @@ import { useState } from 'preact/hooks';
 import { LANGS } from '@ck/shared';
 import { lang, setLang, t } from '../i18n';
 import { screen } from './App';
-import { DEFAULT_SERVER_URL, getServerUrl, isValidServerUrl, setServerUrl } from '../config';
+import {
+  DEFAULT_SERVER_URL,
+  QUALITIES,
+  getQuality,
+  getServerUrl,
+  isValidServerUrl,
+  setQuality,
+  setServerUrl,
+  type QualitySetting,
+} from '../config';
 import { ACTIONS, DEFAULT_KEYS, controls, keyLabel, saveControls, type Action } from '../game/controls';
 
 const LANG_NAMES = { ru: 'Русский', en: 'English' } as const;
@@ -10,6 +19,7 @@ const LANG_NAMES = { ru: 'Русский', en: 'English' } as const;
 export function SettingsScreen() {
   const [server, setServer] = useState(getServerUrl());
   const valid = isValidServerUrl(server);
+  const [quality, setQ] = useState(getQuality());
   return (
     <div class="menu-screen">
       <div class="parchment menu-card settings">
@@ -23,6 +33,23 @@ export function SettingsScreen() {
             {LANGS.map((l) => (
               <option key={l} value={l}>
                 {LANG_NAMES[l]}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label class="field">
+          <span>{t('settings.quality')}</span>
+          <select
+            value={quality}
+            onChange={(e) => {
+              const q = (e.target as HTMLSelectElement).value as QualitySetting;
+              setQ(q);
+              setQuality(q);
+            }}
+          >
+            {QUALITIES.map((q) => (
+              <option key={q} value={q}>
+                {t(`quality.${q}`)}
               </option>
             ))}
           </select>

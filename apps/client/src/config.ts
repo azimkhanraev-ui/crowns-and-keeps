@@ -31,3 +31,30 @@ export function isValidServerUrl(url: string): boolean {
 
 /** Запущены ли мы внутри настольного приложения (Tauri). */
 export const IS_DESKTOP: boolean = typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window;
+
+/** Качество графики: высокое — всё; среднее — ближе трава и детальные деревья; низкое — без травы, мельче тени.
+ *  «Авто» выбирает по видеокарте: встроенная — среднее, отдельная — высокое */
+export const QUALITIES = ['auto', 'high', 'medium', 'low'] as const;
+export type QualitySetting = (typeof QUALITIES)[number];
+export type Quality = Exclude<QualitySetting, 'auto'>;
+const QUALITY_KEY = 'ck.quality';
+
+export function getQuality(): QualitySetting {
+  const q = localStorage.getItem(QUALITY_KEY);
+  return (QUALITIES as readonly string[]).includes(q ?? '') ? (q as QualitySetting) : 'auto';
+}
+
+/** Итоговое качество: для «авто» — по названию видеокарты */
+export function resolveQuality(gl: WebGLRenderingContext | WebGL2RenderingContext): Quality {
+  const q = getQuality();
+  if (q !== 'auto') return q;
+  const ext = gl.getExtension('WEBGL_debug_renderer_info');
+  const name = String(ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
+  if (/swiftshader|llvmpipe|software/i.test(name)) return 'low';
+  if (/intel|uhd|iris|mali|adreno|powervr|apple/i.test(name)) return 'medium';
+  return 'high';
+}
+
+export function setQuality(q: QualitySetting): void {
+  localStorage.setItem(QUALITY_KEY, q);
+}

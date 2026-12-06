@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { assemble, box, cone, cyl, ico, sphere, type Part } from './geom';
+import { assemble, box, cone, cyl, type Part } from './geom';
 
 /**
  * Процедурные модели бойцов. Каждый боец — набор частей; часть крепится к суставу (бедро,
@@ -34,118 +34,283 @@ const WOOD = 0x7a5530;
 const GOLD = 0xd6a21e;
 const WHITE = 0xffffff;
 
-/** Геометрии частей; у каждой начало координат — в суставе */
+/** Капсула вдоль оси Y (плавные конечности) */
+const cap = (r: number, len: number, seg = 8) => new THREE.CapsuleGeometry(r, len, 3, seg);
+/** Полусфера (шлемы) */
+const dome = (r: number) => new THREE.SphereGeometry(r, 14, 7, 0, Math.PI * 2, 0, Math.PI / 2);
+/** Открытый цилиндр-сегмент (плащ): θ от +Z к +X, спина — −X */
+const arc = (rt: number, rb: number, h: number, start: number, len: number) =>
+  new THREE.CylinderGeometry(rt, rb, h, 10, 1, true, start, len);
+const SM = (r: number, w = 12, hh = 9) => new THREE.SphereGeometry(r, w, hh);
+/** Торс: сужается к поясу, шире в плечах (ось Z — в стороны) */
+const chest = (rt: number, rb: number, h: number) => {
+  const g = new THREE.CylinderGeometry(rt, rb, h, 12, 2);
+  g.scale(0.78, 1, 1.15);
+  return g;
+};
+
+/** Геометрии частей; у каждой начало координат — в суставе. Нормали гладкие */
 export function partGeometries(): Record<string, THREE.BufferGeometry> {
   const g: Record<string, Part[]> = {
-    // Ноги: от бедра вниз
+    // Нога: бедро и голень одной капсулой, сапог
     leg: [
-      { geo: box(0.11, 0.34, 0.12), color: CLOTH, at: [0, -0.17, 0] },
-      { geo: box(0.14, 0.08, 0.13), color: LEATHER, at: [0.02, -0.38, 0] },
+      { geo: cap(0.058, 0.28), color: CLOTH, at: [0, -0.2, 0] },
+      { geo: cap(0.05, 0.08), color: LEATHER, at: [0.03, -0.4, 0], rot: [0, 0, Math.PI / 2] },
     ],
     legArmored: [
-      { geo: box(0.12, 0.34, 0.13), color: DARK_STEEL, at: [0, -0.17, 0] },
-      { geo: box(0.15, 0.08, 0.14), color: LEATHER, at: [0.02, -0.38, 0] },
+      { geo: cap(0.062, 0.28), color: DARK_STEEL, at: [0, -0.2, 0] },
+      { geo: SM(0.05, 8, 6), color: STEEL, at: [0.04, -0.2, 0] },
+      { geo: cap(0.053, 0.08), color: LEATHER, at: [0.03, -0.4, 0], rot: [0, 0, Math.PI / 2] },
     ],
-    // Нога всадника: согнута вперёд
     legRider: [
-      { geo: box(0.24, 0.1, 0.12), color: DARK_STEEL, at: [0.1, -0.03, 0] },
-      { geo: box(0.1, 0.24, 0.12), color: DARK_STEEL, at: [0.22, -0.16, 0] },
+      { geo: cap(0.06, 0.18), color: DARK_STEEL, at: [0.11, -0.03, 0], rot: [0, 0, Math.PI / 2] },
+      { geo: cap(0.055, 0.18), color: DARK_STEEL, at: [0.22, -0.17, 0] },
+      { geo: cap(0.05, 0.07), color: LEATHER, at: [0.25, -0.31, 0], rot: [0, 0, Math.PI / 2] },
     ],
-    // Корпус: туника цвета команды (белая — окрашивается), пояс
-    // Туника — только белая, её целиком красит цвет игрока; отделка — отдельной частью
-    torso: [{ geo: box(0.2, 0.34, 0.3), color: WHITE, at: [0, 0.17, 0] }],
-    torsoTrim: [{ geo: box(0.21, 0.05, 0.31), color: LEATHER, at: [0, 0.02, 0] }],
-    torsoMail: [{ geo: box(0.21, 0.36, 0.31), color: WHITE, at: [0, 0.18, 0] }],
+    // Туника (окрашивается цветом игрока): грудь и подол-табард ниже пояса
+    torso: [
+      { geo: chest(0.15, 0.12, 0.34), color: WHITE, at: [0, 0.18, 0] },
+      {
+        geo: new THREE.CylinderGeometry(0.13, 0.17, 0.18, 12, 1, true),
+        color: WHITE,
+        at: [0, -0.05, 0],
+        scale: [0.8, 1, 1.1],
+      },
+    ],
+    torsoTrim: [
+      {
+        geo: new THREE.CylinderGeometry(0.128, 0.128, 0.045, 12),
+        color: LEATHER,
+        at: [0, 0.03, 0],
+        scale: [0.8, 1, 1.15],
+      },
+      { geo: SM(0.025, 6, 4), color: GOLD, at: [0.105, 0.03, 0] },
+    ],
+    torsoMail: [
+      { geo: chest(0.16, 0.13, 0.36), color: WHITE, at: [0, 0.19, 0] },
+      {
+        geo: new THREE.CylinderGeometry(0.14, 0.18, 0.2, 12, 1, true),
+        color: WHITE,
+        at: [0, -0.06, 0],
+        scale: [0.8, 1, 1.1],
+      },
+    ],
     torsoMailTrim: [
-      { geo: box(0.22, 0.12, 0.32), color: STEEL, at: [0, 0.3, 0] },
-      { geo: box(0.22, 0.05, 0.32), color: LEATHER, at: [0, 0.02, 0] },
+      // Наплечники и кольчужный ворот
+      { geo: SM(0.075, 10, 6), color: STEEL, at: [0, 0.33, 0.16], scale: [1, 0.7, 1] },
+      { geo: SM(0.075, 10, 6), color: STEEL, at: [0, 0.33, -0.16], scale: [1, 0.7, 1] },
+      { geo: new THREE.CylinderGeometry(0.09, 0.13, 0.08, 12), color: STEEL, at: [0, 0.37, 0] },
+      {
+        geo: new THREE.CylinderGeometry(0.135, 0.135, 0.045, 12),
+        color: LEATHER,
+        at: [0, 0.03, 0],
+        scale: [0.8, 1, 1.15],
+      },
     ],
-    torsoKing: [{ geo: box(0.22, 0.36, 0.32), color: WHITE, at: [0, 0.18, 0] }],
+    torsoKing: [
+      { geo: chest(0.165, 0.135, 0.37), color: WHITE, at: [0, 0.19, 0] },
+      {
+        geo: new THREE.CylinderGeometry(0.145, 0.2, 0.24, 12, 1, true),
+        color: WHITE,
+        at: [0, -0.07, 0],
+        scale: [0.8, 1, 1.1],
+      },
+    ],
     torsoKingTrim: [
-      { geo: box(0.23, 0.08, 0.33), color: GOLD, at: [0, 0.32, 0] },
-      { geo: box(0.23, 0.05, 0.33), color: LEATHER, at: [0, 0.02, 0] },
-      // Плащ за спиной
-      { geo: box(0.04, 0.52, 0.38), color: 0xb02a2a, at: [-0.13, 0.1, 0] },
-      { geo: box(0.06, 0.06, 0.4), color: GOLD, at: [-0.12, 0.36, 0] },
+      {
+        geo: new THREE.TorusGeometry(0.11, 0.025, 6, 14),
+        color: GOLD,
+        at: [0, 0.37, 0],
+        rot: [Math.PI / 2, 0, 0],
+      },
+      {
+        geo: new THREE.CylinderGeometry(0.14, 0.14, 0.05, 12),
+        color: LEATHER,
+        at: [0, 0.03, 0],
+        scale: [0.8, 1, 1.15],
+      },
+      { geo: SM(0.035, 8, 6), color: GOLD, at: [0.11, 0.03, 0] },
+      // Плащ: дуга за спиной, расширяется книзу
+      { geo: arc(0.17, 0.27, 0.62, Math.PI * 1.5 - 1.1, 2.2), color: 0xb02a2a, at: [0, 0.07, 0] },
+      { geo: SM(0.07, 10, 6), color: 0xe8e2d0, at: [0, 0.35, 0.15], scale: [1, 0.6, 1] },
+      { geo: SM(0.07, 10, 6), color: 0xe8e2d0, at: [0, 0.35, -0.15], scale: [1, 0.6, 1] },
     ],
-    head: [{ geo: ico(0.1, 1), color: SKIN, at: [0, 0.1, 0] }],
-    // Шлемы
+    // Голова: шея, голова, нос, борода
+    head: [
+      { geo: new THREE.CylinderGeometry(0.045, 0.05, 0.06, 8), color: SKIN, at: [0, 0.01, 0] },
+      { geo: SM(0.095), color: SKIN, at: [0, 0.11, 0], scale: [1, 1.08, 0.95] },
+      { geo: cone(0.022, 0.05, 6), color: 0xc8916a, at: [0.1, 0.1, 0], rot: [0, 0, -Math.PI / 2] },
+      { geo: SM(0.06, 8, 6), color: 0x5a3b22, at: [0.05, 0.04, 0], scale: [0.8, 1, 1.1] },
+    ],
     helmKettle: [
-      { geo: cyl(0.1, 0.11, 0.08, 8), color: STEEL, at: [0, 0.18, 0] },
-      { geo: cyl(0.18, 0.18, 0.015, 10), color: STEEL, at: [0, 0.14, 0] },
+      { geo: dome(0.108), color: STEEL, at: [0, 0.13, 0] },
+      { geo: new THREE.CylinderGeometry(0.19, 0.17, 0.02, 16), color: STEEL, at: [0, 0.13, 0] },
     ],
     helmCone: [
-      { geo: cone(0.115, 0.17, 8), color: STEEL, at: [0, 0.24, 0] },
-      { geo: box(0.03, 0.1, 0.02), color: STEEL, at: [0.1, 0.1, 0] },
+      { geo: cone(0.112, 0.2, 14), color: STEEL, at: [0, 0.25, 0] },
+      { geo: new THREE.CylinderGeometry(0.112, 0.105, 0.05, 14), color: DARK_STEEL, at: [0, 0.135, 0] },
+      { geo: box(0.02, 0.09, 0.02), color: STEEL, at: [0.1, 0.1, 0] },
     ],
-    helmGreat: [{ geo: cyl(0.115, 0.115, 0.22, 8), color: STEEL, at: [0, 0.12, 0] }],
-    helmCap: [{ geo: sphere(0.11, 8, 4), color: 0x4a6a3a, at: [0, 0.15, 0], scale: [1, 0.6, 1] }],
+    helmGreat: [
+      { geo: new THREE.CylinderGeometry(0.112, 0.118, 0.2, 14), color: STEEL, at: [0, 0.12, 0] },
+      { geo: dome(0.112), color: STEEL, at: [0, 0.22, 0], scale: [1, 0.5, 1] },
+      { geo: box(0.02, 0.018, 0.17), color: 0x1d1a18, at: [0.112, 0.14, 0] },
+      { geo: box(0.02, 0.1, 0.012), color: 0xd6a21e, at: [0.115, 0.08, 0] },
+    ],
+    helmCap: [
+      { geo: dome(0.105), color: 0x4a6a3a, at: [0, 0.12, 0] },
+      { geo: new THREE.CylinderGeometry(0.12, 0.12, 0.03, 14), color: 0x3c5a2e, at: [0, 0.13, 0] },
+      { geo: cone(0.012, 0.18, 4), color: 0xd8c27a, at: [-0.05, 0.2, 0.08], rot: [0.5, 0, 0.6] },
+    ],
     crown: [
-      { geo: cyl(0.11, 0.11, 0.07, 10), color: GOLD, at: [0, 0.2, 0] },
-      { geo: cone(0.025, 0.07, 4), color: GOLD, at: [0, 0.26, 0.1] },
-      { geo: cone(0.025, 0.07, 4), color: GOLD, at: [0, 0.26, -0.1] },
-      { geo: cone(0.025, 0.07, 4), color: GOLD, at: [0.1, 0.26, 0] },
-      { geo: cone(0.025, 0.07, 4), color: GOLD, at: [-0.1, 0.26, 0] },
+      { geo: new THREE.CylinderGeometry(0.105, 0.1, 0.07, 16, 1, true), color: GOLD, at: [0, 0.2, 0] },
+      {
+        geo: new THREE.TorusGeometry(0.103, 0.012, 6, 16),
+        color: GOLD,
+        at: [0, 0.165, 0],
+        rot: [Math.PI / 2, 0, 0],
+      },
+      ...[0, 1, 2, 3, 4, 5].map((i) => ({
+        geo: cone(0.022, 0.07, 5),
+        color: GOLD,
+        at: [Math.cos((i * Math.PI) / 3) * 0.1, 0.27, Math.sin((i * Math.PI) / 3) * 0.1] as [
+          number,
+          number,
+          number,
+        ],
+      })),
+      { geo: SM(0.018, 6, 4), color: 0xc0202a, at: [0.105, 0.2, 0] },
+      { geo: SM(0.098, 10, 6), color: 0x6a4a2a, at: [0, 0.16, 0], scale: [1, 0.45, 1] },
     ],
-    // Руки: от плеча вниз
+    // Рука: плечо и предплечье одной капсулой, кисть
     arm: [
-      { geo: box(0.08, 0.3, 0.08), color: CLOTH, at: [0, -0.15, 0] },
-      { geo: box(0.07, 0.06, 0.07), color: SKIN, at: [0, -0.32, 0] },
+      { geo: SM(0.055, 8, 6), color: CLOTH, at: [0, -0.01, 0] },
+      { geo: cap(0.042, 0.22), color: CLOTH, at: [0, -0.15, 0] },
+      { geo: SM(0.04, 8, 6), color: SKIN, at: [0, -0.32, 0] },
     ],
     armMail: [
-      { geo: box(0.09, 0.3, 0.09), color: STEEL, at: [0, -0.15, 0] },
-      { geo: box(0.08, 0.06, 0.08), color: LEATHER, at: [0, -0.32, 0] },
+      { geo: SM(0.06, 8, 6), color: STEEL, at: [0, -0.01, 0] },
+      { geo: cap(0.046, 0.22), color: STEEL, at: [0, -0.15, 0] },
+      { geo: SM(0.044, 8, 6), color: LEATHER, at: [0, -0.32, 0] },
     ],
-    // Оружие в правой руке (крепится к плечу, кисть на −0.32)
     spear: [
-      { geo: cyl(0.015, 0.015, 1.5, 5), color: WOOD, at: [0.1, -0.32, 0], rot: [0, 0, Math.PI / 2 - 0.15] },
-      { geo: cone(0.035, 0.14, 4), color: STEEL, at: [0.84, -0.21, 0], rot: [0, 0, -Math.PI / 2 - 0.15] },
+      { geo: cyl(0.014, 0.014, 1.5, 6), color: WOOD, at: [0.1, -0.32, 0], rot: [0, 0, Math.PI / 2 - 0.15] },
+      { geo: cone(0.03, 0.16, 6), color: STEEL, at: [0.84, -0.21, 0], rot: [0, 0, -Math.PI / 2 - 0.15] },
     ],
     sword: [
-      { geo: box(0.05, 0.03, 0.12), color: GOLD, at: [0.02, -0.34, 0] },
-      { geo: box(0.04, 0.5, 0.02), color: 0xd5d8dc, at: [0.02, -0.6, 0] },
+      { geo: box(0.04, 0.025, 0.13), color: GOLD, at: [0.02, -0.34, 0] },
+      { geo: box(0.035, 0.5, 0.012), color: 0xd5d8dc, at: [0.02, -0.6, 0] },
+      { geo: SM(0.02, 6, 4), color: GOLD, at: [0.02, -0.26, 0] },
     ],
     bow: [
       {
-        geo: new THREE.TorusGeometry(0.32, 0.015, 4, 10, Math.PI * 0.9),
+        geo: new THREE.TorusGeometry(0.32, 0.013, 5, 14, Math.PI * 0.9),
         color: WOOD,
         at: [0.08, -0.3, 0],
         rot: [Math.PI / 2, 0, -Math.PI * 0.45],
       },
     ],
     crossbow: [
-      { geo: box(0.4, 0.05, 0.05), color: WOOD, at: [0.16, -0.32, 0] },
-      { geo: box(0.04, 0.03, 0.36), color: DARK_STEEL, at: [0.32, -0.3, 0] },
+      { geo: box(0.4, 0.045, 0.045), color: WOOD, at: [0.16, -0.32, 0] },
+      {
+        geo: new THREE.TorusGeometry(0.17, 0.012, 4, 10, Math.PI * 0.7),
+        color: DARK_STEEL,
+        at: [0.33, -0.3, 0],
+        rot: [-Math.PI / 2, 0, Math.PI * 0.15 + Math.PI / 2],
+      },
     ],
     lance: [
-      { geo: cyl(0.02, 0.03, 2.0, 6), color: 0xc9b07a, at: [0.6, -0.3, 0], rot: [0, 0, Math.PI / 2 - 0.05] },
-      { geo: cone(0.04, 0.16, 5), color: STEEL, at: [1.6, -0.25, 0], rot: [0, 0, -Math.PI / 2] },
+      {
+        geo: cyl(0.018, 0.028, 2.0, 7),
+        color: 0xc9b07a,
+        at: [0.6, -0.3, 0],
+        rot: [0, 0, Math.PI / 2 - 0.05],
+      },
+      { geo: cone(0.04, 0.16, 7), color: STEEL, at: [1.6, -0.25, 0], rot: [0, 0, -Math.PI / 2] },
+      { geo: cone(0.06, 0.12, 8), color: DARK_STEEL, at: [-0.15, -0.31, 0], rot: [0, 0, Math.PI / 2] },
     ],
     kingSword: [
-      { geo: box(0.05, 0.035, 0.16), color: GOLD, at: [0.02, -0.34, 0] },
-      { geo: box(0.045, 0.62, 0.022), color: 0xe8ebee, at: [0.02, -0.68, 0] },
+      { geo: box(0.045, 0.03, 0.17), color: GOLD, at: [0.02, -0.34, 0] },
+      { geo: box(0.04, 0.62, 0.014), color: 0xe8ebee, at: [0.02, -0.68, 0] },
+      { geo: SM(0.025, 6, 4), color: GOLD, at: [0.02, -0.25, 0] },
     ],
-    // Щит на левой руке: лицо — цвет команды
+    // Щиты: лицо — цвет игрока, умбон и обод — сталь
     shield: [
-      { geo: cyl(0.2, 0.2, 0.03, 10), color: WHITE, at: [0.08, -0.22, -0.06], rot: [Math.PI / 2, 0, 0] },
+      {
+        geo: new THREE.CylinderGeometry(0.2, 0.2, 0.03, 18),
+        color: WHITE,
+        at: [0.08, -0.22, -0.07],
+        rot: [Math.PI / 2, 0, 0],
+      },
+      { geo: SM(0.05, 10, 6), color: STEEL, at: [0.08, -0.22, -0.09], scale: [1, 1, 0.6] },
+      { geo: new THREE.TorusGeometry(0.2, 0.012, 4, 18), color: DARK_STEEL, at: [0.08, -0.22, -0.07] },
     ],
-    shieldKite: [{ geo: box(0.03, 0.46, 0.28), color: WHITE, at: [0.08, -0.25, -0.06] }],
-    quiver: [{ geo: cyl(0.04, 0.05, 0.3, 6), color: LEATHER, at: [-0.12, 0.2, 0.08], rot: [0.3, 0, 0.2] }],
-    // Конь: корпус, шея с головой, ноги
+    shieldKite: [
+      {
+        geo: new THREE.CylinderGeometry(0.17, 0.02, 0.5, 3, 1),
+        color: WHITE,
+        at: [0.08, -0.25, -0.07],
+        rot: [0, Math.PI / 2, 0],
+        scale: [1, 1, 0.12],
+      },
+      { geo: box(0.03, 0.1, 0.3), color: WHITE, at: [0.08, -0.02, -0.07] },
+    ],
+    quiver: [
+      { geo: cyl(0.04, 0.05, 0.3, 8), color: LEATHER, at: [-0.12, 0.2, 0.08], rot: [0.3, 0, 0.2] },
+      { geo: cone(0.04, 0.06, 6), color: 0xe8e2d0, at: [-0.15, 0.37, 0.12], rot: [0.3, 0, 0.2] },
+    ],
+    // Конь: корпус-капсула, грудь, шея, голова, уши, грива, хвост
     horse: [
-      { geo: box(0.85, 0.32, 0.3), color: 0x6e4a2e, at: [0, 0.68, 0] },
-      { geo: box(0.2, 0.36, 0.16), color: 0x6e4a2e, at: [0.46, 0.92, 0], rot: [0, 0, -0.5] },
-      { geo: box(0.3, 0.13, 0.13), color: 0x6e4a2e, at: [0.62, 1.06, 0], rot: [0, 0, -0.3] },
-      { geo: box(0.04, 0.2, 0.17), color: 0x2a1c12, at: [0.42, 1.05, 0], rot: [0, 0, -0.5] },
-      { geo: box(0.06, 0.34, 0.05), color: 0x2a1c12, at: [-0.46, 0.6, 0], rot: [0, 0, 0.4] },
+      {
+        geo: cap(0.17, 0.5, 12),
+        color: 0x6e4a2e,
+        at: [0, 0.68, 0],
+        rot: [0, 0, Math.PI / 2],
+        scale: [1, 1, 0.85],
+      },
+      { geo: SM(0.18, 12, 9), color: 0x6e4a2e, at: [0.3, 0.7, 0], scale: [1, 1, 0.8] },
+      {
+        geo: cap(0.09, 0.26, 10),
+        color: 0x6e4a2e,
+        at: [0.48, 0.92, 0],
+        rot: [0, 0, -0.65],
+        scale: [1, 1, 0.8],
+      },
+      {
+        geo: new THREE.CylinderGeometry(0.05, 0.085, 0.3, 10),
+        color: 0x6e4a2e,
+        at: [0.66, 1.03, 0],
+        rot: [0, 0, -1.9],
+      },
+      { geo: cone(0.025, 0.07, 4), color: 0x4a301c, at: [0.6, 1.16, 0.04] },
+      { geo: cone(0.025, 0.07, 4), color: 0x4a301c, at: [0.6, 1.16, -0.04] },
+      { geo: box(0.3, 0.07, 0.03), color: 0x2a1c12, at: [0.46, 1.02, 0], rot: [0, 0, -0.65] },
+      { geo: cap(0.04, 0.3, 6), color: 0x2a1c12, at: [-0.5, 0.58, 0], rot: [0, 0, -0.5] },
+      // Седло
+      { geo: box(0.26, 0.05, 0.3), color: 0x5a3a20, at: [0.02, 0.86, 0] },
     ],
-    horseCloth: [{ geo: box(0.7, 0.3, 0.34), color: WHITE, at: [-0.02, 0.62, 0] }],
+    horseCloth: [
+      {
+        geo: new THREE.CylinderGeometry(0.21, 0.25, 0.7, 14, 1, true, Math.PI * 0.12, Math.PI * 0.76),
+        color: WHITE,
+        at: [0, 0.62, 0],
+        rot: [0, 0, Math.PI / 2],
+        scale: [1, 1, 1.05],
+      },
+      {
+        geo: new THREE.CylinderGeometry(0.21, 0.25, 0.7, 14, 1, true, Math.PI * 1.12, Math.PI * 0.76),
+        color: WHITE,
+        at: [0, 0.62, 0],
+        rot: [0, 0, Math.PI / 2],
+        scale: [1, 1, 1.05],
+      },
+    ],
     horseLeg: [
-      { geo: box(0.08, 0.46, 0.08), color: 0x5e3e26, at: [0, -0.23, 0] },
-      { geo: box(0.09, 0.06, 0.09), color: 0x2a1c12, at: [0, -0.48, 0] },
+      { geo: cap(0.05, 0.36, 8), color: 0x5e3e26, at: [0, -0.24, 0] },
+      { geo: new THREE.CylinderGeometry(0.045, 0.055, 0.06, 8), color: 0x2a1c12, at: [0, -0.5, 0] },
     ],
   };
-  return Object.fromEntries(Object.entries(g).map(([k, parts]) => [k, assemble(parts)]));
+  return Object.fromEntries(Object.entries(g).map(([k, parts]) => [k, assemble(parts, { smooth: true })]));
 }
 
 const HIP = 0.42;

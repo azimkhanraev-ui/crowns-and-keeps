@@ -39,7 +39,7 @@ export function terrainColor(climate: Climate, t: number): Rgb {
 }
 
 export const ROCK_COLOR: Rgb = hex(0x8d887c);
-export const SKY = { top: 0x5f8fc4, horizon: 0xc9dbe6, fog: 0xbcd0dc } as const;
+export const SKY = { top: 0x4a80c0, horizon: 0xbfd4e4, fog: 0xbcd0dc } as const;
 
 /** Цвета игроков: яркие и различимые, у каждого — светлый и тёмный тон */
 export const PLAYER_COLORS = [

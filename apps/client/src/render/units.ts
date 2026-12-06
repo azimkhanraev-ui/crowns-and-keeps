@@ -67,7 +67,8 @@ export class UnitRenderer {
 
   constructor(private colorOf: (owner: number) => number) {
     const geos = partGeometries();
-    const mat = modelMaterial();
+    const mat = modelMaterial({ flat: false });
+    mat.roughness = 0.7;
     const teamKeys = new Set<string>();
     for (const m of Object.values(UNIT_MODELS)) for (const p of m.parts) if (p.team) teamKeys.add(p.key);
     for (const [key, geo] of Object.entries(geos)) {

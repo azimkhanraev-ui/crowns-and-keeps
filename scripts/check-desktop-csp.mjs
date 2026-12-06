@@ -1,3 +1,4 @@
+/* global document */
 // Клиент под CSP настольной версии (из tauri.conf.json, без unsafe-eval): партия должна начаться без ошибок.
 // npm run check:desktop-csp   (после npm run build -w @ck/client; PW_CHANNEL=chrome для Chrome)
 import { chromium } from 'playwright-core';
