@@ -1,17 +1,36 @@
 import { signal } from '@preact/signals';
 import { MainMenu } from './MainMenu';
 import { SettingsScreen } from './SettingsScreen';
+import { NewGameScreen } from './NewGameScreen';
+import { GameScreen } from './GameScreen';
+import { LoadScreen } from './LoadScreen';
+import { Toast } from './Toast';
 
-export type Screen = { id: 'menu' } | { id: 'settings' };
+export type Screen =
+  { id: 'menu' } | { id: 'settings' } | { id: 'newGame' } | { id: 'game' } | { id: 'load' };
 
 export const screen = signal<Screen>({ id: 'menu' });
 
-export function App() {
-  const s = screen.value;
-  switch (s.id) {
+function Current() {
+  switch (screen.value.id) {
     case 'menu':
       return <MainMenu />;
     case 'settings':
       return <SettingsScreen />;
+    case 'newGame':
+      return <NewGameScreen />;
+    case 'game':
+      return <GameScreen />;
+    case 'load':
+      return <LoadScreen />;
   }
+}
+
+export function App() {
+  return (
+    <>
+      <Current />
+      <Toast />
+    </>
+  );
 }

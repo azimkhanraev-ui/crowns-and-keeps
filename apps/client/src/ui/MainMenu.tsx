@@ -10,9 +10,9 @@ interface Item {
 
 export function MainMenu() {
   const items: Item[] = [
-    { key: 'menu.single', stage: 'M1' },
+    { key: 'menu.single', action: () => (screen.value = { id: 'newGame' }) },
     { key: 'menu.online', stage: 'M8' },
-    { key: 'menu.load', stage: 'M2' },
+    { key: 'menu.load', action: () => (screen.value = { id: 'load' }) },
     { key: 'menu.settings', action: () => (screen.value = { id: 'settings' }) },
     { key: 'menu.help', stage: 'M9' },
   ];

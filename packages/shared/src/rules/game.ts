@@ -1,7 +1,20 @@
-import { createRng } from '../core/rng';
+import { createRng, pick } from '../core/rng';
 import { STATE_VERSION, type GameSettings, type GameState, type Player } from '../core/state';
-import { MAP_SIZES, PERSONALITIES, PLAYER_COLORS, type VictoryType } from '../data/settings';
-import { pick } from '../core/rng';
+import { emptyBits } from '../core/bitset';
+import { neighbors } from '../core/hex';
+import {
+  BOT_LIMITS,
+  CUSTOM_MAP_LIMITS,
+  HEAVY_GAME_THRESHOLD,
+  MAP_SIZES,
+  PERSONALITIES,
+  PLAYER_COLORS,
+  type VictoryType,
+} from '../data/settings';
+import { START_UNITS } from '../data/units';
+import { generateMap } from '../map/mapgen';
+import { createUnit, canStopAt } from './units';
+import { updateExplored } from './fog';
 
 export function defaultSettings(seed = 'crowns'): GameSettings {
   const size = MAP_SIZES.small;
@@ -34,9 +47,33 @@ export function defaultSettings(seed = 'crowns'): GameSettings {
   };
 }
 
+/** Проверка настроек партии. Возвращает список i18n-ключей ошибок. */
+export function validateSettings(s: GameSettings): string[] {
+  const errors: string[] = [];
+  const inRange = (v: number, lo: number, hi: number) => Number.isInteger(v) && v >= lo && v <= hi;
+  if (!inRange(s.width, CUSTOM_MAP_LIMITS.min, CUSTOM_MAP_LIMITS.max)) errors.push('error.mapWidth');
+  if (!inRange(s.height, CUSTOM_MAP_LIMITS.min, CUSTOM_MAP_LIMITS.max)) errors.push('error.mapHeight');
+  for (const v of [s.seaLevel, s.forests, s.mountains]) if (!inRange(v, 0, 100)) errors.push('error.slider');
+  const bots = s.players.filter((p) => !p.isHuman).length;
+  if (s.players.length < 2) errors.push('error.tooFewPlayers');
+  if (bots > BOT_LIMITS.max) errors.push('error.tooManyBots');
+  if (!s.players.some((p) => p.isHuman)) errors.push('error.noHuman');
+  if (!inRange(s.turnLimit, 0, 2000)) errors.push('error.turnLimit');
+  return errors;
+}
+
+/** «Огромная карта + много ботов» — предупредить о нагрузке. */
+export function isHeavyGame(s: GameSettings): boolean {
+  return s.width * s.height * s.players.length > HEAVY_GAME_THRESHOLD;
+}
+
 /** Создаёт новую партию. Результат полностью определяется settings (включая seed). */
 export function createGame(settings: GameSettings): GameState {
+  const errors = validateSettings(settings);
+  if (errors.length > 0) throw new Error(errors[0]);
   const rng = createRng(settings.seed);
+  const { map, starts } = generateMap(settings, rng);
+  const n = map.width * map.height;
   const players: Player[] = settings.players.map((p, i) => ({
     id: i,
     name: p.name,
@@ -47,13 +84,28 @@ export function createGame(settings: GameSettings): GameState {
     color: PLAYER_COLORS[i % PLAYER_COLORS.length] as number,
     alive: true,
     endedTurn: false,
+    startTile: starts[i] as number,
+    explored: emptyBits(n),
   }));
-  return {
+  const state: GameState = {
     version: STATE_VERSION,
     settings: JSON.parse(JSON.stringify(settings)) as GameSettings,
     turn: 0,
     rng,
     players,
+    map,
+    units: [],
     nextId: 1,
   };
+  for (const p of players) {
+    for (const type of START_UNITS) {
+      const probe = { id: -1, owner: p.id, type, tile: p.startTile, moves: 0, hp: 0 };
+      const spot = [p.startTile, ...neighbors(p.startTile, map.width, map.height)].find((t) =>
+        canStopAt(state, { ...probe, tile: t }, t),
+      );
+      if (spot !== undefined) createUnit(state, p.id, type, spot);
+    }
+    updateExplored(state, p.id);
+  }
+  return state;
 }

@@ -49,6 +49,10 @@ export interface Player {
   color: number;
   alive: boolean;
   endedTurn: boolean;
+  /** Стартовый тайл */
+  startTile: number;
+  /** Исследованные тайлы — упакованный битсет в base64 */
+  explored: string;
 }
 
 export interface GameState {
@@ -58,7 +62,36 @@ export interface GameState {
   turn: number;
   rng: RngState;
   players: Player[];
+  map: MapData;
+  units: Unit[];
   nextId: number;
 }
 
 export const STATE_VERSION = 1;
+
+/** Статичная карта (после генерации не меняется). Плоские массивы, индекс = y * width + x. */
+export interface MapData {
+  width: number;
+  height: number;
+  /** TerrainId или UNKNOWN в маскированном виде */
+  terrain: number[];
+  relief: number[];
+  feature: number[];
+  /** 0 — нет реки; иначе 1 + направление стока (0..5) */
+  river: number[];
+  /** индекс в RESOURCES или NO_RESOURCE */
+  resource: number[];
+  /** высота 0..255 */
+  elevation: number[];
+  /** номер массива суши/воды (для ИИ и проверки стартов) */
+  region: number[];
+}
+
+export interface Unit {
+  id: number;
+  owner: PlayerId;
+  type: string;
+  tile: number;
+  moves: number;
+  hp: number;
+}
