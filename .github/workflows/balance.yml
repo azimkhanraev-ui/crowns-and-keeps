@@ -1,0 +1,27 @@
+name: Balance
+# Ночной турнир баланса: все правители 45–55% побед, старты в пределах ±10%.
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+jobs:
+  balance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run civs:check
+      - name: Tournament (200 games per pair)
+        run: npm run balance -- --check
+      - name: Report
+        if: always()
+        run: npm run balance
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: balance-report
+          path: docs/BALANCE.md

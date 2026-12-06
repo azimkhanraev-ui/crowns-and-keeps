@@ -27,7 +27,8 @@
     "lighthouse": "node scripts/lighthouse.mjs",
     "check:desktop-csp": "node scripts/check-desktop-csp.mjs",
     "civs": "tsx scripts/civs.ts",
-    "civs:check": "tsx scripts/civs.ts --check"
+    "civs:check": "tsx scripts/civs.ts --check",
+    "balance": "tsx scripts/balance.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

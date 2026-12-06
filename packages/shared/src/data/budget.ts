@@ -670,3 +670,13 @@ export function eventOptionValue(o: { effects: readonly Effect[]; turns: number 
 /** Варианты одного события равноценны: max ≤ EVENT_OPTION_SPREAD × min; каждый в пределах EVENT_VALUE */
 export const EVENT_OPTION_SPREAD = 1.35;
 export const EVENT_VALUE: readonly [number, number] = [10, 40];
+
+/**
+ * Выравнивающий коэффициент длины партии: норма / сумма силы пары в эпохах партии.
+ * Пара может отклоняться от нормы на ±MODE_TOLERANCE; коэффициент (0.9–1.1) масштабирует её
+ * бонусы в этой партии, чтобы площадь под кривой была ровно равной (docs/CIVS.md, V17).
+ */
+export function lengthBalance(curve: readonly number[], len: GameLength): number {
+  const { area, norm } = modeArea([...curve], len);
+  return area > 0 ? Math.round((norm / area) * 1000) / 1000 : 1;
+}

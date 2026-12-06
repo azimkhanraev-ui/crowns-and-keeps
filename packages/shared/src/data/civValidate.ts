@@ -19,10 +19,12 @@ import {
   powerOf,
   unitScore,
   type PowerReport,
+  lengthBalance,
 } from './budget';
 import { BUILDINGS } from './buildings';
 import { pickBuilding, pickUnit, type CivDef, type CivPick, type Effect, type UniqueUnit } from './civTypes';
-import { ERA_ROMAN, GAME_LENGTH_IDS, type Era } from './eras';
+import { ERA_ROMAN, GAME_LENGTH_IDS, type Era, type GameLength } from './eras';
+import { findCiv } from './civRegistry';
 import { UNITS } from './units';
 
 /**
@@ -214,4 +216,11 @@ export function allIssues(civs: readonly CivDef[]): string[] {
     errs.push(...civIssues(c));
   }
   return errs;
+}
+
+/** Выравнивающий коэффициент пары для длины партии (1 — если пара неизвестна) */
+export function pairBalance(civId: string, leaderId: string, len: GameLength): number {
+  const civ = findCiv(civId);
+  const leader = civ?.leaders.find((l) => l.id === leaderId);
+  return civ && leader ? lengthBalance(pickReport({ civ, leader }).curve, len) : 1;
 }

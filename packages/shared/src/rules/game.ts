@@ -1,3 +1,4 @@
+import { pairBalance } from '../data/civValidate';
 import { createRng, pick } from '../core/rng';
 import { STATE_VERSION, type GameSettings, type GameState, type Player } from '../core/state';
 import { emptyBits } from '../core/bitset';
@@ -123,6 +124,7 @@ export function createGame(settings: GameSettings): GameState {
     pendingEvent: null,
     lastEventTurn: 0,
     modifiers: [],
+    balance: pairBalance(choices[i]!.civId, choices[i]!.leaderId, settings.gameLength),
   }));
   const state: GameState = {
     version: STATE_VERSION,

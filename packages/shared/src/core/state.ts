@@ -72,6 +72,8 @@ export interface Player {
   lastEventTurn: number;
   /** Временные эффекты (события, позже — указы) */
   modifiers: Modifier[];
+  /** Выравнивающий коэффициент длины партии для бонусов пары (CIVS.md, V17) */
+  balance: number;
 }
 
 export interface Modifier {

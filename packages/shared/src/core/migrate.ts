@@ -1,11 +1,12 @@
 import { LEGACY_KINGDOMS, RANDOM, resolveChoices } from '../data/civRegistry';
 import { startingTechs } from '../data/techs';
+import { pairBalance } from '../data/civValidate';
 import { STATE_VERSION, type GameSettings, type GameState, type PlayerSetup } from './state';
 
 /**
  * Миграция сохранений и сохранённых настроек между версиями формата.
  * v1 → v2: `kingdomId` прежних королевств → `civId` + `leaderId` (docs/CIVS.md, раздел 5).
- * v2 → v3: у игроков появились события и временные модификаторы.
+ * v2 → v3: у игроков появились события, временные модификаторы и выравнивающий коэффициент.
  */
 
 type Legacy = { kingdomId?: string; civId?: string; leaderId?: string };
@@ -49,6 +50,7 @@ export function migrateState(raw: unknown): GameState {
       pendingEvent: p.pendingEvent ?? null,
       lastEventTurn: p.lastEventTurn ?? 0,
       modifiers: p.modifiers ?? [],
+      balance: p.balance ?? pairBalance(p.civId, p.leaderId, v2.settings.gameLength),
     })),
   };
 }

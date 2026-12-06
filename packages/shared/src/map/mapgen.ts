@@ -394,6 +394,29 @@ export function tileValue(map: MapData, i: number): number {
   return v;
 }
 
+/**
+ * Ценность стартовой позиции: сам тайл и радиус 2 (будущие рабочие тайлы города), выход к морю и реке.
+ * Ею же проверяется честность стартов (docs/CIVS.md, раздел 8).
+ */
+export function startValue(map: MapData, i: number): number {
+  const { width: W, height: H } = map;
+  const t = map.terrain[i] as number;
+  const ring = neighbors(i, W, H);
+  let score = tileValue(map, i);
+  const seen = new Set<number>([i]);
+  for (const n1 of ring) {
+    for (const n2 of [n1, ...neighbors(n1, W, H)]) {
+      if (seen.has(n2)) continue;
+      seen.add(n2);
+      score += tileValue(map, n2);
+    }
+  }
+  if (ring.some((n) => map.terrain[n] === Terrain.Coast)) score += 3;
+  if (map.river[i] !== 0) score += 3;
+  if (t === Terrain.Desert || t === Terrain.Tundra) score -= 6;
+  return score;
+}
+
 function chooseStarts(
   map: MapData,
   count: number,
@@ -412,22 +435,8 @@ function chooseStarts(
     if (t === Terrain.Snow || map.relief[i] === Relief.Mountains || map.feature[i] === Feature.Marsh)
       continue;
     if ((regionSizes[map.region[i] as number] as number) < minRegion) continue;
-    const ring = neighbors(i, W, H);
-    let score = tileValue(map, i);
-    // радиус 2 — будущие рабочие тайлы города
-    const seen = new Set<number>([i]);
-    for (const n1 of ring) {
-      for (const n2 of [n1, ...neighbors(n1, W, H)]) {
-        if (seen.has(n2)) continue;
-        seen.add(n2);
-        score += tileValue(map, n2);
-      }
-    }
-    if (ring.some((n) => map.terrain[n] === Terrain.Coast)) score += 3;
-    if (map.river[i] !== 0) score += 3;
-    if (t === Terrain.Desert || t === Terrain.Tundra) score -= 6;
     // небольшой разброс, чтобы при равенстве выбор зависел от seed
-    score += nextFloat(rng) * 0.5;
+    const score = startValue(map, i) + nextFloat(rng) * 0.5;
     candidates.push({ i, score });
   }
   candidates.sort((a, b) => b.score - a.score || a.i - b.i);
@@ -440,12 +449,68 @@ function chooseStarts(
     for (const c of candidates) {
       if (chosen.every((s) => indexDistance(s, c.i, W) >= minDist)) {
         chosen.push(c.i);
-        if (chosen.length === count) return chosen;
+        if (chosen.length === count) {
+          const once = balanceStarts(map, chosen, candidates, minDist);
+          // Не выровнялось — ещё попытка с отступом на 1 меньше (но не ближе 3 клеток)
+          if (minDist > 3 && startSpread(once.map((i) => startValue(map, i))) > START_FAIRNESS * 0.9)
+            return balanceStarts(map, once, candidates, minDist - 1);
+          return once;
+        }
       }
     }
     minDist--;
   }
   throw new Error('error.mapTooSmallForPlayers');
+}
+
+/** Допуск честности стартов: каждый в пределах ±START_FAIRNESS от среднего */
+export const START_FAIRNESS = 0.1;
+
+/** Наибольшее относительное отклонение ценности стартов от среднего */
+export function startSpread(values: readonly number[]): number {
+  const mean = values.reduce((a, b) => a + b, 0) / values.length;
+  if (mean <= 0) return 0;
+  return Math.max(...values.map((v) => Math.abs(v - mean) / mean));
+}
+
+/**
+ * Выравнивание стартов: один из стартов заменяется кандидатом (с тем же отступом от
+ * соседей), при котором разброс меньше. Детерминировано, без случайности.
+ */
+function balanceStarts(
+  map: MapData,
+  chosen: number[],
+  candidates: { i: number }[],
+  minDist: number,
+): number[] {
+  const W = map.width;
+  const value = new Map<number, number>();
+  const val = (i: number) => {
+    let v = value.get(i);
+    if (v === undefined) value.set(i, (v = startValue(map, i)));
+    return v;
+  };
+  const starts = [...chosen];
+  for (let iter = 0; iter < 40; iter++) {
+    const vals = starts.map(val);
+    const spread = startSpread(vals);
+    if (spread <= START_FAIRNESS * 0.8) break;
+    let best = -1;
+    let slot = -1;
+    let bestSpread = spread;
+    for (let k0 = 0; k0 < starts.length; k0++)
+      for (const c of candidates) {
+        if (starts.includes(c.i)) continue;
+        const trial = vals.map((v, k) => (k === k0 ? val(c.i) : v));
+        const sp = startSpread(trial);
+        if (sp >= bestSpread - 1e-9) continue;
+        if (!starts.every((s, k) => k === k0 || indexDistance(s, c.i, W) >= minDist)) continue;
+        [best, slot, bestSpread] = [c.i, k0, sp];
+      }
+    if (best < 0) break;
+    starts[slot] = best;
+  }
+  return starts;
 }
 
 /** Сколько игроков разумно помещается на карте (для подсказки в меню). */
