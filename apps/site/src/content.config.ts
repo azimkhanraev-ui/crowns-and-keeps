@@ -17,4 +17,10 @@ const changelog = defineCollection({
   loader: glob({ pattern: 'CHANGELOG.md', base: '../..' }),
 });
 
-export const collections = { news, changelog };
+/** Текстовые страницы: о проекте, приватность, условия — src/content/pages/<lang>/<slug>.md */
+const pages = defineCollection({
+  loader: glob({ pattern: '*/*.md', base: './src/content/pages' }),
+  schema: z.object({ title: z.string(), description: z.string() }),
+});
+
+export const collections = { news, changelog, pages };

@@ -8,7 +8,8 @@ const te = useT('en');
 const arms = { field: 'argent', second: 'sable', division: 'plain', charge: 'key', chargeTincture: 'sable' } as const;
 ---
 
-<Base lang="ru" route="/404/" title={t('404.title')} noindex>
+<!-- Переключатель языка и hreflang ведут на главную: отдельной /en/404/ нет -->
+<Base lang="ru" route="/" title={t('404.title')} noindex>
   <section class="section">
     <div class="container section-head">
       <Arms arms={arms} uid="nf" size="lg" />

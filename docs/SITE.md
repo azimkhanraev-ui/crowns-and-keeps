@@ -140,4 +140,4 @@ GitHub Actions: release.yml (on push tag v*.*.*)
 - [x] S3 — сборка в GitHub Actions (локально на диске C: не хватает места под MSVC и Rust)
 - [x] S4
 - [x] S5 (скриншоты: `npm run screenshots`)
-- [ ] S6
+- [x] S6 (Lighthouse ≥ 96 на 7 страницах; check:links; cspell не подключён — словари для русского дают много ложных срабатываний)

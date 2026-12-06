@@ -10,4 +10,7 @@ export const NAV: readonly { route: string; key: string }[] = [
 export const FOOTER_NAV: readonly { route: string; key: string }[] = [
   { route: '/changelog/', key: 'nav.changelog' },
   { route: '/servers/', key: 'nav.servers' },
+  { route: '/about/', key: 'nav.about' },
+  { route: '/privacy/', key: 'nav.privacy' },
+  { route: '/terms/', key: 'nav.terms' },
 ];

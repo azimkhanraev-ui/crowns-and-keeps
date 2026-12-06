@@ -1,0 +1,26 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import type { Locale } from '../i18n';
+
+/** Страница из src/content/pages/<lang>/<slug>.md */
+interface Props {
+  lang: Locale;
+  slug: 'about' | 'privacy' | 'terms';
+}
+const { lang, slug } = Astro.props;
+const entry = await getEntry('pages', `${lang}/${slug}`);
+if (!entry) throw new Error(`Нет страницы src/content/pages/${lang}/${slug}.md`);
+const { Content } = await render(entry);
+---
+
+<Base lang={lang} route={`/${slug}/`} title={entry.data.title} description={entry.data.description}>
+  <section class="section">
+    <div class="container prose-wrap">
+      <article class="prose parchment">
+        <h1>{entry.data.title}</h1>
+        <Content />
+      </article>
+    </div>
+  </section>
+</Base>
