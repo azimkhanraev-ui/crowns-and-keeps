@@ -6,7 +6,7 @@ import { computeVisible, getExplored } from './fog';
 /** Публичные сведения об игроке. */
 export type PublicPlayer = Pick<
   Player,
-  'id' | 'name' | 'kingdomId' | 'isHuman' | 'color' | 'alive' | 'endedTurn'
+  'id' | 'name' | 'civId' | 'leaderId' | 'isHuman' | 'color' | 'alive' | 'endedTurn'
 >;
 
 /** То, что видит конкретный игрок. Только это уходит клиенту по сети. */
@@ -49,10 +49,11 @@ export function getPlayerView(state: GameState, playerId: PlayerId): PlayerView 
     map: state.settings.fogOfWar ? maskMap(state.map, explored) : state.map,
     explored: encodeBits(explored),
     visible: encodeBits(visible),
-    players: state.players.map(({ id, name, kingdomId, isHuman, color, alive, endedTurn }) => ({
+    players: state.players.map(({ id, name, civId, leaderId, isHuman, color, alive, endedTurn }) => ({
       id,
       name,
-      kingdomId,
+      civId,
+      leaderId,
       isHuman,
       color,
       alive,

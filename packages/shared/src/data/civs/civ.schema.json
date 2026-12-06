@@ -1,0 +1,4107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" },
+    "name": {
+      "type": "object",
+      "properties": {
+        "ru": { "type": "string", "minLength": 1 },
+        "en": { "type": "string", "minLength": 1 }
+      },
+      "required": ["ru", "en"],
+      "additionalProperties": false
+    },
+    "color": { "type": "string", "pattern": "^#[0-9a-f]{6}$" },
+    "arms": {
+      "type": "object",
+      "properties": {
+        "field": { "type": "string", "enum": ["or", "argent", "gules", "azure", "vert", "sable", "purpure"] },
+        "second": {
+          "type": "string",
+          "enum": ["or", "argent", "gules", "azure", "vert", "sable", "purpure"]
+        },
+        "division": {
+          "type": "string",
+          "enum": [
+            "plain",
+            "perPale",
+            "perFess",
+            "perBend",
+            "quarterly",
+            "chevron",
+            "cross",
+            "saltire",
+            "chief",
+            "bend",
+            "pale",
+            "fess"
+          ]
+        },
+        "charge": {
+          "type": "string",
+          "enum": [
+            "none",
+            "mullet",
+            "roundel",
+            "crescent",
+            "crown",
+            "tower",
+            "crossPattee",
+            "key",
+            "sun",
+            "ship",
+            "bow",
+            "horse",
+            "book",
+            "axe"
+          ]
+        },
+        "chargeTincture": {
+          "type": "string",
+          "enum": ["or", "argent", "gules", "azure", "vert", "sable", "purpure"]
+        }
+      },
+      "required": ["field", "second", "division", "charge", "chargeTincture"],
+      "additionalProperties": false
+    },
+    "history": {
+      "type": "object",
+      "properties": {
+        "ru": { "type": "string", "minLength": 1 },
+        "en": { "type": "string", "minLength": 1 }
+      },
+      "required": ["ru", "en"],
+      "additionalProperties": false
+    },
+    "bonuses": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "object",
+          "properties": {
+            "id": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" },
+            "name": {
+              "type": "object",
+              "properties": {
+                "ru": { "type": "string", "minLength": 1 },
+                "en": { "type": "string", "minLength": 1 }
+              },
+              "required": ["ru", "en"],
+              "additionalProperties": false
+            },
+            "text": {
+              "type": "object",
+              "properties": {
+                "ru": { "type": "string", "minLength": 1 },
+                "en": { "type": "string", "minLength": 1 }
+              },
+              "required": ["ru", "en"],
+              "additionalProperties": false
+            },
+            "effects": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "k": { "type": "string", "const": "yield" },
+                      "res": {
+                        "type": "string",
+                        "enum": [
+                          "food",
+                          "production",
+                          "gold",
+                          "science",
+                          "culture",
+                          "influence",
+                          "wood",
+                          "stone",
+                          "iron"
+                        ]
+                      },
+                      "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                      "eras": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "anyOf": [
+                              { "type": "number", "const": 1 },
+                              { "type": "number", "const": 2 },
+                              { "type": "number", "const": 3 },
+                              { "type": "number", "const": 4 },
+                              { "type": "number", "const": 5 },
+                              { "type": "number", "const": 6 }
+                            ]
+                          },
+                          {
+                            "anyOf": [
+                              { "type": "number", "const": 1 },
+                              { "type": "number", "const": 2 },
+                              { "type": "number", "const": 3 },
+                              { "type": "number", "const": 4 },
+                              { "type": "number", "const": 5 },
+                              { "type": "number", "const": 6 }
+                            ]
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 2,
+                        "maxItems": 2
+                      }
+                    },
+                    "required": ["k", "res", "pct"],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "k": { "type": "string", "const": "cost" },
+                      "what": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "enum": [
+                              "buildings",
+                              "units",
+                              "techs",
+                              "wonders",
+                              "settlers",
+                              "admin",
+                              "walls",
+                              "mercenaries",
+                              "upgrades"
+                            ]
+                          },
+                          { "type": "string", "enum": ["infantry", "cavalry", "ranged", "siege", "naval"] }
+                        ]
+                      },
+                      "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                      "eras": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "anyOf": [
+                              { "type": "number", "const": 1 },
+                              { "type": "number", "const": 2 },
+                              { "type": "number", "const": 3 },
+                              { "type": "number", "const": 4 },
+                              { "type": "number", "const": 5 },
+                              { "type": "number", "const": 6 }
+                            ]
+                          },
+                          {
+                            "anyOf": [
+                              { "type": "number", "const": 1 },
+                              { "type": "number", "const": 2 },
+                              { "type": "number", "const": 3 },
+                              { "type": "number", "const": 4 },
+                              { "type": "number", "const": 5 },
+                              { "type": "number", "const": 6 }
+                            ]
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 2,
+                        "maxItems": 2
+                      }
+                    },
+                    "required": ["k", "what", "pct"],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "k": { "type": "string", "const": "upkeep" },
+                      "what": { "type": "string", "enum": ["units", "buildings"] },
+                      "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                      "eras": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "anyOf": [
+                              { "type": "number", "const": 1 },
+                              { "type": "number", "const": 2 },
+                              { "type": "number", "const": 3 },
+                              { "type": "number", "const": 4 },
+                              { "type": "number", "const": 5 },
+                              { "type": "number", "const": 6 }
+                            ]
+                          },
+                          {
+                            "anyOf": [
+                              { "type": "number", "const": 1 },
+                              { "type": "number", "const": 2 },
+                              { "type": "number", "const": 3 },
+                              { "type": "number", "const": 4 },
+                              { "type": "number", "const": 5 },
+                              { "type": "number", "const": 6 }
+                            ]
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 2,
+                        "maxItems": 2
+                      }
+                    },
+                    "required": ["k", "what", "pct"],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "k": { "type": "string", "const": "combat" },
+                      "vs": {
+                        "anyOf": [
+                          { "type": "string", "const": "all" },
+                          { "type": "string", "enum": ["infantry", "cavalry", "ranged", "siege", "naval"] }
+                        ]
+                      },
+                      "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                      "mode": { "type": "string", "enum": ["attack", "defense"] },
+                      "eras": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "anyOf": [
+                              { "type": "number", "const": 1 },
+                              { "type": "number", "const": 2 },
+                              { "type": "number", "const": 3 },
+                              { "type": "number", "const": 4 },
+                              { "type": "number", "const": 5 },
+                              { "type": "number", "const": 6 }
+                            ]
+                          },
+                          {
+                            "anyOf": [
+                              { "type": "number", "const": 1 },
+                              { "type": "number", "const": 2 },
+                              { "type": "number", "const": 3 },
+                              { "type": "number", "const": 4 },
+                              { "type": "number", "const": 5 },
+                              { "type": "number", "const": 6 }
+                            ]
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 2,
+                        "maxItems": 2
+                      }
+                    },
+                    "required": ["k", "vs", "pct"],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "k": { "type": "string", "const": "moves" },
+                      "who": {
+                        "anyOf": [
+                          { "type": "string", "enum": ["land", "civilian"] },
+                          { "type": "string", "enum": ["infantry", "cavalry", "ranged", "siege", "naval"] }
+                        ]
+                      },
+                      "add": { "type": "integer", "minimum": -2, "maximum": 3 },
+                      "eras": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "anyOf": [
+                              { "type": "number", "const": 1 },
+                              { "type": "number", "const": 2 },
+                              { "type": "number", "const": 3 },
+                              { "type": "number", "const": 4 },
+                              { "type": "number", "const": 5 },
+                              { "type": "number", "const": 6 }
+                            ]
+                          },
+                          {
+                            "anyOf": [
+                              { "type": "number", "const": 1 },
+                              { "type": "number", "const": 2 },
+                              { "type": "number", "const": 3 },
+                              { "type": "number", "const": 4 },
+                              { "type": "number", "const": 5 },
+                              { "type": "number", "const": 6 }
+                            ]
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 2,
+                        "maxItems": 2
+                      }
+                    },
+                    "required": ["k", "who", "add"],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "k": { "type": "string", "const": "vision" },
+                      "add": { "type": "integer", "minimum": -2, "maximum": 3 },
+                      "eras": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "anyOf": [
+                              { "type": "number", "const": 1 },
+                              { "type": "number", "const": 2 },
+                              { "type": "number", "const": 3 },
+                              { "type": "number", "const": 4 },
+                              { "type": "number", "const": 5 },
+                              { "type": "number", "const": 6 }
+                            ]
+                          },
+                          {
+                            "anyOf": [
+                              { "type": "number", "const": 1 },
+                              { "type": "number", "const": 2 },
+                              { "type": "number", "const": 3 },
+                              { "type": "number", "const": 4 },
+                              { "type": "number", "const": 5 },
+                              { "type": "number", "const": 6 }
+                            ]
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 2,
+                        "maxItems": 2
+                      }
+                    },
+                    "required": ["k", "add"],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "k": { "type": "string", "const": "stability" },
+                      "add": { "type": "integer", "minimum": -5, "maximum": 5 },
+                      "eras": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "anyOf": [
+                              { "type": "number", "const": 1 },
+                              { "type": "number", "const": 2 },
+                              { "type": "number", "const": 3 },
+                              { "type": "number", "const": 4 },
+                              { "type": "number", "const": 5 },
+                              { "type": "number", "const": 6 }
+                            ]
+                          },
+                          {
+                            "anyOf": [
+                              { "type": "number", "const": 1 },
+                              { "type": "number", "const": 2 },
+                              { "type": "number", "const": 3 },
+                              { "type": "number", "const": 4 },
+                              { "type": "number", "const": 5 },
+                              { "type": "number", "const": 6 }
+                            ]
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 2,
+                        "maxItems": 2
+                      }
+                    },
+                    "required": ["k", "add"],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "k": { "type": "string", "const": "trade" },
+                      "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                      "eras": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "anyOf": [
+                              { "type": "number", "const": 1 },
+                              { "type": "number", "const": 2 },
+                              { "type": "number", "const": 3 },
+                              { "type": "number", "const": 4 },
+                              { "type": "number", "const": 5 },
+                              { "type": "number", "const": 6 }
+                            ]
+                          },
+                          {
+                            "anyOf": [
+                              { "type": "number", "const": 1 },
+                              { "type": "number", "const": 2 },
+                              { "type": "number", "const": 3 },
+                              { "type": "number", "const": 4 },
+                              { "type": "number", "const": 5 },
+                              { "type": "number", "const": 6 }
+                            ]
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 2,
+                        "maxItems": 2
+                      }
+                    },
+                    "required": ["k", "pct"],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "k": { "type": "string", "const": "warWeariness" },
+                      "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                      "eras": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "anyOf": [
+                              { "type": "number", "const": 1 },
+                              { "type": "number", "const": 2 },
+                              { "type": "number", "const": 3 },
+                              { "type": "number", "const": 4 },
+                              { "type": "number", "const": 5 },
+                              { "type": "number", "const": 6 }
+                            ]
+                          },
+                          {
+                            "anyOf": [
+                              { "type": "number", "const": 1 },
+                              { "type": "number", "const": 2 },
+                              { "type": "number", "const": 3 },
+                              { "type": "number", "const": 4 },
+                              { "type": "number", "const": 5 },
+                              { "type": "number", "const": 6 }
+                            ]
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 2,
+                        "maxItems": 2
+                      }
+                    },
+                    "required": ["k", "pct"],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "k": { "type": "string", "const": "overextension" },
+                      "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                      "eras": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "anyOf": [
+                              { "type": "number", "const": 1 },
+                              { "type": "number", "const": 2 },
+                              { "type": "number", "const": 3 },
+                              { "type": "number", "const": 4 },
+                              { "type": "number", "const": 5 },
+                              { "type": "number", "const": 6 }
+                            ]
+                          },
+                          {
+                            "anyOf": [
+                              { "type": "number", "const": 1 },
+                              { "type": "number", "const": 2 },
+                              { "type": "number", "const": 3 },
+                              { "type": "number", "const": 4 },
+                              { "type": "number", "const": 5 },
+                              { "type": "number", "const": 6 }
+                            ]
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 2,
+                        "maxItems": 2
+                      }
+                    },
+                    "required": ["k", "pct"],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "k": { "type": "string", "const": "rule" },
+                      "id": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" },
+                      "eras": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "anyOf": [
+                              { "type": "number", "const": 1 },
+                              { "type": "number", "const": 2 },
+                              { "type": "number", "const": 3 },
+                              { "type": "number", "const": 4 },
+                              { "type": "number", "const": 5 },
+                              { "type": "number", "const": 6 }
+                            ]
+                          },
+                          {
+                            "anyOf": [
+                              { "type": "number", "const": 1 },
+                              { "type": "number", "const": 2 },
+                              { "type": "number", "const": 3 },
+                              { "type": "number", "const": 4 },
+                              { "type": "number", "const": 5 },
+                              { "type": "number", "const": 6 }
+                            ]
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 2,
+                        "maxItems": 2
+                      }
+                    },
+                    "required": ["k", "id"],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            }
+          },
+          "required": ["id", "name", "text", "effects"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" },
+            "name": {
+              "type": "object",
+              "properties": {
+                "ru": { "type": "string", "minLength": 1 },
+                "en": { "type": "string", "minLength": 1 }
+              },
+              "required": ["ru", "en"],
+              "additionalProperties": false
+            },
+            "text": {
+              "type": "object",
+              "properties": {
+                "ru": { "type": "string", "minLength": 1 },
+                "en": { "type": "string", "minLength": 1 }
+              },
+              "required": ["ru", "en"],
+              "additionalProperties": false
+            },
+            "effects": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "k": { "type": "string", "const": "yield" },
+                      "res": {
+                        "type": "string",
+                        "enum": [
+                          "food",
+                          "production",
+                          "gold",
+                          "science",
+                          "culture",
+                          "influence",
+                          "wood",
+                          "stone",
+                          "iron"
+                        ]
+                      },
+                      "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                      "eras": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "anyOf": [
+                              { "type": "number", "const": 1 },
+                              { "type": "number", "const": 2 },
+                              { "type": "number", "const": 3 },
+                              { "type": "number", "const": 4 },
+                              { "type": "number", "const": 5 },
+                              { "type": "number", "const": 6 }
+                            ]
+                          },
+                          {
+                            "anyOf": [
+                              { "type": "number", "const": 1 },
+                              { "type": "number", "const": 2 },
+                              { "type": "number", "const": 3 },
+                              { "type": "number", "const": 4 },
+                              { "type": "number", "const": 5 },
+                              { "type": "number", "const": 6 }
+                            ]
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 2,
+                        "maxItems": 2
+                      }
+                    },
+                    "required": ["k", "res", "pct"],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "k": { "type": "string", "const": "cost" },
+                      "what": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "enum": [
+                              "buildings",
+                              "units",
+                              "techs",
+                              "wonders",
+                              "settlers",
+                              "admin",
+                              "walls",
+                              "mercenaries",
+                              "upgrades"
+                            ]
+                          },
+                          { "type": "string", "enum": ["infantry", "cavalry", "ranged", "siege", "naval"] }
+                        ]
+                      },
+                      "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                      "eras": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "anyOf": [
+                              { "type": "number", "const": 1 },
+                              { "type": "number", "const": 2 },
+                              { "type": "number", "const": 3 },
+                              { "type": "number", "const": 4 },
+                              { "type": "number", "const": 5 },
+                              { "type": "number", "const": 6 }
+                            ]
+                          },
+                          {
+                            "anyOf": [
+                              { "type": "number", "const": 1 },
+                              { "type": "number", "const": 2 },
+                              { "type": "number", "const": 3 },
+                              { "type": "number", "const": 4 },
+                              { "type": "number", "const": 5 },
+                              { "type": "number", "const": 6 }
+                            ]
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 2,
+                        "maxItems": 2
+                      }
+                    },
+                    "required": ["k", "what", "pct"],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "k": { "type": "string", "const": "upkeep" },
+                      "what": { "type": "string", "enum": ["units", "buildings"] },
+                      "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                      "eras": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "anyOf": [
+                              { "type": "number", "const": 1 },
+                              { "type": "number", "const": 2 },
+                              { "type": "number", "const": 3 },
+                              { "type": "number", "const": 4 },
+                              { "type": "number", "const": 5 },
+                              { "type": "number", "const": 6 }
+                            ]
+                          },
+                          {
+                            "anyOf": [
+                              { "type": "number", "const": 1 },
+                              { "type": "number", "const": 2 },
+                              { "type": "number", "const": 3 },
+                              { "type": "number", "const": 4 },
+                              { "type": "number", "const": 5 },
+                              { "type": "number", "const": 6 }
+                            ]
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 2,
+                        "maxItems": 2
+                      }
+                    },
+                    "required": ["k", "what", "pct"],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "k": { "type": "string", "const": "combat" },
+                      "vs": {
+                        "anyOf": [
+                          { "type": "string", "const": "all" },
+                          { "type": "string", "enum": ["infantry", "cavalry", "ranged", "siege", "naval"] }
+                        ]
+                      },
+                      "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                      "mode": { "type": "string", "enum": ["attack", "defense"] },
+                      "eras": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "anyOf": [
+                              { "type": "number", "const": 1 },
+                              { "type": "number", "const": 2 },
+                              { "type": "number", "const": 3 },
+                              { "type": "number", "const": 4 },
+                              { "type": "number", "const": 5 },
+                              { "type": "number", "const": 6 }
+                            ]
+                          },
+                          {
+                            "anyOf": [
+                              { "type": "number", "const": 1 },
+                              { "type": "number", "const": 2 },
+                              { "type": "number", "const": 3 },
+                              { "type": "number", "const": 4 },
+                              { "type": "number", "const": 5 },
+                              { "type": "number", "const": 6 }
+                            ]
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 2,
+                        "maxItems": 2
+                      }
+                    },
+                    "required": ["k", "vs", "pct"],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "k": { "type": "string", "const": "moves" },
+                      "who": {
+                        "anyOf": [
+                          { "type": "string", "enum": ["land", "civilian"] },
+                          { "type": "string", "enum": ["infantry", "cavalry", "ranged", "siege", "naval"] }
+                        ]
+                      },
+                      "add": { "type": "integer", "minimum": -2, "maximum": 3 },
+                      "eras": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "anyOf": [
+                              { "type": "number", "const": 1 },
+                              { "type": "number", "const": 2 },
+                              { "type": "number", "const": 3 },
+                              { "type": "number", "const": 4 },
+                              { "type": "number", "const": 5 },
+                              { "type": "number", "const": 6 }
+                            ]
+                          },
+                          {
+                            "anyOf": [
+                              { "type": "number", "const": 1 },
+                              { "type": "number", "const": 2 },
+                              { "type": "number", "const": 3 },
+                              { "type": "number", "const": 4 },
+                              { "type": "number", "const": 5 },
+                              { "type": "number", "const": 6 }
+                            ]
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 2,
+                        "maxItems": 2
+                      }
+                    },
+                    "required": ["k", "who", "add"],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "k": { "type": "string", "const": "vision" },
+                      "add": { "type": "integer", "minimum": -2, "maximum": 3 },
+                      "eras": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "anyOf": [
+                              { "type": "number", "const": 1 },
+                              { "type": "number", "const": 2 },
+                              { "type": "number", "const": 3 },
+                              { "type": "number", "const": 4 },
+                              { "type": "number", "const": 5 },
+                              { "type": "number", "const": 6 }
+                            ]
+                          },
+                          {
+                            "anyOf": [
+                              { "type": "number", "const": 1 },
+                              { "type": "number", "const": 2 },
+                              { "type": "number", "const": 3 },
+                              { "type": "number", "const": 4 },
+                              { "type": "number", "const": 5 },
+                              { "type": "number", "const": 6 }
+                            ]
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 2,
+                        "maxItems": 2
+                      }
+                    },
+                    "required": ["k", "add"],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "k": { "type": "string", "const": "stability" },
+                      "add": { "type": "integer", "minimum": -5, "maximum": 5 },
+                      "eras": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "anyOf": [
+                              { "type": "number", "const": 1 },
+                              { "type": "number", "const": 2 },
+                              { "type": "number", "const": 3 },
+                              { "type": "number", "const": 4 },
+                              { "type": "number", "const": 5 },
+                              { "type": "number", "const": 6 }
+                            ]
+                          },
+                          {
+                            "anyOf": [
+                              { "type": "number", "const": 1 },
+                              { "type": "number", "const": 2 },
+                              { "type": "number", "const": 3 },
+                              { "type": "number", "const": 4 },
+                              { "type": "number", "const": 5 },
+                              { "type": "number", "const": 6 }
+                            ]
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 2,
+                        "maxItems": 2
+                      }
+                    },
+                    "required": ["k", "add"],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "k": { "type": "string", "const": "trade" },
+                      "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                      "eras": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "anyOf": [
+                              { "type": "number", "const": 1 },
+                              { "type": "number", "const": 2 },
+                              { "type": "number", "const": 3 },
+                              { "type": "number", "const": 4 },
+                              { "type": "number", "const": 5 },
+                              { "type": "number", "const": 6 }
+                            ]
+                          },
+                          {
+                            "anyOf": [
+                              { "type": "number", "const": 1 },
+                              { "type": "number", "const": 2 },
+                              { "type": "number", "const": 3 },
+                              { "type": "number", "const": 4 },
+                              { "type": "number", "const": 5 },
+                              { "type": "number", "const": 6 }
+                            ]
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 2,
+                        "maxItems": 2
+                      }
+                    },
+                    "required": ["k", "pct"],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "k": { "type": "string", "const": "warWeariness" },
+                      "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                      "eras": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "anyOf": [
+                              { "type": "number", "const": 1 },
+                              { "type": "number", "const": 2 },
+                              { "type": "number", "const": 3 },
+                              { "type": "number", "const": 4 },
+                              { "type": "number", "const": 5 },
+                              { "type": "number", "const": 6 }
+                            ]
+                          },
+                          {
+                            "anyOf": [
+                              { "type": "number", "const": 1 },
+                              { "type": "number", "const": 2 },
+                              { "type": "number", "const": 3 },
+                              { "type": "number", "const": 4 },
+                              { "type": "number", "const": 5 },
+                              { "type": "number", "const": 6 }
+                            ]
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 2,
+                        "maxItems": 2
+                      }
+                    },
+                    "required": ["k", "pct"],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "k": { "type": "string", "const": "overextension" },
+                      "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                      "eras": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "anyOf": [
+                              { "type": "number", "const": 1 },
+                              { "type": "number", "const": 2 },
+                              { "type": "number", "const": 3 },
+                              { "type": "number", "const": 4 },
+                              { "type": "number", "const": 5 },
+                              { "type": "number", "const": 6 }
+                            ]
+                          },
+                          {
+                            "anyOf": [
+                              { "type": "number", "const": 1 },
+                              { "type": "number", "const": 2 },
+                              { "type": "number", "const": 3 },
+                              { "type": "number", "const": 4 },
+                              { "type": "number", "const": 5 },
+                              { "type": "number", "const": 6 }
+                            ]
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 2,
+                        "maxItems": 2
+                      }
+                    },
+                    "required": ["k", "pct"],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "k": { "type": "string", "const": "rule" },
+                      "id": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" },
+                      "eras": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "anyOf": [
+                              { "type": "number", "const": 1 },
+                              { "type": "number", "const": 2 },
+                              { "type": "number", "const": 3 },
+                              { "type": "number", "const": 4 },
+                              { "type": "number", "const": 5 },
+                              { "type": "number", "const": 6 }
+                            ]
+                          },
+                          {
+                            "anyOf": [
+                              { "type": "number", "const": 1 },
+                              { "type": "number", "const": 2 },
+                              { "type": "number", "const": 3 },
+                              { "type": "number", "const": 4 },
+                              { "type": "number", "const": 5 },
+                              { "type": "number", "const": 6 }
+                            ]
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 2,
+                        "maxItems": 2
+                      }
+                    },
+                    "required": ["k", "id"],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            }
+          },
+          "required": ["id", "name", "text", "effects"],
+          "additionalProperties": false
+        }
+      ],
+      "items": false,
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "penalty": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" },
+        "name": {
+          "type": "object",
+          "properties": {
+            "ru": { "type": "string", "minLength": 1 },
+            "en": { "type": "string", "minLength": 1 }
+          },
+          "required": ["ru", "en"],
+          "additionalProperties": false
+        },
+        "text": {
+          "type": "object",
+          "properties": {
+            "ru": { "type": "string", "minLength": 1 },
+            "en": { "type": "string", "minLength": 1 }
+          },
+          "required": ["ru", "en"],
+          "additionalProperties": false
+        },
+        "effects": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "k": { "type": "string", "const": "yield" },
+                  "res": {
+                    "type": "string",
+                    "enum": [
+                      "food",
+                      "production",
+                      "gold",
+                      "science",
+                      "culture",
+                      "influence",
+                      "wood",
+                      "stone",
+                      "iron"
+                    ]
+                  },
+                  "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                  "eras": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "anyOf": [
+                          { "type": "number", "const": 1 },
+                          { "type": "number", "const": 2 },
+                          { "type": "number", "const": 3 },
+                          { "type": "number", "const": 4 },
+                          { "type": "number", "const": 5 },
+                          { "type": "number", "const": 6 }
+                        ]
+                      },
+                      {
+                        "anyOf": [
+                          { "type": "number", "const": 1 },
+                          { "type": "number", "const": 2 },
+                          { "type": "number", "const": 3 },
+                          { "type": "number", "const": 4 },
+                          { "type": "number", "const": 5 },
+                          { "type": "number", "const": 6 }
+                        ]
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                },
+                "required": ["k", "res", "pct"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "k": { "type": "string", "const": "cost" },
+                  "what": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "buildings",
+                          "units",
+                          "techs",
+                          "wonders",
+                          "settlers",
+                          "admin",
+                          "walls",
+                          "mercenaries",
+                          "upgrades"
+                        ]
+                      },
+                      { "type": "string", "enum": ["infantry", "cavalry", "ranged", "siege", "naval"] }
+                    ]
+                  },
+                  "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                  "eras": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "anyOf": [
+                          { "type": "number", "const": 1 },
+                          { "type": "number", "const": 2 },
+                          { "type": "number", "const": 3 },
+                          { "type": "number", "const": 4 },
+                          { "type": "number", "const": 5 },
+                          { "type": "number", "const": 6 }
+                        ]
+                      },
+                      {
+                        "anyOf": [
+                          { "type": "number", "const": 1 },
+                          { "type": "number", "const": 2 },
+                          { "type": "number", "const": 3 },
+                          { "type": "number", "const": 4 },
+                          { "type": "number", "const": 5 },
+                          { "type": "number", "const": 6 }
+                        ]
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                },
+                "required": ["k", "what", "pct"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "k": { "type": "string", "const": "upkeep" },
+                  "what": { "type": "string", "enum": ["units", "buildings"] },
+                  "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                  "eras": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "anyOf": [
+                          { "type": "number", "const": 1 },
+                          { "type": "number", "const": 2 },
+                          { "type": "number", "const": 3 },
+                          { "type": "number", "const": 4 },
+                          { "type": "number", "const": 5 },
+                          { "type": "number", "const": 6 }
+                        ]
+                      },
+                      {
+                        "anyOf": [
+                          { "type": "number", "const": 1 },
+                          { "type": "number", "const": 2 },
+                          { "type": "number", "const": 3 },
+                          { "type": "number", "const": 4 },
+                          { "type": "number", "const": 5 },
+                          { "type": "number", "const": 6 }
+                        ]
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                },
+                "required": ["k", "what", "pct"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "k": { "type": "string", "const": "combat" },
+                  "vs": {
+                    "anyOf": [
+                      { "type": "string", "const": "all" },
+                      { "type": "string", "enum": ["infantry", "cavalry", "ranged", "siege", "naval"] }
+                    ]
+                  },
+                  "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                  "mode": { "type": "string", "enum": ["attack", "defense"] },
+                  "eras": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "anyOf": [
+                          { "type": "number", "const": 1 },
+                          { "type": "number", "const": 2 },
+                          { "type": "number", "const": 3 },
+                          { "type": "number", "const": 4 },
+                          { "type": "number", "const": 5 },
+                          { "type": "number", "const": 6 }
+                        ]
+                      },
+                      {
+                        "anyOf": [
+                          { "type": "number", "const": 1 },
+                          { "type": "number", "const": 2 },
+                          { "type": "number", "const": 3 },
+                          { "type": "number", "const": 4 },
+                          { "type": "number", "const": 5 },
+                          { "type": "number", "const": 6 }
+                        ]
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                },
+                "required": ["k", "vs", "pct"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "k": { "type": "string", "const": "moves" },
+                  "who": {
+                    "anyOf": [
+                      { "type": "string", "enum": ["land", "civilian"] },
+                      { "type": "string", "enum": ["infantry", "cavalry", "ranged", "siege", "naval"] }
+                    ]
+                  },
+                  "add": { "type": "integer", "minimum": -2, "maximum": 3 },
+                  "eras": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "anyOf": [
+                          { "type": "number", "const": 1 },
+                          { "type": "number", "const": 2 },
+                          { "type": "number", "const": 3 },
+                          { "type": "number", "const": 4 },
+                          { "type": "number", "const": 5 },
+                          { "type": "number", "const": 6 }
+                        ]
+                      },
+                      {
+                        "anyOf": [
+                          { "type": "number", "const": 1 },
+                          { "type": "number", "const": 2 },
+                          { "type": "number", "const": 3 },
+                          { "type": "number", "const": 4 },
+                          { "type": "number", "const": 5 },
+                          { "type": "number", "const": 6 }
+                        ]
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                },
+                "required": ["k", "who", "add"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "k": { "type": "string", "const": "vision" },
+                  "add": { "type": "integer", "minimum": -2, "maximum": 3 },
+                  "eras": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "anyOf": [
+                          { "type": "number", "const": 1 },
+                          { "type": "number", "const": 2 },
+                          { "type": "number", "const": 3 },
+                          { "type": "number", "const": 4 },
+                          { "type": "number", "const": 5 },
+                          { "type": "number", "const": 6 }
+                        ]
+                      },
+                      {
+                        "anyOf": [
+                          { "type": "number", "const": 1 },
+                          { "type": "number", "const": 2 },
+                          { "type": "number", "const": 3 },
+                          { "type": "number", "const": 4 },
+                          { "type": "number", "const": 5 },
+                          { "type": "number", "const": 6 }
+                        ]
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                },
+                "required": ["k", "add"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "k": { "type": "string", "const": "stability" },
+                  "add": { "type": "integer", "minimum": -5, "maximum": 5 },
+                  "eras": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "anyOf": [
+                          { "type": "number", "const": 1 },
+                          { "type": "number", "const": 2 },
+                          { "type": "number", "const": 3 },
+                          { "type": "number", "const": 4 },
+                          { "type": "number", "const": 5 },
+                          { "type": "number", "const": 6 }
+                        ]
+                      },
+                      {
+                        "anyOf": [
+                          { "type": "number", "const": 1 },
+                          { "type": "number", "const": 2 },
+                          { "type": "number", "const": 3 },
+                          { "type": "number", "const": 4 },
+                          { "type": "number", "const": 5 },
+                          { "type": "number", "const": 6 }
+                        ]
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                },
+                "required": ["k", "add"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "k": { "type": "string", "const": "trade" },
+                  "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                  "eras": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "anyOf": [
+                          { "type": "number", "const": 1 },
+                          { "type": "number", "const": 2 },
+                          { "type": "number", "const": 3 },
+                          { "type": "number", "const": 4 },
+                          { "type": "number", "const": 5 },
+                          { "type": "number", "const": 6 }
+                        ]
+                      },
+                      {
+                        "anyOf": [
+                          { "type": "number", "const": 1 },
+                          { "type": "number", "const": 2 },
+                          { "type": "number", "const": 3 },
+                          { "type": "number", "const": 4 },
+                          { "type": "number", "const": 5 },
+                          { "type": "number", "const": 6 }
+                        ]
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                },
+                "required": ["k", "pct"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "k": { "type": "string", "const": "warWeariness" },
+                  "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                  "eras": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "anyOf": [
+                          { "type": "number", "const": 1 },
+                          { "type": "number", "const": 2 },
+                          { "type": "number", "const": 3 },
+                          { "type": "number", "const": 4 },
+                          { "type": "number", "const": 5 },
+                          { "type": "number", "const": 6 }
+                        ]
+                      },
+                      {
+                        "anyOf": [
+                          { "type": "number", "const": 1 },
+                          { "type": "number", "const": 2 },
+                          { "type": "number", "const": 3 },
+                          { "type": "number", "const": 4 },
+                          { "type": "number", "const": 5 },
+                          { "type": "number", "const": 6 }
+                        ]
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                },
+                "required": ["k", "pct"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "k": { "type": "string", "const": "overextension" },
+                  "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                  "eras": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "anyOf": [
+                          { "type": "number", "const": 1 },
+                          { "type": "number", "const": 2 },
+                          { "type": "number", "const": 3 },
+                          { "type": "number", "const": 4 },
+                          { "type": "number", "const": 5 },
+                          { "type": "number", "const": 6 }
+                        ]
+                      },
+                      {
+                        "anyOf": [
+                          { "type": "number", "const": 1 },
+                          { "type": "number", "const": 2 },
+                          { "type": "number", "const": 3 },
+                          { "type": "number", "const": 4 },
+                          { "type": "number", "const": 5 },
+                          { "type": "number", "const": 6 }
+                        ]
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                },
+                "required": ["k", "pct"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "k": { "type": "string", "const": "rule" },
+                  "id": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" },
+                  "eras": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "anyOf": [
+                          { "type": "number", "const": 1 },
+                          { "type": "number", "const": 2 },
+                          { "type": "number", "const": 3 },
+                          { "type": "number", "const": 4 },
+                          { "type": "number", "const": 5 },
+                          { "type": "number", "const": 6 }
+                        ]
+                      },
+                      {
+                        "anyOf": [
+                          { "type": "number", "const": 1 },
+                          { "type": "number", "const": 2 },
+                          { "type": "number", "const": 3 },
+                          { "type": "number", "const": 4 },
+                          { "type": "number", "const": 5 },
+                          { "type": "number", "const": 6 }
+                        ]
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                },
+                "required": ["k", "id"],
+                "additionalProperties": false
+              }
+            ]
+          }
+        }
+      },
+      "required": ["id", "name", "text", "effects"],
+      "additionalProperties": false
+    },
+    "uniqueUnit": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" },
+        "name": {
+          "type": "object",
+          "properties": {
+            "ru": { "type": "string", "minLength": 1 },
+            "en": { "type": "string", "minLength": 1 }
+          },
+          "required": ["ru", "en"],
+          "additionalProperties": false
+        },
+        "text": {
+          "type": "object",
+          "properties": {
+            "ru": { "type": "string", "minLength": 1 },
+            "en": { "type": "string", "minLength": 1 }
+          },
+          "required": ["ru", "en"],
+          "additionalProperties": false
+        },
+        "replaces": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" },
+        "stats": {
+          "type": "object",
+          "properties": {
+            "attack": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+            "defense": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+            "hp": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+            "moves": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+            "range": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+            "vision": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+            "cost": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+            "upkeep": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 }
+          },
+          "required": ["attack", "defense", "hp", "moves", "range", "vision", "cost", "upkeep"],
+          "additionalProperties": false
+        },
+        "abilities": { "type": "array", "items": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" } }
+      },
+      "required": ["id", "name", "text", "replaces", "stats", "abilities"],
+      "additionalProperties": false
+    },
+    "uniqueBuilding": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" },
+        "name": {
+          "type": "object",
+          "properties": {
+            "ru": { "type": "string", "minLength": 1 },
+            "en": { "type": "string", "minLength": 1 }
+          },
+          "required": ["ru", "en"],
+          "additionalProperties": false
+        },
+        "text": {
+          "type": "object",
+          "properties": {
+            "ru": { "type": "string", "minLength": 1 },
+            "en": { "type": "string", "minLength": 1 }
+          },
+          "required": ["ru", "en"],
+          "additionalProperties": false
+        },
+        "replaces": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" },
+        "cost": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+        "effects": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "k": { "type": "string", "const": "flat" },
+                  "res": {
+                    "type": "string",
+                    "enum": [
+                      "food",
+                      "production",
+                      "gold",
+                      "science",
+                      "culture",
+                      "influence",
+                      "wood",
+                      "stone",
+                      "iron"
+                    ]
+                  },
+                  "n": { "type": "integer", "minimum": -9007199254740991, "maximum": 9007199254740991 }
+                },
+                "required": ["k", "res", "n"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "k": { "type": "string", "const": "cityPct" },
+                  "res": {
+                    "type": "string",
+                    "enum": [
+                      "food",
+                      "production",
+                      "gold",
+                      "science",
+                      "culture",
+                      "influence",
+                      "wood",
+                      "stone",
+                      "iron"
+                    ]
+                  },
+                  "pct": { "type": "integer", "minimum": -100, "maximum": 200 }
+                },
+                "required": ["k", "res", "pct"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "k": { "type": "string", "const": "stability" },
+                  "n": { "type": "integer", "minimum": -9007199254740991, "maximum": 9007199254740991 }
+                },
+                "required": ["k", "n"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "k": { "type": "string", "const": "defense" },
+                  "n": { "type": "integer", "minimum": -9007199254740991, "maximum": 9007199254740991 }
+                },
+                "required": ["k", "n"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "k": { "type": "string", "const": "xp" },
+                  "who": {
+                    "anyOf": [
+                      { "type": "string", "const": "all" },
+                      { "type": "string", "enum": ["infantry", "cavalry", "ranged", "siege", "naval"] }
+                    ]
+                  },
+                  "n": { "type": "integer", "minimum": -9007199254740991, "maximum": 9007199254740991 }
+                },
+                "required": ["k", "who", "n"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "k": { "type": "string", "const": "train" },
+                  "who": {
+                    "anyOf": [
+                      { "type": "string", "const": "all" },
+                      { "type": "string", "enum": ["infantry", "cavalry", "ranged", "siege", "naval"] }
+                    ]
+                  },
+                  "pct": { "type": "integer", "minimum": -100, "maximum": 200 }
+                },
+                "required": ["k", "who", "pct"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "k": { "type": "string", "const": "tradeRoutes" },
+                  "n": { "type": "integer", "minimum": -9007199254740991, "maximum": 9007199254740991 }
+                },
+                "required": ["k", "n"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "k": { "type": "string", "const": "rule" },
+                  "id": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" }
+                },
+                "required": ["k", "id"],
+                "additionalProperties": false
+              }
+            ]
+          }
+        }
+      },
+      "required": ["id", "name", "text", "replaces", "cost", "effects"],
+      "additionalProperties": false
+    },
+    "leaders": {
+      "minItems": 1,
+      "maxItems": 3,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" },
+          "name": {
+            "type": "object",
+            "properties": {
+              "ru": { "type": "string", "minLength": 1 },
+              "en": { "type": "string", "minLength": 1 }
+            },
+            "required": ["ru", "en"],
+            "additionalProperties": false
+          },
+          "years": {
+            "type": "object",
+            "properties": {
+              "ru": { "type": "string", "minLength": 1 },
+              "en": { "type": "string", "minLength": 1 }
+            },
+            "required": ["ru", "en"],
+            "additionalProperties": false
+          },
+          "title": {
+            "type": "object",
+            "properties": {
+              "ru": { "type": "string", "minLength": 1 },
+              "en": { "type": "string", "minLength": 1 }
+            },
+            "required": ["ru", "en"],
+            "additionalProperties": false
+          },
+          "archetypes": {
+            "minItems": 1,
+            "maxItems": 2,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": ["conqueror", "builder", "scholar", "merchant", "diplomat", "seafarer"]
+            }
+          },
+          "peak": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "anyOf": [
+                  { "type": "number", "const": 1 },
+                  { "type": "number", "const": 2 },
+                  { "type": "number", "const": 3 },
+                  { "type": "number", "const": 4 },
+                  { "type": "number", "const": 5 },
+                  { "type": "number", "const": 6 }
+                ]
+              },
+              {
+                "anyOf": [
+                  { "type": "number", "const": 1 },
+                  { "type": "number", "const": 2 },
+                  { "type": "number", "const": 3 },
+                  { "type": "number", "const": 4 },
+                  { "type": "number", "const": 5 },
+                  { "type": "number", "const": 6 }
+                ]
+              }
+            ],
+            "items": false,
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "difficulty": {
+            "anyOf": [
+              { "type": "number", "const": 1 },
+              { "type": "number", "const": 2 },
+              { "type": "number", "const": 3 }
+            ]
+          },
+          "history": {
+            "type": "object",
+            "properties": {
+              "ru": { "type": "string", "minLength": 1 },
+              "en": { "type": "string", "minLength": 1 }
+            },
+            "required": ["ru", "en"],
+            "additionalProperties": false
+          },
+          "bonus": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" },
+              "name": {
+                "type": "object",
+                "properties": {
+                  "ru": { "type": "string", "minLength": 1 },
+                  "en": { "type": "string", "minLength": 1 }
+                },
+                "required": ["ru", "en"],
+                "additionalProperties": false
+              },
+              "text": {
+                "type": "object",
+                "properties": {
+                  "ru": { "type": "string", "minLength": 1 },
+                  "en": { "type": "string", "minLength": 1 }
+                },
+                "required": ["ru", "en"],
+                "additionalProperties": false
+              },
+              "effects": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "k": { "type": "string", "const": "yield" },
+                        "res": {
+                          "type": "string",
+                          "enum": [
+                            "food",
+                            "production",
+                            "gold",
+                            "science",
+                            "culture",
+                            "influence",
+                            "wood",
+                            "stone",
+                            "iron"
+                          ]
+                        },
+                        "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                        "eras": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            },
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            }
+                          ],
+                          "items": false,
+                          "minItems": 2,
+                          "maxItems": 2
+                        }
+                      },
+                      "required": ["k", "res", "pct"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "k": { "type": "string", "const": "cost" },
+                        "what": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "enum": [
+                                "buildings",
+                                "units",
+                                "techs",
+                                "wonders",
+                                "settlers",
+                                "admin",
+                                "walls",
+                                "mercenaries",
+                                "upgrades"
+                              ]
+                            },
+                            { "type": "string", "enum": ["infantry", "cavalry", "ranged", "siege", "naval"] }
+                          ]
+                        },
+                        "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                        "eras": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            },
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            }
+                          ],
+                          "items": false,
+                          "minItems": 2,
+                          "maxItems": 2
+                        }
+                      },
+                      "required": ["k", "what", "pct"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "k": { "type": "string", "const": "upkeep" },
+                        "what": { "type": "string", "enum": ["units", "buildings"] },
+                        "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                        "eras": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            },
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            }
+                          ],
+                          "items": false,
+                          "minItems": 2,
+                          "maxItems": 2
+                        }
+                      },
+                      "required": ["k", "what", "pct"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "k": { "type": "string", "const": "combat" },
+                        "vs": {
+                          "anyOf": [
+                            { "type": "string", "const": "all" },
+                            { "type": "string", "enum": ["infantry", "cavalry", "ranged", "siege", "naval"] }
+                          ]
+                        },
+                        "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                        "mode": { "type": "string", "enum": ["attack", "defense"] },
+                        "eras": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            },
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            }
+                          ],
+                          "items": false,
+                          "minItems": 2,
+                          "maxItems": 2
+                        }
+                      },
+                      "required": ["k", "vs", "pct"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "k": { "type": "string", "const": "moves" },
+                        "who": {
+                          "anyOf": [
+                            { "type": "string", "enum": ["land", "civilian"] },
+                            { "type": "string", "enum": ["infantry", "cavalry", "ranged", "siege", "naval"] }
+                          ]
+                        },
+                        "add": { "type": "integer", "minimum": -2, "maximum": 3 },
+                        "eras": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            },
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            }
+                          ],
+                          "items": false,
+                          "minItems": 2,
+                          "maxItems": 2
+                        }
+                      },
+                      "required": ["k", "who", "add"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "k": { "type": "string", "const": "vision" },
+                        "add": { "type": "integer", "minimum": -2, "maximum": 3 },
+                        "eras": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            },
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            }
+                          ],
+                          "items": false,
+                          "minItems": 2,
+                          "maxItems": 2
+                        }
+                      },
+                      "required": ["k", "add"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "k": { "type": "string", "const": "stability" },
+                        "add": { "type": "integer", "minimum": -5, "maximum": 5 },
+                        "eras": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            },
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            }
+                          ],
+                          "items": false,
+                          "minItems": 2,
+                          "maxItems": 2
+                        }
+                      },
+                      "required": ["k", "add"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "k": { "type": "string", "const": "trade" },
+                        "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                        "eras": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            },
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            }
+                          ],
+                          "items": false,
+                          "minItems": 2,
+                          "maxItems": 2
+                        }
+                      },
+                      "required": ["k", "pct"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "k": { "type": "string", "const": "warWeariness" },
+                        "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                        "eras": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            },
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            }
+                          ],
+                          "items": false,
+                          "minItems": 2,
+                          "maxItems": 2
+                        }
+                      },
+                      "required": ["k", "pct"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "k": { "type": "string", "const": "overextension" },
+                        "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                        "eras": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            },
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            }
+                          ],
+                          "items": false,
+                          "minItems": 2,
+                          "maxItems": 2
+                        }
+                      },
+                      "required": ["k", "pct"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "k": { "type": "string", "const": "rule" },
+                        "id": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" },
+                        "eras": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            },
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            }
+                          ],
+                          "items": false,
+                          "minItems": 2,
+                          "maxItems": 2
+                        }
+                      },
+                      "required": ["k", "id"],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              }
+            },
+            "required": ["id", "name", "text", "effects"],
+            "additionalProperties": false
+          },
+          "penalty": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" },
+              "name": {
+                "type": "object",
+                "properties": {
+                  "ru": { "type": "string", "minLength": 1 },
+                  "en": { "type": "string", "minLength": 1 }
+                },
+                "required": ["ru", "en"],
+                "additionalProperties": false
+              },
+              "text": {
+                "type": "object",
+                "properties": {
+                  "ru": { "type": "string", "minLength": 1 },
+                  "en": { "type": "string", "minLength": 1 }
+                },
+                "required": ["ru", "en"],
+                "additionalProperties": false
+              },
+              "effects": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "k": { "type": "string", "const": "yield" },
+                        "res": {
+                          "type": "string",
+                          "enum": [
+                            "food",
+                            "production",
+                            "gold",
+                            "science",
+                            "culture",
+                            "influence",
+                            "wood",
+                            "stone",
+                            "iron"
+                          ]
+                        },
+                        "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                        "eras": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            },
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            }
+                          ],
+                          "items": false,
+                          "minItems": 2,
+                          "maxItems": 2
+                        }
+                      },
+                      "required": ["k", "res", "pct"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "k": { "type": "string", "const": "cost" },
+                        "what": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "enum": [
+                                "buildings",
+                                "units",
+                                "techs",
+                                "wonders",
+                                "settlers",
+                                "admin",
+                                "walls",
+                                "mercenaries",
+                                "upgrades"
+                              ]
+                            },
+                            { "type": "string", "enum": ["infantry", "cavalry", "ranged", "siege", "naval"] }
+                          ]
+                        },
+                        "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                        "eras": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            },
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            }
+                          ],
+                          "items": false,
+                          "minItems": 2,
+                          "maxItems": 2
+                        }
+                      },
+                      "required": ["k", "what", "pct"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "k": { "type": "string", "const": "upkeep" },
+                        "what": { "type": "string", "enum": ["units", "buildings"] },
+                        "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                        "eras": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            },
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            }
+                          ],
+                          "items": false,
+                          "minItems": 2,
+                          "maxItems": 2
+                        }
+                      },
+                      "required": ["k", "what", "pct"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "k": { "type": "string", "const": "combat" },
+                        "vs": {
+                          "anyOf": [
+                            { "type": "string", "const": "all" },
+                            { "type": "string", "enum": ["infantry", "cavalry", "ranged", "siege", "naval"] }
+                          ]
+                        },
+                        "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                        "mode": { "type": "string", "enum": ["attack", "defense"] },
+                        "eras": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            },
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            }
+                          ],
+                          "items": false,
+                          "minItems": 2,
+                          "maxItems": 2
+                        }
+                      },
+                      "required": ["k", "vs", "pct"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "k": { "type": "string", "const": "moves" },
+                        "who": {
+                          "anyOf": [
+                            { "type": "string", "enum": ["land", "civilian"] },
+                            { "type": "string", "enum": ["infantry", "cavalry", "ranged", "siege", "naval"] }
+                          ]
+                        },
+                        "add": { "type": "integer", "minimum": -2, "maximum": 3 },
+                        "eras": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            },
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            }
+                          ],
+                          "items": false,
+                          "minItems": 2,
+                          "maxItems": 2
+                        }
+                      },
+                      "required": ["k", "who", "add"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "k": { "type": "string", "const": "vision" },
+                        "add": { "type": "integer", "minimum": -2, "maximum": 3 },
+                        "eras": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            },
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            }
+                          ],
+                          "items": false,
+                          "minItems": 2,
+                          "maxItems": 2
+                        }
+                      },
+                      "required": ["k", "add"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "k": { "type": "string", "const": "stability" },
+                        "add": { "type": "integer", "minimum": -5, "maximum": 5 },
+                        "eras": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            },
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            }
+                          ],
+                          "items": false,
+                          "minItems": 2,
+                          "maxItems": 2
+                        }
+                      },
+                      "required": ["k", "add"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "k": { "type": "string", "const": "trade" },
+                        "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                        "eras": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            },
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            }
+                          ],
+                          "items": false,
+                          "minItems": 2,
+                          "maxItems": 2
+                        }
+                      },
+                      "required": ["k", "pct"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "k": { "type": "string", "const": "warWeariness" },
+                        "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                        "eras": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            },
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            }
+                          ],
+                          "items": false,
+                          "minItems": 2,
+                          "maxItems": 2
+                        }
+                      },
+                      "required": ["k", "pct"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "k": { "type": "string", "const": "overextension" },
+                        "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                        "eras": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            },
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            }
+                          ],
+                          "items": false,
+                          "minItems": 2,
+                          "maxItems": 2
+                        }
+                      },
+                      "required": ["k", "pct"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "k": { "type": "string", "const": "rule" },
+                        "id": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" },
+                        "eras": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            },
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            }
+                          ],
+                          "items": false,
+                          "minItems": 2,
+                          "maxItems": 2
+                        }
+                      },
+                      "required": ["k", "id"],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              }
+            },
+            "required": ["id", "name", "text", "effects"],
+            "additionalProperties": false
+          },
+          "edict": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" },
+              "name": {
+                "type": "object",
+                "properties": {
+                  "ru": { "type": "string", "minLength": 1 },
+                  "en": { "type": "string", "minLength": 1 }
+                },
+                "required": ["ru", "en"],
+                "additionalProperties": false
+              },
+              "text": {
+                "type": "object",
+                "properties": {
+                  "ru": { "type": "string", "minLength": 1 },
+                  "en": { "type": "string", "minLength": 1 }
+                },
+                "required": ["ru", "en"],
+                "additionalProperties": false
+              },
+              "cooldown": { "type": "integer", "minimum": 5, "maximum": 40 },
+              "duration": { "type": "integer", "minimum": 0, "maximum": 20 },
+              "effects": {
+                "type": "array",
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "k": { "type": "string", "const": "yield" },
+                        "res": {
+                          "type": "string",
+                          "enum": [
+                            "food",
+                            "production",
+                            "gold",
+                            "science",
+                            "culture",
+                            "influence",
+                            "wood",
+                            "stone",
+                            "iron"
+                          ]
+                        },
+                        "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                        "eras": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            },
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            }
+                          ],
+                          "items": false,
+                          "minItems": 2,
+                          "maxItems": 2
+                        }
+                      },
+                      "required": ["k", "res", "pct"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "k": { "type": "string", "const": "cost" },
+                        "what": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "enum": [
+                                "buildings",
+                                "units",
+                                "techs",
+                                "wonders",
+                                "settlers",
+                                "admin",
+                                "walls",
+                                "mercenaries",
+                                "upgrades"
+                              ]
+                            },
+                            { "type": "string", "enum": ["infantry", "cavalry", "ranged", "siege", "naval"] }
+                          ]
+                        },
+                        "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                        "eras": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            },
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            }
+                          ],
+                          "items": false,
+                          "minItems": 2,
+                          "maxItems": 2
+                        }
+                      },
+                      "required": ["k", "what", "pct"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "k": { "type": "string", "const": "upkeep" },
+                        "what": { "type": "string", "enum": ["units", "buildings"] },
+                        "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                        "eras": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            },
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            }
+                          ],
+                          "items": false,
+                          "minItems": 2,
+                          "maxItems": 2
+                        }
+                      },
+                      "required": ["k", "what", "pct"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "k": { "type": "string", "const": "combat" },
+                        "vs": {
+                          "anyOf": [
+                            { "type": "string", "const": "all" },
+                            { "type": "string", "enum": ["infantry", "cavalry", "ranged", "siege", "naval"] }
+                          ]
+                        },
+                        "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                        "mode": { "type": "string", "enum": ["attack", "defense"] },
+                        "eras": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            },
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            }
+                          ],
+                          "items": false,
+                          "minItems": 2,
+                          "maxItems": 2
+                        }
+                      },
+                      "required": ["k", "vs", "pct"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "k": { "type": "string", "const": "moves" },
+                        "who": {
+                          "anyOf": [
+                            { "type": "string", "enum": ["land", "civilian"] },
+                            { "type": "string", "enum": ["infantry", "cavalry", "ranged", "siege", "naval"] }
+                          ]
+                        },
+                        "add": { "type": "integer", "minimum": -2, "maximum": 3 },
+                        "eras": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            },
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            }
+                          ],
+                          "items": false,
+                          "minItems": 2,
+                          "maxItems": 2
+                        }
+                      },
+                      "required": ["k", "who", "add"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "k": { "type": "string", "const": "vision" },
+                        "add": { "type": "integer", "minimum": -2, "maximum": 3 },
+                        "eras": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            },
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            }
+                          ],
+                          "items": false,
+                          "minItems": 2,
+                          "maxItems": 2
+                        }
+                      },
+                      "required": ["k", "add"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "k": { "type": "string", "const": "stability" },
+                        "add": { "type": "integer", "minimum": -5, "maximum": 5 },
+                        "eras": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            },
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            }
+                          ],
+                          "items": false,
+                          "minItems": 2,
+                          "maxItems": 2
+                        }
+                      },
+                      "required": ["k", "add"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "k": { "type": "string", "const": "trade" },
+                        "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                        "eras": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            },
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            }
+                          ],
+                          "items": false,
+                          "minItems": 2,
+                          "maxItems": 2
+                        }
+                      },
+                      "required": ["k", "pct"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "k": { "type": "string", "const": "warWeariness" },
+                        "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                        "eras": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            },
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            }
+                          ],
+                          "items": false,
+                          "minItems": 2,
+                          "maxItems": 2
+                        }
+                      },
+                      "required": ["k", "pct"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "k": { "type": "string", "const": "overextension" },
+                        "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                        "eras": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            },
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            }
+                          ],
+                          "items": false,
+                          "minItems": 2,
+                          "maxItems": 2
+                        }
+                      },
+                      "required": ["k", "pct"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "k": { "type": "string", "const": "rule" },
+                        "id": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" },
+                        "eras": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            },
+                            {
+                              "anyOf": [
+                                { "type": "number", "const": 1 },
+                                { "type": "number", "const": 2 },
+                                { "type": "number", "const": 3 },
+                                { "type": "number", "const": 4 },
+                                { "type": "number", "const": 5 },
+                                { "type": "number", "const": 6 }
+                              ]
+                            }
+                          ],
+                          "items": false,
+                          "minItems": 2,
+                          "maxItems": 2
+                        }
+                      },
+                      "required": ["k", "id"],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "instant": { "type": "array", "items": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" } }
+            },
+            "required": ["id", "name", "text", "cooldown", "duration", "effects", "instant"],
+            "additionalProperties": false
+          },
+          "uniqueUnit": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" },
+              "name": {
+                "type": "object",
+                "properties": {
+                  "ru": { "type": "string", "minLength": 1 },
+                  "en": { "type": "string", "minLength": 1 }
+                },
+                "required": ["ru", "en"],
+                "additionalProperties": false
+              },
+              "text": {
+                "type": "object",
+                "properties": {
+                  "ru": { "type": "string", "minLength": 1 },
+                  "en": { "type": "string", "minLength": 1 }
+                },
+                "required": ["ru", "en"],
+                "additionalProperties": false
+              },
+              "replaces": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" },
+              "stats": {
+                "type": "object",
+                "properties": {
+                  "attack": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+                  "defense": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+                  "hp": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+                  "moves": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+                  "range": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+                  "vision": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+                  "cost": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+                  "upkeep": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 }
+                },
+                "required": ["attack", "defense", "hp", "moves", "range", "vision", "cost", "upkeep"],
+                "additionalProperties": false
+              },
+              "abilities": {
+                "type": "array",
+                "items": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" }
+              }
+            },
+            "required": ["id", "name", "text", "replaces", "stats", "abilities"],
+            "additionalProperties": false
+          },
+          "uniqueBuilding": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" },
+              "name": {
+                "type": "object",
+                "properties": {
+                  "ru": { "type": "string", "minLength": 1 },
+                  "en": { "type": "string", "minLength": 1 }
+                },
+                "required": ["ru", "en"],
+                "additionalProperties": false
+              },
+              "text": {
+                "type": "object",
+                "properties": {
+                  "ru": { "type": "string", "minLength": 1 },
+                  "en": { "type": "string", "minLength": 1 }
+                },
+                "required": ["ru", "en"],
+                "additionalProperties": false
+              },
+              "replaces": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" },
+              "cost": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+              "effects": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "k": { "type": "string", "const": "flat" },
+                        "res": {
+                          "type": "string",
+                          "enum": [
+                            "food",
+                            "production",
+                            "gold",
+                            "science",
+                            "culture",
+                            "influence",
+                            "wood",
+                            "stone",
+                            "iron"
+                          ]
+                        },
+                        "n": { "type": "integer", "minimum": -9007199254740991, "maximum": 9007199254740991 }
+                      },
+                      "required": ["k", "res", "n"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "k": { "type": "string", "const": "cityPct" },
+                        "res": {
+                          "type": "string",
+                          "enum": [
+                            "food",
+                            "production",
+                            "gold",
+                            "science",
+                            "culture",
+                            "influence",
+                            "wood",
+                            "stone",
+                            "iron"
+                          ]
+                        },
+                        "pct": { "type": "integer", "minimum": -100, "maximum": 200 }
+                      },
+                      "required": ["k", "res", "pct"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "k": { "type": "string", "const": "stability" },
+                        "n": { "type": "integer", "minimum": -9007199254740991, "maximum": 9007199254740991 }
+                      },
+                      "required": ["k", "n"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "k": { "type": "string", "const": "defense" },
+                        "n": { "type": "integer", "minimum": -9007199254740991, "maximum": 9007199254740991 }
+                      },
+                      "required": ["k", "n"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "k": { "type": "string", "const": "xp" },
+                        "who": {
+                          "anyOf": [
+                            { "type": "string", "const": "all" },
+                            { "type": "string", "enum": ["infantry", "cavalry", "ranged", "siege", "naval"] }
+                          ]
+                        },
+                        "n": { "type": "integer", "minimum": -9007199254740991, "maximum": 9007199254740991 }
+                      },
+                      "required": ["k", "who", "n"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "k": { "type": "string", "const": "train" },
+                        "who": {
+                          "anyOf": [
+                            { "type": "string", "const": "all" },
+                            { "type": "string", "enum": ["infantry", "cavalry", "ranged", "siege", "naval"] }
+                          ]
+                        },
+                        "pct": { "type": "integer", "minimum": -100, "maximum": 200 }
+                      },
+                      "required": ["k", "who", "pct"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "k": { "type": "string", "const": "tradeRoutes" },
+                        "n": { "type": "integer", "minimum": -9007199254740991, "maximum": 9007199254740991 }
+                      },
+                      "required": ["k", "n"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "k": { "type": "string", "const": "rule" },
+                        "id": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" }
+                      },
+                      "required": ["k", "id"],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              }
+            },
+            "required": ["id", "name", "text", "replaces", "cost", "effects"],
+            "additionalProperties": false
+          },
+          "goodAgainst": {
+            "type": "object",
+            "properties": {
+              "ru": { "type": "string", "minLength": 1 },
+              "en": { "type": "string", "minLength": 1 }
+            },
+            "required": ["ru", "en"],
+            "additionalProperties": false
+          },
+          "weakAgainst": {
+            "type": "object",
+            "properties": {
+              "ru": { "type": "string", "minLength": 1 },
+              "en": { "type": "string", "minLength": 1 }
+            },
+            "required": ["ru", "en"],
+            "additionalProperties": false
+          },
+          "ai": {
+            "type": "object",
+            "properties": {
+              "economy": { "type": "number", "minimum": 0, "maximum": 10 },
+              "science": { "type": "number", "minimum": 0, "maximum": 10 },
+              "war": { "type": "number", "minimum": 0, "maximum": 10 },
+              "expansion": { "type": "number", "minimum": 0, "maximum": 10 },
+              "navy": { "type": "number", "minimum": 0, "maximum": 10 },
+              "diplomacy": { "type": "number", "minimum": 0, "maximum": 10 },
+              "edictWhen": { "type": "string", "enum": ["war", "peace", "growth", "crisis"] },
+              "targets": {
+                "minItems": 1,
+                "type": "array",
+                "items": { "type": "string", "enum": ["neighbor", "weakest", "leader", "coast", "rich"] }
+              },
+              "uniqueUnitUse": {
+                "type": "string",
+                "enum": ["spearhead", "defense", "raids", "siege", "escort", "sea"]
+              }
+            },
+            "required": [
+              "economy",
+              "science",
+              "war",
+              "expansion",
+              "navy",
+              "diplomacy",
+              "edictWhen",
+              "targets",
+              "uniqueUnitUse"
+            ],
+            "additionalProperties": false
+          },
+          "lines": {
+            "type": "object",
+            "propertyNames": { "type": "string" },
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "ru": { "type": "string", "minLength": 1 },
+                "en": { "type": "string", "minLength": 1 }
+              },
+              "required": ["ru", "en"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "years",
+          "title",
+          "archetypes",
+          "peak",
+          "difficulty",
+          "history",
+          "bonus",
+          "edict",
+          "goodAgainst",
+          "weakAgainst"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "events": {
+      "maxItems": 5,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" },
+          "title": {
+            "type": "object",
+            "properties": {
+              "ru": { "type": "string", "minLength": 1 },
+              "en": { "type": "string", "minLength": 1 }
+            },
+            "required": ["ru", "en"],
+            "additionalProperties": false
+          },
+          "text": {
+            "type": "object",
+            "properties": {
+              "ru": { "type": "string", "minLength": 1 },
+              "en": { "type": "string", "minLength": 1 }
+            },
+            "required": ["ru", "en"],
+            "additionalProperties": false
+          },
+          "options": {
+            "minItems": 1,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "object",
+                  "properties": {
+                    "ru": { "type": "string", "minLength": 1 },
+                    "en": { "type": "string", "minLength": 1 }
+                  },
+                  "required": ["ru", "en"],
+                  "additionalProperties": false
+                },
+                "effects": {
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "k": { "type": "string", "const": "yield" },
+                          "res": {
+                            "type": "string",
+                            "enum": [
+                              "food",
+                              "production",
+                              "gold",
+                              "science",
+                              "culture",
+                              "influence",
+                              "wood",
+                              "stone",
+                              "iron"
+                            ]
+                          },
+                          "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                          "eras": {
+                            "type": "array",
+                            "prefixItems": [
+                              {
+                                "anyOf": [
+                                  { "type": "number", "const": 1 },
+                                  { "type": "number", "const": 2 },
+                                  { "type": "number", "const": 3 },
+                                  { "type": "number", "const": 4 },
+                                  { "type": "number", "const": 5 },
+                                  { "type": "number", "const": 6 }
+                                ]
+                              },
+                              {
+                                "anyOf": [
+                                  { "type": "number", "const": 1 },
+                                  { "type": "number", "const": 2 },
+                                  { "type": "number", "const": 3 },
+                                  { "type": "number", "const": 4 },
+                                  { "type": "number", "const": 5 },
+                                  { "type": "number", "const": 6 }
+                                ]
+                              }
+                            ],
+                            "items": false,
+                            "minItems": 2,
+                            "maxItems": 2
+                          }
+                        },
+                        "required": ["k", "res", "pct"],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "k": { "type": "string", "const": "cost" },
+                          "what": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "buildings",
+                                  "units",
+                                  "techs",
+                                  "wonders",
+                                  "settlers",
+                                  "admin",
+                                  "walls",
+                                  "mercenaries",
+                                  "upgrades"
+                                ]
+                              },
+                              {
+                                "type": "string",
+                                "enum": ["infantry", "cavalry", "ranged", "siege", "naval"]
+                              }
+                            ]
+                          },
+                          "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                          "eras": {
+                            "type": "array",
+                            "prefixItems": [
+                              {
+                                "anyOf": [
+                                  { "type": "number", "const": 1 },
+                                  { "type": "number", "const": 2 },
+                                  { "type": "number", "const": 3 },
+                                  { "type": "number", "const": 4 },
+                                  { "type": "number", "const": 5 },
+                                  { "type": "number", "const": 6 }
+                                ]
+                              },
+                              {
+                                "anyOf": [
+                                  { "type": "number", "const": 1 },
+                                  { "type": "number", "const": 2 },
+                                  { "type": "number", "const": 3 },
+                                  { "type": "number", "const": 4 },
+                                  { "type": "number", "const": 5 },
+                                  { "type": "number", "const": 6 }
+                                ]
+                              }
+                            ],
+                            "items": false,
+                            "minItems": 2,
+                            "maxItems": 2
+                          }
+                        },
+                        "required": ["k", "what", "pct"],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "k": { "type": "string", "const": "upkeep" },
+                          "what": { "type": "string", "enum": ["units", "buildings"] },
+                          "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                          "eras": {
+                            "type": "array",
+                            "prefixItems": [
+                              {
+                                "anyOf": [
+                                  { "type": "number", "const": 1 },
+                                  { "type": "number", "const": 2 },
+                                  { "type": "number", "const": 3 },
+                                  { "type": "number", "const": 4 },
+                                  { "type": "number", "const": 5 },
+                                  { "type": "number", "const": 6 }
+                                ]
+                              },
+                              {
+                                "anyOf": [
+                                  { "type": "number", "const": 1 },
+                                  { "type": "number", "const": 2 },
+                                  { "type": "number", "const": 3 },
+                                  { "type": "number", "const": 4 },
+                                  { "type": "number", "const": 5 },
+                                  { "type": "number", "const": 6 }
+                                ]
+                              }
+                            ],
+                            "items": false,
+                            "minItems": 2,
+                            "maxItems": 2
+                          }
+                        },
+                        "required": ["k", "what", "pct"],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "k": { "type": "string", "const": "combat" },
+                          "vs": {
+                            "anyOf": [
+                              { "type": "string", "const": "all" },
+                              {
+                                "type": "string",
+                                "enum": ["infantry", "cavalry", "ranged", "siege", "naval"]
+                              }
+                            ]
+                          },
+                          "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                          "mode": { "type": "string", "enum": ["attack", "defense"] },
+                          "eras": {
+                            "type": "array",
+                            "prefixItems": [
+                              {
+                                "anyOf": [
+                                  { "type": "number", "const": 1 },
+                                  { "type": "number", "const": 2 },
+                                  { "type": "number", "const": 3 },
+                                  { "type": "number", "const": 4 },
+                                  { "type": "number", "const": 5 },
+                                  { "type": "number", "const": 6 }
+                                ]
+                              },
+                              {
+                                "anyOf": [
+                                  { "type": "number", "const": 1 },
+                                  { "type": "number", "const": 2 },
+                                  { "type": "number", "const": 3 },
+                                  { "type": "number", "const": 4 },
+                                  { "type": "number", "const": 5 },
+                                  { "type": "number", "const": 6 }
+                                ]
+                              }
+                            ],
+                            "items": false,
+                            "minItems": 2,
+                            "maxItems": 2
+                          }
+                        },
+                        "required": ["k", "vs", "pct"],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "k": { "type": "string", "const": "moves" },
+                          "who": {
+                            "anyOf": [
+                              { "type": "string", "enum": ["land", "civilian"] },
+                              {
+                                "type": "string",
+                                "enum": ["infantry", "cavalry", "ranged", "siege", "naval"]
+                              }
+                            ]
+                          },
+                          "add": { "type": "integer", "minimum": -2, "maximum": 3 },
+                          "eras": {
+                            "type": "array",
+                            "prefixItems": [
+                              {
+                                "anyOf": [
+                                  { "type": "number", "const": 1 },
+                                  { "type": "number", "const": 2 },
+                                  { "type": "number", "const": 3 },
+                                  { "type": "number", "const": 4 },
+                                  { "type": "number", "const": 5 },
+                                  { "type": "number", "const": 6 }
+                                ]
+                              },
+                              {
+                                "anyOf": [
+                                  { "type": "number", "const": 1 },
+                                  { "type": "number", "const": 2 },
+                                  { "type": "number", "const": 3 },
+                                  { "type": "number", "const": 4 },
+                                  { "type": "number", "const": 5 },
+                                  { "type": "number", "const": 6 }
+                                ]
+                              }
+                            ],
+                            "items": false,
+                            "minItems": 2,
+                            "maxItems": 2
+                          }
+                        },
+                        "required": ["k", "who", "add"],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "k": { "type": "string", "const": "vision" },
+                          "add": { "type": "integer", "minimum": -2, "maximum": 3 },
+                          "eras": {
+                            "type": "array",
+                            "prefixItems": [
+                              {
+                                "anyOf": [
+                                  { "type": "number", "const": 1 },
+                                  { "type": "number", "const": 2 },
+                                  { "type": "number", "const": 3 },
+                                  { "type": "number", "const": 4 },
+                                  { "type": "number", "const": 5 },
+                                  { "type": "number", "const": 6 }
+                                ]
+                              },
+                              {
+                                "anyOf": [
+                                  { "type": "number", "const": 1 },
+                                  { "type": "number", "const": 2 },
+                                  { "type": "number", "const": 3 },
+                                  { "type": "number", "const": 4 },
+                                  { "type": "number", "const": 5 },
+                                  { "type": "number", "const": 6 }
+                                ]
+                              }
+                            ],
+                            "items": false,
+                            "minItems": 2,
+                            "maxItems": 2
+                          }
+                        },
+                        "required": ["k", "add"],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "k": { "type": "string", "const": "stability" },
+                          "add": { "type": "integer", "minimum": -5, "maximum": 5 },
+                          "eras": {
+                            "type": "array",
+                            "prefixItems": [
+                              {
+                                "anyOf": [
+                                  { "type": "number", "const": 1 },
+                                  { "type": "number", "const": 2 },
+                                  { "type": "number", "const": 3 },
+                                  { "type": "number", "const": 4 },
+                                  { "type": "number", "const": 5 },
+                                  { "type": "number", "const": 6 }
+                                ]
+                              },
+                              {
+                                "anyOf": [
+                                  { "type": "number", "const": 1 },
+                                  { "type": "number", "const": 2 },
+                                  { "type": "number", "const": 3 },
+                                  { "type": "number", "const": 4 },
+                                  { "type": "number", "const": 5 },
+                                  { "type": "number", "const": 6 }
+                                ]
+                              }
+                            ],
+                            "items": false,
+                            "minItems": 2,
+                            "maxItems": 2
+                          }
+                        },
+                        "required": ["k", "add"],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "k": { "type": "string", "const": "trade" },
+                          "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                          "eras": {
+                            "type": "array",
+                            "prefixItems": [
+                              {
+                                "anyOf": [
+                                  { "type": "number", "const": 1 },
+                                  { "type": "number", "const": 2 },
+                                  { "type": "number", "const": 3 },
+                                  { "type": "number", "const": 4 },
+                                  { "type": "number", "const": 5 },
+                                  { "type": "number", "const": 6 }
+                                ]
+                              },
+                              {
+                                "anyOf": [
+                                  { "type": "number", "const": 1 },
+                                  { "type": "number", "const": 2 },
+                                  { "type": "number", "const": 3 },
+                                  { "type": "number", "const": 4 },
+                                  { "type": "number", "const": 5 },
+                                  { "type": "number", "const": 6 }
+                                ]
+                              }
+                            ],
+                            "items": false,
+                            "minItems": 2,
+                            "maxItems": 2
+                          }
+                        },
+                        "required": ["k", "pct"],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "k": { "type": "string", "const": "warWeariness" },
+                          "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                          "eras": {
+                            "type": "array",
+                            "prefixItems": [
+                              {
+                                "anyOf": [
+                                  { "type": "number", "const": 1 },
+                                  { "type": "number", "const": 2 },
+                                  { "type": "number", "const": 3 },
+                                  { "type": "number", "const": 4 },
+                                  { "type": "number", "const": 5 },
+                                  { "type": "number", "const": 6 }
+                                ]
+                              },
+                              {
+                                "anyOf": [
+                                  { "type": "number", "const": 1 },
+                                  { "type": "number", "const": 2 },
+                                  { "type": "number", "const": 3 },
+                                  { "type": "number", "const": 4 },
+                                  { "type": "number", "const": 5 },
+                                  { "type": "number", "const": 6 }
+                                ]
+                              }
+                            ],
+                            "items": false,
+                            "minItems": 2,
+                            "maxItems": 2
+                          }
+                        },
+                        "required": ["k", "pct"],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "k": { "type": "string", "const": "overextension" },
+                          "pct": { "type": "integer", "minimum": -100, "maximum": 200 },
+                          "eras": {
+                            "type": "array",
+                            "prefixItems": [
+                              {
+                                "anyOf": [
+                                  { "type": "number", "const": 1 },
+                                  { "type": "number", "const": 2 },
+                                  { "type": "number", "const": 3 },
+                                  { "type": "number", "const": 4 },
+                                  { "type": "number", "const": 5 },
+                                  { "type": "number", "const": 6 }
+                                ]
+                              },
+                              {
+                                "anyOf": [
+                                  { "type": "number", "const": 1 },
+                                  { "type": "number", "const": 2 },
+                                  { "type": "number", "const": 3 },
+                                  { "type": "number", "const": 4 },
+                                  { "type": "number", "const": 5 },
+                                  { "type": "number", "const": 6 }
+                                ]
+                              }
+                            ],
+                            "items": false,
+                            "minItems": 2,
+                            "maxItems": 2
+                          }
+                        },
+                        "required": ["k", "pct"],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "k": { "type": "string", "const": "rule" },
+                          "id": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" },
+                          "eras": {
+                            "type": "array",
+                            "prefixItems": [
+                              {
+                                "anyOf": [
+                                  { "type": "number", "const": 1 },
+                                  { "type": "number", "const": 2 },
+                                  { "type": "number", "const": 3 },
+                                  { "type": "number", "const": 4 },
+                                  { "type": "number", "const": 5 },
+                                  { "type": "number", "const": 6 }
+                                ]
+                              },
+                              {
+                                "anyOf": [
+                                  { "type": "number", "const": 1 },
+                                  { "type": "number", "const": 2 },
+                                  { "type": "number", "const": 3 },
+                                  { "type": "number", "const": 4 },
+                                  { "type": "number", "const": 5 },
+                                  { "type": "number", "const": 6 }
+                                ]
+                              }
+                            ],
+                            "items": false,
+                            "minItems": 2,
+                            "maxItems": 2
+                          }
+                        },
+                        "required": ["k", "id"],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                },
+                "turns": { "type": "integer", "minimum": 0, "maximum": 30 }
+              },
+              "required": ["text", "effects", "turns"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["id", "title", "text", "options"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "color",
+    "arms",
+    "history",
+    "bonuses",
+    "penalty",
+    "uniqueUnit",
+    "uniqueBuilding",
+    "leaders"
+  ],
+  "additionalProperties": false
+}

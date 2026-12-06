@@ -36,7 +36,7 @@ export const FEATURES: readonly Feature[] = [
     stage: 'M4',
     icon: 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6',
   },
-  { id: 'kingdoms', status: 'planned', stage: 'M5', icon: 'M4 18L3 7l5 4 4-7 4 7 5-4-1 11z M4 21h16' },
+  { id: 'kingdoms', status: 'planned', stage: 'C0–C6', icon: 'M4 18L3 7l5 4 4-7 4 7 5-4-1 11z M4 21h16' },
   {
     id: 'bots',
     status: 'planned',

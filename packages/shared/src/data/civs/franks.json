@@ -1,0 +1,121 @@
+{
+  "$schema": "./civ.schema.json",
+  "id": "franks",
+  "name": { "ru": "Франки", "en": "Franks" },
+  "color": "#1f4e9c",
+  "arms": {
+    "field": "azure",
+    "second": "or",
+    "division": "plain",
+    "charge": "crown",
+    "chargeTincture": "or"
+  },
+  "history": {
+    "ru": "Королевство франков при Меровингах и Каролингах объединило большую часть Западной Европы. На Рождество 800 года Карл Великий был коронован в Риме императором.",
+    "en": "Under the Merovingians and Carolingians the Frankish kingdom united most of Western Europe. On Christmas Day 800 Charlemagne was crowned emperor in Rome."
+  },
+  "bonuses": [
+    {
+      "id": "chivalry",
+      "name": { "ru": "Рыцарство", "en": "Chivalry" },
+      "text": {
+        "ru": "Кавалерия на 10% сильнее и набирает опыт вдвое быстрее.",
+        "en": "Cavalry is 10% stronger and gains experience twice as fast."
+      },
+      "effects": [
+        { "k": "rule", "id": "chivalry" },
+        { "k": "combat", "vs": "cavalry", "pct": 10 }
+      ]
+    },
+    {
+      "id": "vassalOath",
+      "name": { "ru": "Вассальная присяга", "en": "Oath of Fealty" },
+      "text": { "ru": "Вассалы присылают ополчение.", "en": "Vassals send levies." },
+      "effects": [{ "k": "rule", "id": "vassalLevies" }]
+    }
+  ],
+  "penalty": {
+    "id": "costlyArmy",
+    "name": { "ru": "Дорогая армия", "en": "Costly Army" },
+    "text": { "ru": "Содержание армии на 30% дороже.", "en": "Army upkeep is 30% higher." },
+    "effects": [{ "k": "upkeep", "what": "units", "pct": 30 }]
+  },
+  "uniqueUnit": {
+    "id": "paladin",
+    "name": { "ru": "Паладин", "en": "Paladin" },
+    "text": {
+      "ru": "Тяжёлый конный воин, который не отступает. Сильнее и крепче тяжёлого всадника, но медленнее и дороже.",
+      "en": "A heavy mounted warrior who never retreats. Stronger and tougher than a Heavy Horseman, but slower and more expensive."
+    },
+    "replaces": "heavyHorseman",
+    "stats": {
+      "attack": 20,
+      "defense": 12,
+      "hp": 100,
+      "moves": 2,
+      "range": 0,
+      "vision": 2,
+      "cost": 95,
+      "upkeep": 2
+    },
+    "abilities": ["noRetreat"]
+  },
+  "uniqueBuilding": {
+    "id": "tourneyField",
+    "name": { "ru": "Турнирное поле", "en": "Tourney Field" },
+    "text": { "ru": "Опыт кавалерии и престиж.", "en": "Cavalry experience and prestige." },
+    "replaces": "stable",
+    "cost": 70,
+    "effects": [
+      { "k": "xp", "who": "cavalry", "n": 20 },
+      { "k": "flat", "res": "influence", "n": 1 }
+    ]
+  },
+  "leaders": [
+    {
+      "id": "charlemagne",
+      "name": { "ru": "Карл Великий", "en": "Charlemagne" },
+      "years": { "ru": "747/748–814", "en": "747/748–814" },
+      "title": { "ru": "Король франков, император", "en": "King of the Franks, Emperor" },
+      "archetypes": ["builder", "conqueror"],
+      "peak": [3, 3],
+      "difficulty": 1,
+      "history": {
+        "ru": "Объединил под своей властью земли от Эбро до Эльбы. При его дворе собирались учёные, открывались школы и переписывались древние книги — это время называют Каролингским возрождением.",
+        "en": "United the lands from the Ebro to the Elbe. Scholars gathered at his court, schools opened and ancient books were copied — a time known as the Carolingian Renaissance."
+      },
+      "bonus": {
+        "id": "carolingianRenaissance",
+        "name": { "ru": "Каролингское возрождение", "en": "Carolingian Renaissance" },
+        "text": {
+          "ru": "+10% науки. В эпохи I–II поселенцы на 25% дешевле.",
+          "en": "+10% science. Settlers are 25% cheaper in eras I–II."
+        },
+        "effects": [
+          { "k": "yield", "res": "science", "pct": 10 },
+          { "k": "cost", "what": "settlers", "pct": -25, "eras": [1, 2] }
+        ]
+      },
+      "edict": {
+        "id": "capitulary",
+        "name": { "ru": "Капитулярий", "en": "Capitulary" },
+        "text": {
+          "ru": "В каждом городе появляется отряд ополчения, на 6 ходов стабильность +2.",
+          "en": "Every city raises a militia unit; +2 stability for 6 turns."
+        },
+        "cooldown": 12,
+        "duration": 6,
+        "effects": [{ "k": "stability", "add": 2 }],
+        "instant": ["instantMilitia"]
+      },
+      "goodAgainst": {
+        "ru": "Пехотных держав без пик: паладины проламывают строй.",
+        "en": "Infantry empires without pikes: paladins break their lines."
+      },
+      "weakAgainst": {
+        "ru": "Пикинёров и затяжной войны: армия дорога в содержании.",
+        "en": "Pikemen and long wars: the army is costly to maintain."
+      }
+    }
+  ]
+}

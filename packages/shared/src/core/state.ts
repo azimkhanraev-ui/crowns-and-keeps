@@ -7,13 +7,16 @@ import type {
   VictoryType,
   WorldType,
 } from '../data/settings';
+import type { GameLength } from '../data/eras';
 
 export type PlayerId = number;
 
 export interface PlayerSetup {
   name: string;
-  /** id королевства из data/kingdoms или 'random' */
-  kingdomId: string;
+  /** id державы из data/civs или 'random' */
+  civId: string;
+  /** id правителя этой державы или 'random' */
+  leaderId: string;
   isHuman: boolean;
   difficulty: Difficulty;
   personality: Personality | 'random';
@@ -32,6 +35,8 @@ export interface GameSettings {
   /** 0..100 — гористость */
   mountains: number;
   players: PlayerSetup[];
+  /** Длина партии: диапазон эпох */
+  gameLength: GameLength;
   fogOfWar: boolean;
   /** 0 — без лимита */
   turnLimit: number;
@@ -42,7 +47,8 @@ export interface GameSettings {
 export interface Player {
   id: PlayerId;
   name: string;
-  kingdomId: string;
+  civId: string;
+  leaderId: string;
   isHuman: boolean;
   difficulty: Difficulty;
   personality: Personality;
@@ -67,7 +73,8 @@ export interface GameState {
   nextId: number;
 }
 
-export const STATE_VERSION = 1;
+/** 2 — державы и правители вместо королевств (миграция в core/migrate.ts) */
+export const STATE_VERSION = 2;
 
 /** Статичная карта (после генерации не меняется). Плоские массивы, индекс = y * width + x. */
 export interface MapData {

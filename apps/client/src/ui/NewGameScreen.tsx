@@ -9,6 +9,9 @@ import {
   WORLD_TYPES,
   defaultSettings,
   isHeavyGame,
+  loc,
+  migrateSettings,
+  picksFor,
   suggestedMaxPlayers,
   validateSettings,
   type Difficulty,
@@ -19,7 +22,7 @@ import {
   type PlayerSetup,
   type WorldType,
 } from '@ck/shared';
-import { t } from '../i18n';
+import { lang, t } from '../i18n';
 import { screen } from './App';
 import { busy, newGame } from '../game/store';
 
@@ -55,7 +58,8 @@ function randomSeed(): string {
 function makeBot(i: number, difficulty: Difficulty = 'knight'): PlayerSetup {
   return {
     name: `${t('setup.botName')} ${i}`,
-    kingdomId: 'random',
+    civId: 'random',
+    leaderId: 'random',
     isHuman: false,
     difficulty,
     personality: 'random',
@@ -68,7 +72,7 @@ function initialSettings(): GameSettings {
   const raw = localStorage.getItem(SAVED_KEY);
   if (raw) {
     try {
-      const s = JSON.parse(raw) as GameSettings;
+      const s = migrateSettings(JSON.parse(raw));
       if (validateSettings(s).length === 0) return { ...s, seed: randomSeed() };
     } catch {
       localStorage.removeItem(SAVED_KEY);
@@ -78,7 +82,8 @@ function initialSettings(): GameSettings {
   s.players = [
     {
       name: t('setup.defaultName'),
-      kingdomId: 'random',
+      civId: 'random',
+      leaderId: 'random',
       isHuman: true,
       difficulty: 'knight',
       personality: 'random',
@@ -292,11 +297,21 @@ export function NewGameScreen() {
                 <div class="bot-row" key={i}>
                   <span class="bot-name">{b.name}</span>
                   <select
-                    value={b.kingdomId}
-                    title={t('setup.kingdom')}
-                    onChange={(e) => setBot(i, { kingdomId: (e.target as HTMLSelectElement).value })}
+                    value={b.civId === 'random' ? 'random' : `${b.civId}:${b.leaderId}`}
+                    title={t('setup.civ')}
+                    onChange={(e) => {
+                      const [civId = 'random', leaderId = 'random'] = (
+                        e.target as HTMLSelectElement
+                      ).value.split(':');
+                      setBot(i, { civId, leaderId });
+                    }}
                   >
-                    <option value="random">{t('kingdom.random')}</option>
+                    <option value="random">{t('civ.random')}</option>
+                    {picksFor(s.gameLength).map(({ civ, leader }) => (
+                      <option key={leader.id} value={`${civ.id}:${leader.id}`}>
+                        {loc(civ.name, lang.value)} — {loc(leader.name, lang.value)}
+                      </option>
+                    ))}
                   </select>
                   <select
                     value={b.personality}

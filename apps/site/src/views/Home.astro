@@ -4,7 +4,7 @@ import Arms from '../components/Arms.astro';
 import Banners from '../components/Banners.astro';
 import Ornament from '../components/Ornament.astro';
 import Screenshots from '../components/Screenshots.astro';
-import { KINGDOMS } from '@ck/shared';
+import { CIVS, ERA_ROMAN, loc } from '@ck/shared';
 import { FEATURES } from '../data/features';
 import { localeHref, useT, type Locale } from '../i18n';
 import { loadReleases } from '../lib/load-releases';
@@ -108,27 +108,26 @@ const jsonLd = {
       </div>
       <ul class="kingdoms" role="list">
         {
-          KINGDOMS.map((k) => (
+          CIVS.map((c) => (
             <li class="kingdom parchment reveal">
               <div class="kingdom-head">
-                <Arms arms={k.arms} uid={`k-${k.id}`} size="lg" title={t(`kingdom.${k.id}.name`)} />
+                <Arms arms={c.arms} uid={`k-${c.id}`} size="lg" title={loc(c.name, lang)} />
                 <div>
-                  <h3>{t(`kingdom.${k.id}.name`)}</h3>
-                  <p class="motto">{t(`kingdom.${k.id}.motto`)}</p>
-                  {k.beginnerFriendly && <span class="badge badge-ready">{t('kingdom.beginner')}</span>}
+                  <h3>{loc(c.name, lang)}</h3>
+                  <p class="motto">{c.leaders.map((l) => `${loc(l.name, lang)} · ${t('kingdoms.peak')} ${ERA_ROMAN[l.peak[0]]}${l.peak[1] !== l.peak[0] ? '–' + ERA_ROMAN[l.peak[1]] : ''}`).join('; ')}</p>
+                  {c.leaders.some((l) => l.difficulty === 1) && <span class="badge badge-ready">{t('kingdom.beginner')}</span>}
                 </div>
               </div>
               <dl class="kingdom-traits">
                 <dt>{t('kingdoms.bonuses')}</dt>
-                <dd>{t(`kingdom.${k.id}.bonus1`)}</dd>
-                <dd>{t(`kingdom.${k.id}.bonus2`)}</dd>
+                {c.bonuses.map((b) => <dd><b>{loc(b.name, lang)}</b>: {loc(b.text, lang)}</dd>)}
                 <dt>{t('kingdoms.penalty')}</dt>
-                <dd>{t(`kingdom.${k.id}.penalty`)}</dd>
+                <dd><b>{loc(c.penalty.name, lang)}</b>: {loc(c.penalty.text, lang)}</dd>
                 <dt>{t('kingdoms.unique')}</dt>
-                <dd>{t(`kingdom.${k.id}.unit`)}</dd>
-                <dd>{t(`kingdom.${k.id}.building`)}</dd>
+                <dd><b>{loc(c.uniqueUnit.name, lang)}</b>: {loc(c.uniqueUnit.text, lang)}</dd>
+                <dd><b>{loc(c.uniqueBuilding.name, lang)}</b>: {loc(c.uniqueBuilding.text, lang)}</dd>
                 <dt>{t('kingdoms.edict')}</dt>
-                <dd>{t(`kingdom.${k.id}.edict`)}</dd>
+                {c.leaders.map((l) => <dd><b>{loc(l.edict.name, lang)}</b>: {loc(l.edict.text, lang)}</dd>)}
               </dl>
             </li>
           ))

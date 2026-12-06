@@ -1,0 +1,125 @@
+{
+  "$schema": "./civ.schema.json",
+  "id": "rus",
+  "name": { "ru": "Русь", "en": "Rus'" },
+  "color": "#8e1b1b",
+  "arms": {
+    "field": "gules",
+    "second": "argent",
+    "division": "plain",
+    "charge": "axe",
+    "chargeTincture": "argent"
+  },
+  "history": {
+    "ru": "Древнерусское государство с центром в Киеве сложилось в IX веке на пути «из варяг в греки». Его земли лежали среди лесов и рек, а зимы были долгими.",
+    "en": "The state of Kievan Rus' took shape in the 9th century on the route 'from the Varangians to the Greeks'. Its lands lay among forests and rivers, with long winters."
+  },
+  "bonuses": [
+    {
+      "id": "landAndWinter",
+      "name": { "ru": "Земли и зима", "en": "Land and Winter" },
+      "text": {
+        "ru": "Леса и зима не замедляют, тундра кормит.",
+        "en": "Forests and winter do not slow you; tundra yields food."
+      },
+      "effects": [{ "k": "rule", "id": "forestAndWinter" }]
+    },
+    {
+      "id": "levy",
+      "name": { "ru": "Земское ополчение", "en": "Land Levy" },
+      "text": { "ru": "Пехота на 25% дешевле.", "en": "Infantry costs 25% less." },
+      "effects": [{ "k": "cost", "what": "infantry", "pct": -25 }]
+    }
+  ],
+  "penalty": {
+    "id": "weakTrade",
+    "name": { "ru": "Слабая торговля", "en": "Weak Trade" },
+    "text": { "ru": "−25% дохода от торговли.", "en": "−25% trade income." },
+    "effects": [{ "k": "trade", "pct": -25 }]
+  },
+  "uniqueUnit": {
+    "id": "druzhinnik",
+    "name": { "ru": "Дружинник", "en": "Druzhinnik" },
+    "text": {
+      "ru": "Княжеский воин: крепче латника, но дороже.",
+      "en": "A prince's retainer: sturdier than a Man-at-Arms, but more expensive."
+    },
+    "replaces": "manAtArms",
+    "stats": {
+      "attack": 15,
+      "defense": 15,
+      "hp": 100,
+      "moves": 2,
+      "range": 0,
+      "vision": 2,
+      "cost": 85,
+      "upkeep": 1
+    },
+    "abilities": []
+  },
+  "uniqueBuilding": {
+    "id": "ostrog",
+    "name": { "ru": "Острог", "en": "Ostrog" },
+    "text": {
+      "ru": "Деревянная крепость, строится вдвое быстрее.",
+      "en": "A timber fort that is built twice as fast."
+    },
+    "replaces": "palisade",
+    "cost": 40,
+    "effects": [
+      { "k": "defense", "n": 3 },
+      { "k": "rule", "id": "quickBuild" }
+    ]
+  },
+  "leaders": [
+    {
+      "id": "yaroslavTheWise",
+      "name": { "ru": "Ярослав Мудрый", "en": "Yaroslav the Wise" },
+      "years": {
+        "ru": "ок. 978–1054, князь киевский с 1019",
+        "en": "c. 978–1054, Grand Prince of Kiev from 1019"
+      },
+      "title": { "ru": "Великий князь киевский", "en": "Grand Prince of Kiev" },
+      "archetypes": ["builder", "diplomat"],
+      "peak": [3, 3],
+      "difficulty": 1,
+      "history": {
+        "ru": "При нём составлена «Русская правда», построен Софийский собор в Киеве и открыты книжные мастерские. Его дочери стали королевами Франции, Венгрии и Норвегии.",
+        "en": "Under him the Russkaya Pravda law code was compiled, St Sophia's Cathedral in Kiev was built and book workshops opened. His daughters became queens of France, Hungary and Norway."
+      },
+      "bonus": {
+        "id": "russkayaPravda",
+        "name": { "ru": "Русская правда", "en": "Russkaya Pravda" },
+        "text": {
+          "ru": "Стабильность городов +1, +10% культуры. В эпохи I–II +10% еды.",
+          "en": "+1 city stability, +10% culture. +10% food in eras I–II."
+        },
+        "effects": [
+          { "k": "stability", "add": 1 },
+          { "k": "yield", "res": "culture", "pct": 10 },
+          { "k": "yield", "res": "food", "pct": 10, "eras": [1, 2] }
+        ]
+      },
+      "edict": {
+        "id": "dynasticMarriage",
+        "name": { "ru": "Династический брак", "en": "Dynastic Marriage" },
+        "text": {
+          "ru": "Отношения со всеми соседями улучшаются; на 5 ходов +30% влияния.",
+          "en": "Relations with all neighbours improve; +30% influence for 5 turns."
+        },
+        "cooldown": 10,
+        "duration": 5,
+        "effects": [{ "k": "yield", "res": "influence", "pct": 30 }],
+        "instant": ["instantRelations"]
+      },
+      "goodAgainst": {
+        "ru": "Зимних походов и лесной войны: Русь там как дома.",
+        "en": "Winter campaigns and forest warfare: Rus' is at home there."
+      },
+      "weakAgainst": {
+        "ru": "Держав-торговцев и морских: торговля приносит мало.",
+        "en": "Merchant and seafaring empires: trade brings little."
+      }
+    }
+  ]
+}

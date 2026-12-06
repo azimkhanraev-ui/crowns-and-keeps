@@ -16,14 +16,18 @@ describe('i18n', () => {
   });
 });
 
-describe('королевства', () => {
-  it('у каждого королевства есть все тексты на обоих языках', async () => {
-    const { KINGDOMS, KINGDOM_TEXT_FIELDS } = await import('../src');
-    expect(KINGDOMS.length).toBeGreaterThanOrEqual(8);
-    for (const k of KINGDOMS)
-      for (const f of KINGDOM_TEXT_FIELDS) {
-        expect(DICTS.ru[`kingdom.${k.id}.${f}`]).toBeTruthy();
-        expect(DICTS.en[`kingdom.${k.id}.${f}`]).toBeTruthy();
+describe('державы', () => {
+  it('у каждой державы и правителя есть тексты на обоих языках', async () => {
+    const { CIVS } = await import('../src');
+    const texts = (o: unknown): void => {
+      if (o && typeof o === 'object') {
+        if ('ru' in o && 'en' in o) {
+          expect((o as { ru: string }).ru.trim()).not.toBe('');
+          expect((o as { en: string }).en.trim()).not.toBe('');
+        } else for (const v of Object.values(o)) texts(v);
       }
+    };
+    expect(CIVS.length).toBeGreaterThanOrEqual(9);
+    for (const c of CIVS) texts(c);
   });
 });

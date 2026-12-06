@@ -38,7 +38,8 @@ describe('генерация карты', () => {
       it(`${id} / ${worldType}: корректна`, () => {
         const players = Array.from({ length: Math.min(size.recommendedPlayers, 13) }, (_, i) => ({
           name: `P${i}`,
-          kingdomId: 'random',
+          civId: 'random',
+          leaderId: 'random',
           isHuman: i === 0,
           difficulty: 'knight' as const,
           personality: 'random' as const,

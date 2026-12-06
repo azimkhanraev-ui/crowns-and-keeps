@@ -1,0 +1,122 @@
+{
+  "$schema": "./civ.schema.json",
+  "id": "caliphate",
+  "name": { "ru": "Халифат", "en": "Caliphate" },
+  "color": "#2e6b30",
+  "arms": {
+    "field": "vert",
+    "second": "argent",
+    "division": "plain",
+    "charge": "book",
+    "chargeTincture": "argent"
+  },
+  "history": {
+    "ru": "Аббасидский халифат со столицей в Багдаде, основанном в 762 году, стал центром торговли и наук. Здесь переводили и изучали труды греческих, персидских и индийских учёных.",
+    "en": "The Abbasid Caliphate, with its capital at Baghdad founded in 762, became a centre of trade and learning. Greek, Persian and Indian works were translated and studied there."
+  },
+  "bonuses": [
+    {
+      "id": "goldenAgeOfScience",
+      "name": { "ru": "Золотой век наук", "en": "Golden Age of Learning" },
+      "text": { "ru": "+10% науки.", "en": "+10% science." },
+      "effects": [{ "k": "yield", "res": "science", "pct": 10 }]
+    },
+    {
+      "id": "caravanRoutes",
+      "name": { "ru": "Караванные пути", "en": "Caravan Routes" },
+      "text": {
+        "ru": "+15% дохода от торговли. Пустыня не даёт штрафов, оазисы приносят больше.",
+        "en": "+15% trade income. Deserts carry no penalty and oases yield more."
+      },
+      "effects": [
+        { "k": "trade", "pct": 15 },
+        { "k": "rule", "id": "desertNative" }
+      ]
+    }
+  ],
+  "penalty": {
+    "id": "littleTimber",
+    "name": { "ru": "Мало дерева", "en": "Little Timber" },
+    "text": { "ru": "−30% дерева.", "en": "−30% wood." },
+    "effects": [{ "k": "yield", "res": "wood", "pct": -30 }]
+  },
+  "uniqueUnit": {
+    "id": "mamluk",
+    "name": { "ru": "Мамлюк", "en": "Mamluk" },
+    "text": {
+      "ru": "Элитный конный воин: сильнее тяжёлого всадника, но дороже.",
+      "en": "An elite horseman: stronger than a Heavy Horseman, but more expensive."
+    },
+    "replaces": "heavyHorseman",
+    "stats": {
+      "attack": 19,
+      "defense": 12,
+      "hp": 100,
+      "moves": 3,
+      "range": 0,
+      "vision": 2,
+      "cost": 95,
+      "upkeep": 2
+    },
+    "abilities": []
+  },
+  "uniqueBuilding": {
+    "id": "houseOfWisdom",
+    "name": { "ru": "Дом мудрости", "en": "House of Wisdom" },
+    "text": { "ru": "Библиотека и переводческая школа.", "en": "A library and a school of translators." },
+    "replaces": "library",
+    "cost": 70,
+    "effects": [
+      { "k": "flat", "res": "science", "n": 2 },
+      { "k": "cityPct", "res": "science", "pct": 10 }
+    ]
+  },
+  "leaders": [
+    {
+      "id": "harunAlRashid",
+      "name": { "ru": "Харун ар-Рашид", "en": "Harun al-Rashid" },
+      "years": { "ru": "763/766–809, халиф с 786", "en": "763/766–809, caliph from 786" },
+      "title": { "ru": "Халиф", "en": "Caliph" },
+      "archetypes": ["scholar", "merchant"],
+      "peak": [3, 4],
+      "difficulty": 1,
+      "history": {
+        "ru": "Его правление считают вершиной расцвета Багдада: при дворе собирались поэты, учёные и купцы. Обменивался посольствами с Карлом Великим.",
+        "en": "His reign is seen as the height of Baghdad's splendour: poets, scholars and merchants gathered at his court. He exchanged embassies with Charlemagne."
+      },
+      "bonus": {
+        "id": "baghdadCourt",
+        "name": { "ru": "Багдадский двор", "en": "Court of Baghdad" },
+        "text": {
+          "ru": "+10% культуры и влияния. В эпохи I–II поселенцы на 25% дешевле.",
+          "en": "+10% culture and influence. Settlers are 25% cheaper in eras I–II."
+        },
+        "effects": [
+          { "k": "yield", "res": "culture", "pct": 10 },
+          { "k": "yield", "res": "influence", "pct": 10 },
+          { "k": "cost", "what": "settlers", "pct": -25, "eras": [1, 2] }
+        ]
+      },
+      "edict": {
+        "id": "translateAncientBooks",
+        "name": { "ru": "Перевод древних книг", "en": "Translation of Ancient Books" },
+        "text": {
+          "ru": "Мгновенное озарение в текущей технологии.",
+          "en": "An instant breakthrough in the current technology."
+        },
+        "cooldown": 8,
+        "duration": 0,
+        "effects": [],
+        "instant": ["instantEureka"]
+      },
+      "goodAgainst": {
+        "ru": "Медленных держав: технологии и торговля обгоняют их.",
+        "en": "Slow empires: technology and trade outpace them."
+      },
+      "weakAgainst": {
+        "ru": "Ранней агрессии и морской блокады: мало дерева на флот и укрепления.",
+        "en": "Early aggression and naval blockade: little timber for ships and forts."
+      }
+    }
+  ]
+}

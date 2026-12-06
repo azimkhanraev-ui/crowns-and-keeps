@@ -59,9 +59,9 @@ export const en: Record<string, string> = {
   'feature.science.title': 'Science',
   'feature.science.text':
     'Four branches and four eras — from the Dark Ages to the Late Middle Ages. Eurekas for deeds, trading and stealing knowledge.',
-  'feature.kingdoms.title': 'Eight kingdoms',
+  'feature.kingdoms.title': 'Civilizations and leaders',
   'feature.kingdoms.text':
-    'Each has its own strengths and a weakness, a unique warrior and building, a royal edict and its own events.',
+    'Rome and Caesar, the Mongols and Genghis Khan, France and Napoleon: each pair has its strengths, a weakness, a unique unit, building and edict, all on an equal point budget.',
   'feature.bots.title': 'Bot rivals',
   'feature.bots.text':
     'Conqueror, Builder, Merchant, Scholar, Diplomat and Zealot. They play by your rules — no peeking through the fog.',
@@ -72,15 +72,17 @@ export const en: Record<string, string> = {
   'feature.online.text':
     'Simultaneous turns for 2–8 players, joining by room code, reconnection. No server needed: the game of the player who created the room runs it.',
 
-  'kingdoms.title': 'Kingdoms',
+  'kingdoms.title': 'Civilizations and leaders',
   'kingdoms.lead':
-    'Pick a realm to your liking. The coats of arms on this page are drawn by the same code as in the game.',
+    'The civilization sets the style, the leader sets the era of its prime. Everyone starts equal, and every pair is costed on one point budget. The coats of arms are drawn by the same code as in the game.',
+  'kingdoms.peak': 'peak',
+  'kingdom.beginner': 'Good for beginners',
   'kingdoms.bonuses': 'Strengths',
   'kingdoms.penalty': 'Weakness',
   'kingdoms.unique': 'Unique',
-  'kingdoms.edict': 'Royal edict',
+  'kingdoms.edict': 'Leader edict',
   'kingdoms.note':
-    'Kingdoms arrive in the game in stage M5; the descriptions below are the plan, not finished mechanics.',
+    'Civilization data is complete and validated; its effects switch on in the game as cities, combat and diplomacy arrive.',
 
   'modes.title': 'Game modes',
   'modes.single.title': 'Single player',
@@ -199,7 +201,8 @@ export const en: Record<string, string> = {
   'guide.note':
     'Buildings, technologies and wonders will appear here as the matching development stages land.',
   'guide.toc': 'Encyclopedia sections',
-  'guide.kingdoms': 'Kingdoms',
+  'guide.kingdoms': 'Civilizations',
+  'guide.col.era': 'Era',
   'guide.units': 'Units',
   'guide.terrain': 'Terrain',
   'guide.resources': 'Resources',
@@ -207,7 +210,7 @@ export const en: Record<string, string> = {
   'guide.features': 'Tile features',
   'guide.uniqueUnit': 'Unique unit',
   'guide.uniqueBuilding': 'Unique building',
-  'guide.edict': 'Royal edict (every {n} turns)',
+  'guide.edict': 'Edict (every {n} turns):',
   'guide.col.unit': 'Unit',
   'guide.col.type': 'Type',
   'guide.col.vision': 'Vision',

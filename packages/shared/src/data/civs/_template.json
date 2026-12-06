@@ -1,0 +1,203 @@
+{
+  "$schema": "./civ.schema.json",
+  "id": "myCiv",
+  "name": {
+    "ru": "Текст на русском",
+    "en": "Text in English"
+  },
+  "color": "#1f4e9c",
+  "arms": {
+    "field": "azure",
+    "second": "or",
+    "division": "plain",
+    "charge": "crown",
+    "chargeTincture": "or"
+  },
+  "history": {
+    "ru": "Текст на русском",
+    "en": "Text in English"
+  },
+  "bonuses": [
+    {
+      "id": "bonusOne",
+      "name": {
+        "ru": "Текст на русском",
+        "en": "Text in English"
+      },
+      "text": {
+        "ru": "Текст на русском",
+        "en": "Text in English"
+      },
+      "effects": [
+        {
+          "k": "rule",
+          "id": "chivalry"
+        },
+        {
+          "k": "combat",
+          "vs": "cavalry",
+          "pct": 10
+        }
+      ]
+    },
+    {
+      "id": "bonusTwo",
+      "name": {
+        "ru": "Текст на русском",
+        "en": "Text in English"
+      },
+      "text": {
+        "ru": "Текст на русском",
+        "en": "Text in English"
+      },
+      "effects": [
+        {
+          "k": "rule",
+          "id": "vassalLevies"
+        }
+      ]
+    }
+  ],
+  "penalty": {
+    "id": "myPenalty",
+    "name": {
+      "ru": "Текст на русском",
+      "en": "Text in English"
+    },
+    "text": {
+      "ru": "Текст на русском",
+      "en": "Text in English"
+    },
+    "effects": [
+      {
+        "k": "upkeep",
+        "what": "units",
+        "pct": 30
+      }
+    ]
+  },
+  "uniqueUnit": {
+    "id": "myUnit",
+    "name": {
+      "ru": "Текст на русском",
+      "en": "Text in English"
+    },
+    "text": {
+      "ru": "Текст на русском",
+      "en": "Text in English"
+    },
+    "replaces": "heavyHorseman",
+    "stats": {
+      "attack": 20,
+      "defense": 12,
+      "hp": 100,
+      "moves": 2,
+      "range": 0,
+      "vision": 2,
+      "cost": 95,
+      "upkeep": 2
+    },
+    "abilities": ["noRetreat"]
+  },
+  "uniqueBuilding": {
+    "id": "myBuilding",
+    "name": {
+      "ru": "Текст на русском",
+      "en": "Text in English"
+    },
+    "text": {
+      "ru": "Текст на русском",
+      "en": "Text in English"
+    },
+    "replaces": "stable",
+    "cost": 70,
+    "effects": [
+      {
+        "k": "xp",
+        "who": "cavalry",
+        "n": 20
+      },
+      {
+        "k": "flat",
+        "res": "influence",
+        "n": 1
+      }
+    ]
+  },
+  "leaders": [
+    {
+      "id": "myLeader",
+      "name": {
+        "ru": "Текст на русском",
+        "en": "Text in English"
+      },
+      "years": {
+        "ru": "годы жизни",
+        "en": "years"
+      },
+      "title": {
+        "ru": "Текст на русском",
+        "en": "Text in English"
+      },
+      "archetypes": ["builder", "conqueror"],
+      "peak": [3, 3],
+      "difficulty": 1,
+      "history": {
+        "ru": "Текст на русском",
+        "en": "Text in English"
+      },
+      "bonus": {
+        "id": "leaderBonus",
+        "name": {
+          "ru": "Текст на русском",
+          "en": "Text in English"
+        },
+        "text": {
+          "ru": "Текст на русском",
+          "en": "Text in English"
+        },
+        "effects": [
+          {
+            "k": "yield",
+            "res": "science",
+            "pct": 10
+          },
+          {
+            "k": "cost",
+            "what": "settlers",
+            "pct": -25,
+            "eras": [1, 2]
+          }
+        ]
+      },
+      "edict": {
+        "id": "myEdict",
+        "name": {
+          "ru": "Текст на русском",
+          "en": "Text in English"
+        },
+        "text": {
+          "ru": "Текст на русском",
+          "en": "Text in English"
+        },
+        "cooldown": 12,
+        "duration": 6,
+        "effects": [
+          {
+            "k": "stability",
+            "add": 2
+          }
+        ],
+        "instant": ["instantMilitia"]
+      },
+      "goodAgainst": {
+        "ru": "Текст на русском",
+        "en": "Text in English"
+      },
+      "weakAgainst": {
+        "ru": "Текст на русском",
+        "en": "Text in English"
+      }
+    }
+  ]
+}

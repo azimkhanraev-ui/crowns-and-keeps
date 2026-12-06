@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Arms from '../components/Arms.astro';
 import { useT, type Locale } from '../i18n';
-import { FEATURES, KINGDOMS, RELIEFS, RESOURCES, TERRAINS, UNITS, YIELD_KEYS, type Yields } from '@ck/shared';
+import { CIVS, ERA_ROMAN, FEATURES, RELIEFS, RESOURCES, TERRAINS, UNITS, YIELD_KEYS, loc, type Yields } from '@ck/shared';
 
 /** Энциклопедия собирается из packages/shared/src/data — числа всегда совпадают с игрой. */
 interface Props {
@@ -52,28 +52,31 @@ const sections = [
         <h2 id="g-kingdoms">{t('guide.kingdoms')}</h2>
         <div class="guide-kingdoms">
           {
-            KINGDOMS.map((k) => (
-              <article class="parchment g-kingdom" id={`kingdom-${k.id}`}>
+            CIVS.map((c) => (
+              <article class="parchment g-kingdom" id={`civ-${c.id}`}>
                 <header>
-                  <Arms arms={k.arms} uid={`g-${k.id}`} size="lg" title={t(`kingdom.${k.id}.name`)} />
+                  <Arms arms={c.arms} uid={`g-${c.id}`} size="lg" title={loc(c.name, lang)} />
                   <div>
-                    <h3>{t(`kingdom.${k.id}.name`)}</h3>
-                    <p class="motto">«{t(`kingdom.${k.id}.motto`)}»</p>
-                    {k.beginnerFriendly && <span class="badge badge-ready">{t('kingdom.beginner')}</span>}
+                    <h3>{loc(c.name, lang)}</h3>
+                    <p class="motto">{loc(c.history, lang)}</p>
                   </div>
                 </header>
                 <dl>
                   <dt>{t('kingdoms.bonuses')}</dt>
-                  <dd>{t(`kingdom.${k.id}.bonus1`)}</dd>
-                  <dd>{t(`kingdom.${k.id}.bonus2`)}</dd>
+                  {c.bonuses.map((b) => <dd><b>{loc(b.name, lang)}</b>: {loc(b.text, lang)}</dd>)}
                   <dt>{t('kingdoms.penalty')}</dt>
-                  <dd>{t(`kingdom.${k.id}.penalty`)}</dd>
+                  <dd><b>{loc(c.penalty.name, lang)}</b>: {loc(c.penalty.text, lang)}</dd>
                   <dt>{t('guide.uniqueUnit')}</dt>
-                  <dd>{t(`kingdom.${k.id}.unit`)}</dd>
+                  <dd><b>{loc(c.uniqueUnit.name, lang)}</b> ({loc(UNITS[c.uniqueUnit.replaces]!.name, lang)}): {loc(c.uniqueUnit.text, lang)}</dd>
                   <dt>{t('guide.uniqueBuilding')}</dt>
-                  <dd>{t(`kingdom.${k.id}.building`)}</dd>
-                  <dt>{t('guide.edict', { n: k.edictCooldown })}</dt>
-                  <dd>{t(`kingdom.${k.id}.edict`)}</dd>
+                  <dd><b>{loc(c.uniqueBuilding.name, lang)}</b>: {loc(c.uniqueBuilding.text, lang)}</dd>
+                  {c.leaders.map((l) => (
+                    <>
+                      <dt>{loc(l.name, lang)} ({loc(l.years, lang)}) · {t('kingdoms.peak')} {ERA_ROMAN[l.peak[0]]}{l.peak[1] !== l.peak[0] ? '–' + ERA_ROMAN[l.peak[1]] : ''}</dt>
+                      <dd><b>{loc(l.bonus.name, lang)}</b>: {loc(l.bonus.text, lang)}</dd>
+                      <dd>{t('guide.edict', { n: l.edict.cooldown })} <b>{loc(l.edict.name, lang)}</b>: {loc(l.edict.text, lang)}</dd>
+                    </>
+                  ))}
                 </dl>
               </article>
             ))
@@ -89,6 +92,7 @@ const sections = [
               <tr>
                 <th scope="col">{t('guide.col.unit')}</th>
                 <th scope="col">{t('guide.col.type')}</th>
+                <th scope="col">{t('guide.col.era')}</th>
                 <th scope="col">{t('unit.strength')}</th>
                 <th scope="col">{t('unit.moves')}</th>
                 <th scope="col">{t('guide.col.vision')}</th>
@@ -99,8 +103,9 @@ const sections = [
               {
                 Object.values(UNITS).map((u) => (
                   <tr>
-                    <th scope="row">{t(`unit.${u.id}`)}</th>
+                    <th scope="row">{loc(u.name, lang)}</th>
                     <td>{t(`guide.cat.${u.category}`)}</td>
+                    <td>{ERA_ROMAN[u.era]}</td>
                     <td>{u.strength || '—'}</td>
                     <td>{u.moves}</td>
                     <td>{u.vision}</td>

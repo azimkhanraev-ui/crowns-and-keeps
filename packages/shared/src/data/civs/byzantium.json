@@ -1,0 +1,121 @@
+{
+  "$schema": "./civ.schema.json",
+  "id": "byzantium",
+  "name": { "ru": "Византия", "en": "Byzantium" },
+  "color": "#5e2a84",
+  "arms": {
+    "field": "purpure",
+    "second": "or",
+    "division": "cross",
+    "charge": "none",
+    "chargeTincture": "or"
+  },
+  "history": {
+    "ru": "Восточная Римская империя со столицей в Константинополе просуществовала больше тысячи лет, до 1453 года. Она сохранила римское право и греческую учёность.",
+    "en": "The Eastern Roman Empire, with its capital at Constantinople, endured for over a thousand years, until 1453. It preserved Roman law and Greek learning."
+  },
+  "bonuses": [
+    {
+      "id": "romanLegacy",
+      "name": { "ru": "Наследие Рима", "en": "Legacy of Rome" },
+      "text": { "ru": "+15% влияния.", "en": "+15% influence." },
+      "effects": [{ "k": "yield", "res": "influence", "pct": 15 }]
+    },
+    {
+      "id": "impregnableCity",
+      "name": { "ru": "Неприступный город", "en": "Impregnable City" },
+      "text": {
+        "ru": "Стены вдвое дешевле. Корабли применяют греческий огонь.",
+        "en": "Walls cost half. Ships use Greek fire."
+      },
+      "effects": [
+        { "k": "cost", "what": "walls", "pct": -50 },
+        { "k": "rule", "id": "greekFire" }
+      ]
+    }
+  ],
+  "penalty": {
+    "id": "costlyMercenaries",
+    "name": { "ru": "Дорогие наёмники", "en": "Costly Mercenaries" },
+    "text": { "ru": "Наёмники на 60% дороже.", "en": "Mercenaries cost 60% more." },
+    "effects": [{ "k": "cost", "what": "mercenaries", "pct": 60 }]
+  },
+  "uniqueUnit": {
+    "id": "cataphract",
+    "name": { "ru": "Катафракт", "en": "Cataphract" },
+    "text": {
+      "ru": "Конный воин в броне с головы до ног. Сильнее тяжёлого всадника, но медленнее и дороже.",
+      "en": "A horseman armoured head to toe. Stronger than a Heavy Horseman, but slower and more expensive."
+    },
+    "replaces": "heavyHorseman",
+    "stats": {
+      "attack": 20,
+      "defense": 14,
+      "hp": 100,
+      "moves": 2,
+      "range": 0,
+      "vision": 2,
+      "cost": 95,
+      "upkeep": 2
+    },
+    "abilities": []
+  },
+  "uniqueBuilding": {
+    "id": "hippodrome",
+    "name": { "ru": "Ипподром", "en": "Hippodrome" },
+    "text": { "ru": "Стабильность и влияние.", "en": "Stability and influence." },
+    "replaces": "amphitheater",
+    "cost": 75,
+    "effects": [
+      { "k": "stability", "n": 2 },
+      { "k": "flat", "res": "influence", "n": 2 }
+    ]
+  },
+  "leaders": [
+    {
+      "id": "justinian",
+      "name": { "ru": "Юстиниан I", "en": "Justinian I" },
+      "years": { "ru": "ок. 482–565, правил с 527", "en": "c. 482–565, reigned from 527" },
+      "title": { "ru": "Император ромеев", "en": "Emperor of the Romans" },
+      "archetypes": ["diplomat", "scholar"],
+      "peak": [3, 3],
+      "difficulty": 2,
+      "history": {
+        "ru": "При нём был составлен свод римского права, построен собор Святой Софии в Константинополе и возвращены Италия и Северная Африка. В 532 году заключил с Персией «Вечный мир».",
+        "en": "Under him Roman law was codified, Hagia Sophia was built in Constantinople and Italy and North Africa were recovered. In 532 he concluded the 'Eternal Peace' with Persia."
+      },
+      "bonus": {
+        "id": "corpusJuris",
+        "name": { "ru": "Свод гражданского права", "en": "Corpus Juris Civilis" },
+        "text": {
+          "ru": "Стабильность городов +1. В эпохи I–II +10% науки.",
+          "en": "+1 city stability. +10% science in eras I–II."
+        },
+        "effects": [
+          { "k": "stability", "add": 1 },
+          { "k": "yield", "res": "science", "pct": 10, "eras": [1, 2] }
+        ]
+      },
+      "edict": {
+        "id": "eternalPeace",
+        "name": { "ru": "Вечный мир", "en": "Eternal Peace" },
+        "text": {
+          "ru": "Отношения со всеми соседями улучшаются; на 5 ходов +30% влияния.",
+          "en": "Relations with all neighbours improve; +30% influence for 5 turns."
+        },
+        "cooldown": 11,
+        "duration": 5,
+        "effects": [{ "k": "yield", "res": "influence", "pct": 30 }],
+        "instant": ["instantRelations"]
+      },
+      "goodAgainst": {
+        "ru": "Осаждающих: дешёвые стены и катафракты для вылазок.",
+        "en": "Besiegers: cheap walls and cataphracts for sorties."
+      },
+      "weakAgainst": {
+        "ru": "Подвижной конницы, которая обходит крепости, и войны на много фронтов.",
+        "en": "Mobile cavalry that bypasses fortresses, and wars on many fronts."
+      }
+    }
+  ]
+}

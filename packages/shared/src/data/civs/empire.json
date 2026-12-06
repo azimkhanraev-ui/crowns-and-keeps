@@ -1,0 +1,124 @@
+{
+  "$schema": "./civ.schema.json",
+  "id": "empire",
+  "name": { "ru": "Священная Римская империя", "en": "Holy Roman Empire" },
+  "color": "#1f1b1a",
+  "arms": {
+    "field": "or",
+    "second": "sable",
+    "division": "quarterly",
+    "charge": "mullet",
+    "chargeTincture": "gules"
+  },
+  "history": {
+    "ru": "Союз германских, итальянских и других земель под властью избираемого императора, существовавший с X века до 1806 года. Сила империи держалась на договорённостях с князьями.",
+    "en": "A union of German, Italian and other lands under an elected emperor, lasting from the 10th century to 1806. Its strength rested on agreements with the princes."
+  },
+  "bonuses": [
+    {
+      "id": "princesLeague",
+      "name": { "ru": "Союз князей", "en": "League of Princes" },
+      "text": { "ru": "Вассалы присылают ополчение.", "en": "Vassals send levies." },
+      "effects": [{ "k": "rule", "id": "vassalLevies" }]
+    },
+    {
+      "id": "imperialEngineers",
+      "name": { "ru": "Имперские инженеры", "en": "Imperial Engineers" },
+      "text": {
+        "ru": "Осадные машины строятся на месте и на 10% сильнее.",
+        "en": "Siege engines are built on site and are 10% stronger."
+      },
+      "effects": [
+        { "k": "rule", "id": "engineers" },
+        { "k": "combat", "vs": "siege", "pct": 10 }
+      ]
+    }
+  ],
+  "penalty": {
+    "id": "fragmentation",
+    "name": { "ru": "Раздробленность", "en": "Fragmentation" },
+    "text": {
+      "ru": "Перенапряжение империи при росте на 40% сильнее.",
+      "en": "Imperial overextension grows 40% faster."
+    },
+    "effects": [{ "k": "overextension", "pct": 40 }]
+  },
+  "uniqueUnit": {
+    "id": "landsknecht",
+    "name": { "ru": "Ландскнехт", "en": "Landsknecht" },
+    "text": {
+      "ru": "Наёмный пикинёр с двуручным мечом: сильнее в атаке, слабее в обороне.",
+      "en": "A hired pikeman with a two-handed sword: stronger in attack, weaker in defence."
+    },
+    "replaces": "pikeman",
+    "stats": {
+      "attack": 21,
+      "defense": 16,
+      "hp": 100,
+      "moves": 2,
+      "range": 0,
+      "vision": 2,
+      "cost": 90,
+      "upkeep": 2
+    },
+    "abilities": ["antiCavalry"]
+  },
+  "uniqueBuilding": {
+    "id": "imperialDiet",
+    "name": { "ru": "Имперский сейм", "en": "Imperial Diet" },
+    "text": { "ru": "Влияние и стабильность.", "en": "Influence and stability." },
+    "replaces": "court",
+    "cost": 110,
+    "effects": [
+      { "k": "flat", "res": "influence", "n": 4 },
+      { "k": "stability", "n": 1 }
+    ]
+  },
+  "leaders": [
+    {
+      "id": "barbarossa",
+      "name": { "ru": "Фридрих I Барбаросса", "en": "Frederick I Barbarossa" },
+      "years": { "ru": "1122–1190, император с 1155", "en": "1122–1190, emperor from 1155" },
+      "title": { "ru": "Император Священной Римской империи", "en": "Holy Roman Emperor" },
+      "archetypes": ["conqueror", "diplomat"],
+      "peak": [4, 4],
+      "difficulty": 2,
+      "history": {
+        "ru": "Стремился укрепить власть императора над князьями и городами Италии; на Ронкальском сейме 1158 года были объявлены права короны. Погиб в Третьем крестовом походе, переправляясь через реку Салеф.",
+        "en": "He sought to strengthen imperial power over the princes and the cities of Italy; the Diet of Roncaglia in 1158 declared the crown's rights. He died on the Third Crusade crossing the river Saleph."
+      },
+      "bonus": {
+        "id": "roncaglia",
+        "name": { "ru": "Ронкальский сейм", "en": "Diet of Roncaglia" },
+        "text": {
+          "ru": "+10% золота. В эпохи I–II +10% производства.",
+          "en": "+10% gold. +10% production in eras I–II."
+        },
+        "effects": [
+          { "k": "yield", "res": "gold", "pct": 10 },
+          { "k": "yield", "res": "production", "pct": 10, "eras": [1, 2] }
+        ]
+      },
+      "edict": {
+        "id": "imperialBan",
+        "name": { "ru": "Имперская опала", "en": "Imperial Ban" },
+        "text": {
+          "ru": "Вассалы платят двойную дань; на 5 ходов стабильность +2.",
+          "en": "Vassals pay double tribute; +2 stability for 5 turns."
+        },
+        "cooldown": 10,
+        "duration": 5,
+        "effects": [{ "k": "stability", "add": 2 }],
+        "instant": ["instantTribute"]
+      },
+      "goodAgainst": {
+        "ru": "Крепостей: инженеры и осадные машины на месте.",
+        "en": "Fortresses: engineers build siege engines on the spot."
+      },
+      "weakAgainst": {
+        "ru": "Быстрого роста и войны на истощение: империя расползается.",
+        "en": "Rapid growth and attrition: the empire frays."
+      }
+    }
+  ]
+}

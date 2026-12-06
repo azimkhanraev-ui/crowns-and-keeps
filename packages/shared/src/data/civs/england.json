@@ -1,0 +1,115 @@
+{
+  "$schema": "./civ.schema.json",
+  "id": "england",
+  "name": { "ru": "Англия", "en": "England" },
+  "color": "#a8201a",
+  "arms": { "field": "gules", "second": "or", "division": "chief", "charge": "bow", "chargeTincture": "or" },
+  "history": {
+    "ru": "Английское королевство сложилось в X веке. Шерсть была главным товаром его средневековой торговли, а длинный лук — оружием, прославившимся в Столетней войне.",
+    "en": "The Kingdom of England took shape in the 10th century. Wool was the mainstay of its medieval trade, and the longbow became famous in the Hundred Years' War."
+  },
+  "bonuses": [
+    {
+      "id": "longbow",
+      "name": { "ru": "Длинный лук", "en": "Longbow" },
+      "text": { "ru": "Стрелки на 10% сильнее.", "en": "Ranged units are 10% stronger." },
+      "effects": [{ "k": "combat", "vs": "ranged", "pct": 10 }]
+    },
+    {
+      "id": "woolTrade",
+      "name": { "ru": "Торговля шерстью", "en": "Wool Trade" },
+      "text": { "ru": "Пастбища дают +1 золота, +10% золота.", "en": "Pastures give +1 gold; +10% gold." },
+      "effects": [
+        { "k": "rule", "id": "wool" },
+        { "k": "yield", "res": "gold", "pct": 10 }
+      ]
+    }
+  ],
+  "penalty": {
+    "id": "weakFootmen",
+    "name": { "ru": "Слабая лёгкая пехота", "en": "Weak Footmen" },
+    "text": { "ru": "Пехота на 15% слабее.", "en": "Infantry is 15% weaker." },
+    "effects": [{ "k": "combat", "vs": "infantry", "pct": -15 }]
+  },
+  "uniqueUnit": {
+    "id": "yeoman",
+    "name": { "ru": "Йомен", "en": "Yeoman" },
+    "text": {
+      "ru": "Лучник с длинным луком: стреляет дальше павезьера, но уязвим вблизи.",
+      "en": "A longbowman who outranges the Pavise Crossbowman but is vulnerable up close."
+    },
+    "replaces": "paviseCrossbowman",
+    "stats": {
+      "attack": 21,
+      "defense": 10,
+      "hp": 100,
+      "moves": 2,
+      "range": 3,
+      "vision": 2,
+      "cost": 95,
+      "upkeep": 2
+    },
+    "abilities": []
+  },
+  "uniqueBuilding": {
+    "id": "archersGuild",
+    "name": { "ru": "Гильдия лучников", "en": "Archers' Guild" },
+    "text": { "ru": "Опытные и дешёвые стрелки.", "en": "Experienced and cheaper archers." },
+    "replaces": "barracks",
+    "cost": 45,
+    "effects": [
+      { "k": "xp", "who": "ranged", "n": 25 },
+      { "k": "train", "who": "ranged", "pct": 20 }
+    ]
+  },
+  "leaders": [
+    {
+      "id": "edward3",
+      "name": { "ru": "Эдуард III", "en": "Edward III" },
+      "years": { "ru": "1312–1377, правил с 1327", "en": "1312–1377, reigned from 1327" },
+      "title": { "ru": "Король Англии", "en": "King of England" },
+      "archetypes": ["conqueror"],
+      "peak": [4, 4],
+      "difficulty": 1,
+      "history": {
+        "ru": "Начал Столетнюю войну и учредил орден Подвязки. В его правление палата общин стала заседать отдельно, а торговля шерстью обогащала казну.",
+        "en": "He began the Hundred Years' War and founded the Order of the Garter. In his reign the Commons began to sit separately and the wool trade filled the treasury."
+      },
+      "bonus": {
+        "id": "orderOfGarter",
+        "name": { "ru": "Орден Подвязки", "en": "Order of the Garter" },
+        "text": {
+          "ru": "+10% влияния. В эпохи I–II +5% еды.",
+          "en": "+10% influence. +5% food in eras I–II."
+        },
+        "effects": [
+          { "k": "yield", "res": "influence", "pct": 10 },
+          { "k": "yield", "res": "food", "pct": 5, "eras": [1, 2] }
+        ]
+      },
+      "edict": {
+        "id": "summonParliament",
+        "name": { "ru": "Созыв парламента", "en": "Summon Parliament" },
+        "text": {
+          "ru": "На 6 ходов стабильность +2 и +20% золота.",
+          "en": "+2 stability and +20% gold for 6 turns."
+        },
+        "cooldown": 14,
+        "duration": 6,
+        "effects": [
+          { "k": "stability", "add": 2 },
+          { "k": "yield", "res": "gold", "pct": 20 }
+        ],
+        "instant": []
+      },
+      "goodAgainst": {
+        "ru": "Рыцарской конницы: йомены выбивают её издалека.",
+        "en": "Knightly cavalry: yeomen shoot it down from afar."
+      },
+      "weakAgainst": {
+        "ru": "Тяжёлой пехоты и осадных машин в ближнем бою.",
+        "en": "Heavy infantry and siege engines at close quarters."
+      }
+    }
+  ]
+}

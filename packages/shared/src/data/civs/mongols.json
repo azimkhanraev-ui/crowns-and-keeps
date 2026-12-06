@@ -1,0 +1,128 @@
+{
+  "$schema": "./civ.schema.json",
+  "id": "mongols",
+  "name": { "ru": "Монголы", "en": "Mongols" },
+  "color": "#d4a017",
+  "arms": {
+    "field": "or",
+    "second": "gules",
+    "division": "plain",
+    "charge": "horse",
+    "chargeTincture": "gules"
+  },
+  "history": {
+    "ru": "Монгольская империя, провозглашённая в 1206 году, стала крупнейшим сплошным государством в истории. Её почтовые станции-ямы связали Китай, Персию и Восточную Европу.",
+    "en": "Proclaimed in 1206, the Mongol Empire became the largest contiguous state in history. Its relay stations, the yam, linked China, Persia and Eastern Europe."
+  },
+  "bonuses": [
+    {
+      "id": "steppeCavalry",
+      "name": { "ru": "Степная конница", "en": "Steppe Cavalry" },
+      "text": {
+        "ru": "Кавалерия ходит на 1 клетку дальше и не теряет ход на смену местности и переправу.",
+        "en": "Cavalry moves 1 tile further and loses no moves to terrain changes or river crossings."
+      },
+      "effects": [
+        { "k": "rule", "id": "steppeMobility" },
+        { "k": "moves", "who": "cavalry", "add": 1 }
+      ]
+    },
+    {
+      "id": "yam",
+      "name": { "ru": "Ям", "en": "Yam" },
+      "text": { "ru": "Обзор +1, +10% дохода от торговли.", "en": "+1 vision, +10% trade income." },
+      "effects": [
+        { "k": "vision", "add": 1 },
+        { "k": "trade", "pct": 10 }
+      ]
+    }
+  ],
+  "penalty": {
+    "id": "nomadRealm",
+    "name": { "ru": "Кочевая держава", "en": "Nomad Realm" },
+    "text": { "ru": "Здания на 25% дороже.", "en": "Buildings cost 25% more." },
+    "effects": [{ "k": "cost", "what": "buildings", "pct": 25 }]
+  },
+  "uniqueUnit": {
+    "id": "khanArcher",
+    "name": { "ru": "Ханский лучник", "en": "Khan's Archer" },
+    "text": {
+      "ru": "Конный стрелок: бьёт издалека и отходит после атаки. Слабее рыцаря в ближнем бою.",
+      "en": "A mounted archer who shoots from range and withdraws after attacking. Weaker than a Knight in melee."
+    },
+    "replaces": "knight",
+    "stats": {
+      "attack": 22,
+      "defense": 12,
+      "hp": 100,
+      "moves": 4,
+      "range": 1,
+      "vision": 2,
+      "cost": 110,
+      "upkeep": 2
+    },
+    "abilities": ["skirmish"]
+  },
+  "uniqueBuilding": {
+    "id": "kurultai",
+    "name": { "ru": "Курултай", "en": "Kurultai" },
+    "text": {
+      "ru": "Собрание знати: влияние и опыт войск.",
+      "en": "Assembly of nobles: influence and troop experience."
+    },
+    "replaces": "court",
+    "cost": 110,
+    "effects": [
+      { "k": "flat", "res": "influence", "n": 3 },
+      { "k": "xp", "who": "all", "n": 8 }
+    ]
+  },
+  "leaders": [
+    {
+      "id": "genghisKhan",
+      "name": { "ru": "Чингисхан", "en": "Genghis Khan" },
+      "years": { "ru": "ок. 1162–1227", "en": "c. 1162–1227" },
+      "title": { "ru": "Великий хан", "en": "Great Khan" },
+      "archetypes": ["conqueror"],
+      "peak": [4, 4],
+      "difficulty": 2,
+      "history": {
+        "ru": "Темучжин объединил монгольские племена и в 1206 году был провозглашён Чингисханом на курултае. Ввёл свод законов Яса и почтовую службу.",
+        "en": "Temüjin united the Mongol tribes and in 1206 was proclaimed Genghis Khan at a kurultai. He introduced the Yassa law code and a relay postal service."
+      },
+      "bonus": {
+        "id": "yassa",
+        "name": { "ru": "Яса", "en": "Yassa" },
+        "text": {
+          "ru": "Стабильность городов +1. В эпохи I–II поселенцы на 25% дешевле, кавалерия на 6% сильнее.",
+          "en": "+1 city stability. In eras I–II settlers are 25% cheaper and cavalry 6% stronger."
+        },
+        "effects": [
+          { "k": "stability", "add": 1 },
+          { "k": "cost", "what": "settlers", "pct": -25, "eras": [1, 2] },
+          { "k": "combat", "vs": "cavalry", "pct": 6, "eras": [1, 2] }
+        ]
+      },
+      "edict": {
+        "id": "greatKurultai",
+        "name": { "ru": "Великий курултай", "en": "Great Kurultai" },
+        "text": {
+          "ru": "Вся кавалерия получает +1 к движению на 5 ходов.",
+          "en": "All cavalry gains +1 movement for 5 turns."
+        },
+        "cooldown": 10,
+        "duration": 5,
+        "effects": [{ "k": "moves", "who": "cavalry", "add": 1 }],
+        "instant": []
+      },
+      "goodAgainst": {
+        "ru": "Разбросанных держав без крепостей: конница везде раньше врага.",
+        "en": "Spread-out empires without fortresses: the horde arrives first."
+      },
+      "weakAgainst": {
+        "ru": "Пикинёров, стен и держав-строителей: здания дороги, осады долги.",
+        "en": "Pikemen, walls and builder empires: buildings are costly and sieges long."
+      }
+    }
+  ]
+}

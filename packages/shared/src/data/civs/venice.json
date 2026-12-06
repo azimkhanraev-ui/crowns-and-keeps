@@ -1,0 +1,130 @@
+{
+  "$schema": "./civ.schema.json",
+  "id": "venice",
+  "name": { "ru": "Венеция", "en": "Venice" },
+  "color": "#00838f",
+  "arms": {
+    "field": "azure",
+    "second": "argent",
+    "division": "fess",
+    "charge": "key",
+    "chargeTincture": "or"
+  },
+  "history": {
+    "ru": "Морская республика на островах лагуны, которой правили выборные дожи. Её купцы и галеры связывали Европу с Византией и Востоком.",
+    "en": "A maritime republic on the islands of a lagoon, ruled by elected doges. Its merchants and galleys linked Europe with Byzantium and the East."
+  },
+  "bonuses": [
+    {
+      "id": "tradeRoutes",
+      "name": { "ru": "Торговые пути", "en": "Trade Routes" },
+      "text": {
+        "ru": "+20% дохода от торговли; пути не прерываются войнами третьих стран.",
+        "en": "+20% trade income; routes are not cut by other nations' wars."
+      },
+      "effects": [
+        { "k": "trade", "pct": 20 },
+        { "k": "rule", "id": "houseOfTrade" }
+      ]
+    },
+    {
+      "id": "lagoon",
+      "name": { "ru": "Лагуна", "en": "The Lagoon" },
+      "text": {
+        "ru": "Прибрежные города на 50% крепче, флот на 10% сильнее.",
+        "en": "Coastal cities are 50% sturdier; the fleet is 10% stronger."
+      },
+      "effects": [
+        { "k": "rule", "id": "lagoon" },
+        { "k": "combat", "vs": "naval", "pct": 10 }
+      ]
+    }
+  ],
+  "penalty": {
+    "id": "littleLand",
+    "name": { "ru": "Мало земли", "en": "Little Land" },
+    "text": { "ru": "−15% еды.", "en": "−15% food." },
+    "effects": [{ "k": "yield", "res": "food", "pct": -15 }]
+  },
+  "uniqueUnit": {
+    "id": "galleass",
+    "name": { "ru": "Большая галера", "en": "Great Galley" },
+    "text": {
+      "ru": "Торговая и боевая галера: крепче каракки и с пушками, но медленнее и дороже.",
+      "en": "A merchant war galley: sturdier than a Carrack and armed with guns, but slower and more expensive."
+    },
+    "replaces": "carrack",
+    "stats": {
+      "attack": 19,
+      "defense": 19,
+      "hp": 100,
+      "moves": 3,
+      "range": 1,
+      "vision": 2,
+      "cost": 105,
+      "upkeep": 2
+    },
+    "abilities": []
+  },
+  "uniqueBuilding": {
+    "id": "arsenal",
+    "name": { "ru": "Арсенал", "en": "Arsenal" },
+    "text": { "ru": "Корабли строятся быстрее.", "en": "Ships are built faster." },
+    "replaces": "harbor",
+    "cost": 80,
+    "effects": [
+      { "k": "flat", "res": "production", "n": 1 },
+      { "k": "train", "who": "naval", "pct": 30 }
+    ]
+  },
+  "leaders": [
+    {
+      "id": "pietroOrseolo",
+      "name": { "ru": "Пьетро II Орсеоло", "en": "Pietro II Orseolo" },
+      "years": { "ru": "961–1009, дож с 991", "en": "961–1009, doge from 991" },
+      "title": { "ru": "Дож Венеции", "en": "Doge of Venice" },
+      "archetypes": ["merchant", "seafarer"],
+      "peak": [3, 4],
+      "difficulty": 2,
+      "history": {
+        "ru": "Получил от Византии торговые привилегии (992) и в 1000 году провёл поход вдоль Далмации, обезопасив Адриатику для венецианских судов.",
+        "en": "He obtained trade privileges from Byzantium (992) and in 1000 led an expedition along Dalmatia, securing the Adriatic for Venetian ships."
+      },
+      "bonus": {
+        "id": "goldenBull",
+        "name": { "ru": "Торговые привилегии", "en": "Trade Privileges" },
+        "text": {
+          "ru": "+10% золота. В эпохи I–II поселенцы на 25% дешевле.",
+          "en": "+10% gold. Settlers are 25% cheaper in eras I–II."
+        },
+        "effects": [
+          { "k": "yield", "res": "gold", "pct": 10 },
+          { "k": "cost", "what": "settlers", "pct": -25, "eras": [1, 2] }
+        ]
+      },
+      "edict": {
+        "id": "marriageOfTheSea",
+        "name": { "ru": "Обручение с морем", "en": "Marriage of the Sea" },
+        "text": {
+          "ru": "На 5 ходов флот на 20% сильнее и +30% влияния.",
+          "en": "For 5 turns the fleet is 20% stronger and influence +30%."
+        },
+        "cooldown": 10,
+        "duration": 5,
+        "effects": [
+          { "k": "combat", "vs": "naval", "pct": 20 },
+          { "k": "yield", "res": "influence", "pct": 30 }
+        ],
+        "instant": []
+      },
+      "goodAgainst": {
+        "ru": "Прибрежных держав и торговцев: Венеция контролирует пути.",
+        "en": "Coastal and merchant empires: Venice controls the routes."
+      },
+      "weakAgainst": {
+        "ru": "Сухопутной армии, отрезающей от моря, и голода.",
+        "en": "Land armies that cut it off from the sea, and famine."
+      }
+    }
+  ]
+}

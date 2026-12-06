@@ -4,7 +4,7 @@ import {
   createGame,
   getPlayerView,
   resolveTurn,
-  STATE_VERSION,
+  migrateState,
   type GameEvent,
   type GameState,
 } from '@ck/shared';
@@ -33,9 +33,12 @@ function handle(req: WorkerRequest): void {
       undoStack = [];
       return ok(req.id, []);
     case 'load': {
-      const loaded = JSON.parse(req.json) as GameState;
-      if (loaded.version !== STATE_VERSION)
+      let loaded: GameState;
+      try {
+        loaded = migrateState(JSON.parse(req.json));
+      } catch {
         return reply({ id: req.id, ok: false, error: 'error.saveVersion' });
+      }
       state = loaded;
       undoStack = [];
       return ok(req.id, []);

@@ -12,6 +12,8 @@ import {
   type VictoryType,
 } from '../data/settings';
 import { START_UNITS } from '../data/units';
+import { GAME_LENGTHS } from '../data/eras';
+import { RANDOM, findCiv, findLeader, resolveChoices } from '../data/civRegistry';
 import { generateMap } from '../map/mapgen';
 import { createUnit, canStopAt } from './units';
 import { updateExplored } from './fog';
@@ -35,10 +37,32 @@ export function defaultSettings(seed = 'crowns'): GameSettings {
     seaLevel: 50,
     forests: 50,
     mountains: 50,
+    gameLength: 'world',
     players: [
-      { name: 'Игрок', kingdomId: 'random', isHuman: true, difficulty: 'knight', personality: 'random' },
-      { name: 'Бот 1', kingdomId: 'random', isHuman: false, difficulty: 'knight', personality: 'random' },
-      { name: 'Бот 2', kingdomId: 'random', isHuman: false, difficulty: 'knight', personality: 'random' },
+      {
+        name: 'Игрок',
+        civId: 'random',
+        leaderId: 'random',
+        isHuman: true,
+        difficulty: 'knight',
+        personality: 'random',
+      },
+      {
+        name: 'Бот 1',
+        civId: 'random',
+        leaderId: 'random',
+        isHuman: false,
+        difficulty: 'knight',
+        personality: 'random',
+      },
+      {
+        name: 'Бот 2',
+        civId: 'random',
+        leaderId: 'random',
+        isHuman: false,
+        difficulty: 'knight',
+        personality: 'random',
+      },
     ],
     fogOfWar: true,
     turnLimit: 0,
@@ -59,6 +83,11 @@ export function validateSettings(s: GameSettings): string[] {
   if (bots > BOT_LIMITS.max) errors.push('error.tooManyBots');
   if (!s.players.some((p) => p.isHuman)) errors.push('error.noHuman');
   if (!inRange(s.turnLimit, 0, 2000)) errors.push('error.turnLimit');
+  if (!(s.gameLength in GAME_LENGTHS)) errors.push('error.gameLength');
+  for (const p of s.players)
+    if (p.civId !== RANDOM && !findCiv(p.civId)) errors.push('error.unknownCiv');
+    else if (p.civId !== RANDOM && p.leaderId !== RANDOM && !findLeader(p.civId, p.leaderId))
+      errors.push('error.unknownCiv');
   return errors;
 }
 
@@ -74,10 +103,12 @@ export function createGame(settings: GameSettings): GameState {
   const rng = createRng(settings.seed);
   const { map, starts } = generateMap(settings, rng);
   const n = map.width * map.height;
+  const choices = resolveChoices(settings.players, settings.seed, settings.gameLength);
   const players: Player[] = settings.players.map((p, i) => ({
     id: i,
     name: p.name,
-    kingdomId: p.kingdomId,
+    civId: choices[i]!.civId,
+    leaderId: choices[i]!.leaderId,
     isHuman: p.isHuman,
     difficulty: p.difficulty,
     personality: p.personality === 'random' ? pick(rng, PERSONALITIES) : p.personality,
