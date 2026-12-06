@@ -7,7 +7,8 @@ import { keepExisting, parseReleases, type ReleasesJson } from './releases';
  * Загрузка releases.json при сборке сайта. Источники по порядку:
  *  1. RELEASES_JSON_PATH — локальный файл (используется релизным workflow и тестами);
  *  2. RELEASES_JSON_URL — произвольный адрес;
- *  3. releases.json из последнего GitHub Release репозитория.
+ *  3. releases.json из GitHub Release: при сборке из тега (релизный workflow) — именно этого тега
+ *     с повторами (сразу после публикации «latest» может ещё указывать на старое), иначе — последнего.
  * Каждая ссылка на файл проверяется запросом HEAD: несуществующие файлы на сайт не попадают.
  * RELEASES_SAMPLE=1 — демонстрационные данные для локальной вёрстки (с баннером, без проверки ссылок).
  */
@@ -20,7 +21,16 @@ export interface LoadedReleases {
 
 let cache: Promise<LoadedReleases> | null = null;
 
-async function fetchJson(url: string): Promise<unknown | null> {
+async function fetchJson(url: string, attempts = 1): Promise<unknown | null> {
+  for (let i = 0; i < attempts; i++) {
+    if (i > 0) await new Promise((r) => setTimeout(r, 5000));
+    const v = await fetchOnce(url);
+    if (v !== null) return v;
+  }
+  return null;
+}
+
+async function fetchOnce(url: string): Promise<unknown | null> {
   try {
     const res = await fetch(url, {
       redirect: 'follow',
@@ -84,7 +94,13 @@ async function load(): Promise<LoadedReleases> {
     raw = await fetchJson(process.env.RELEASES_JSON_URL);
     source = 'url';
   } else if (SITE.repo) {
-    raw = await fetchJson(`https://github.com/${SITE.repo}/releases/latest/download/releases.json`);
+    const tag = process.env.GITHUB_REF_TYPE === 'tag' ? process.env.GITHUB_REF_NAME : undefined;
+    const url = tag
+      ? `https://github.com/${SITE.repo}/releases/download/${tag}/releases.json`
+      : `https://github.com/${SITE.repo}/releases/latest/download/releases.json`;
+    raw = await fetchJson(url, tag ? 6 : 2);
+    if (raw === null)
+      console.warn(`[releases] не удалось получить ${url} — страница скачивания будет без файлов`);
     source = 'github';
   }
   if (raw === null)
