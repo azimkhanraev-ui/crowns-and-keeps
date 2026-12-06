@@ -1,0 +1,312 @@
+---
+import Base from '../layouts/Base.astro';
+import Arms from '../components/Arms.astro';
+import { useT, type Locale } from '../i18n';
+import { FEATURES, KINGDOMS, RELIEFS, RESOURCES, TERRAINS, UNITS, YIELD_KEYS, type Yields } from '@ck/shared';
+
+/** Энциклопедия собирается из packages/shared/src/data — числа всегда совпадают с игрой. */
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const yields = (y: Yields) => {
+  const parts = YIELD_KEYS.filter((k) => y[k]).map((k) => `${y[k]! > 0 ? '+' : ''}${y[k]} ${t(`yield.${k}`).toLowerCase()}`);
+  return parts.length ? parts.join(', ') : '—';
+};
+const pct = (n: number) => (n ? `${n > 0 ? '+' : ''}${n}%` : '—');
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const land = TERRAINS.filter((x) => !x.water);
+const water = TERRAINS.filter((x) => x.water);
+const features = FEATURES.filter((f) => f.id !== 'none');
+const terrainName = (i: number) => t(`terrain.${TERRAINS[i]!.id}`);
+const sections = [
+  ['kingdoms', 'guide.kingdoms'],
+  ['units', 'guide.units'],
+  ['terrain', 'guide.terrain'],
+  ['resources', 'guide.resources'],
+] as const;
+---
+
+<Base lang={lang} route="/guide/" title={t('guide.title')} description={t('guide.lead')}>
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h1>{t('guide.title')}</h1>
+        <p class="lead">{t('guide.lead')}</p>
+        <p class="notice">{t('guide.note')}</p>
+      </div>
+      <nav class="toc" aria-label={t('guide.toc')}>
+        <ul role="list">
+          {
+            sections.map(([id, key]) => (
+              <li>
+                <a href={`#${id}`}>{t(key)}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <section id="kingdoms" class="guide-section" aria-labelledby="g-kingdoms">
+        <h2 id="g-kingdoms">{t('guide.kingdoms')}</h2>
+        <div class="guide-kingdoms">
+          {
+            KINGDOMS.map((k) => (
+              <article class="parchment g-kingdom" id={`kingdom-${k.id}`}>
+                <header>
+                  <Arms arms={k.arms} uid={`g-${k.id}`} size="lg" title={t(`kingdom.${k.id}.name`)} />
+                  <div>
+                    <h3>{t(`kingdom.${k.id}.name`)}</h3>
+                    <p class="motto">«{t(`kingdom.${k.id}.motto`)}»</p>
+                    {k.beginnerFriendly && <span class="badge badge-ready">{t('kingdom.beginner')}</span>}
+                  </div>
+                </header>
+                <dl>
+                  <dt>{t('kingdoms.bonuses')}</dt>
+                  <dd>{t(`kingdom.${k.id}.bonus1`)}</dd>
+                  <dd>{t(`kingdom.${k.id}.bonus2`)}</dd>
+                  <dt>{t('kingdoms.penalty')}</dt>
+                  <dd>{t(`kingdom.${k.id}.penalty`)}</dd>
+                  <dt>{t('guide.uniqueUnit')}</dt>
+                  <dd>{t(`kingdom.${k.id}.unit`)}</dd>
+                  <dt>{t('guide.uniqueBuilding')}</dt>
+                  <dd>{t(`kingdom.${k.id}.building`)}</dd>
+                  <dt>{t('guide.edict', { n: k.edictCooldown })}</dt>
+                  <dd>{t(`kingdom.${k.id}.edict`)}</dd>
+                </dl>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <section id="units" class="guide-section" aria-labelledby="g-units">
+        <h2 id="g-units">{t('guide.units')}</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">{t('guide.col.unit')}</th>
+                <th scope="col">{t('guide.col.type')}</th>
+                <th scope="col">{t('unit.strength')}</th>
+                <th scope="col">{t('unit.moves')}</th>
+                <th scope="col">{t('guide.col.vision')}</th>
+                <th scope="col">{t('unit.hp')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                Object.values(UNITS).map((u) => (
+                  <tr>
+                    <th scope="row">{t(`unit.${u.id}`)}</th>
+                    <td>{t(`guide.cat.${u.category}`)}</td>
+                    <td>{u.strength || '—'}</td>
+                    <td>{u.moves}</td>
+                    <td>{u.vision}</td>
+                    <td>{u.hp}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="terrain" class="guide-section" aria-labelledby="g-terrain">
+        <h2 id="g-terrain">{t('guide.terrain')}</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">{t('guide.col.terrain')}</th>
+                <th scope="col">{t('guide.col.yields')}</th>
+                <th scope="col">{t('guide.col.move')}</th>
+                <th scope="col">{t('guide.col.defense')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                [...land, ...water].map((x) => (
+                  <tr>
+                    <th scope="row">
+                      <span class="swatch" data-color={x.color.toString(16).padStart(6, '0')} aria-hidden="true" />
+                      {t(`terrain.${x.id}`)}
+                      {x.water && <small> · {t('guide.water')}</small>}
+                    </th>
+                    <td>{yields(x.yields)}</td>
+                    <td>{x.moveCost}</td>
+                    <td>{pct(x.defense)}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+        <h3>{t('guide.relief')}</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">{t('guide.col.relief')}</th>
+                <th scope="col">{t('guide.col.yields')}</th>
+                <th scope="col">{t('guide.col.move')}</th>
+                <th scope="col">{t('guide.col.defense')}</th>
+                <th scope="col">{t('guide.col.visionBonus')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                RELIEFS.map((r) => (
+                  <tr>
+                    <th scope="row">{cap(t(`relief.${r.id}`))}</th>
+                    <td>{yields(r.yields)}</td>
+                    <td>{r.passable ? r.moveCost : t('guide.impassable')}</td>
+                    <td>{pct(r.defense)}</td>
+                    <td>{r.visionBonus ? `+${r.visionBonus}` : '—'}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+        <h3>{t('guide.features')}</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">{t('guide.col.feature')}</th>
+                <th scope="col">{t('guide.col.yields')}</th>
+                <th scope="col">{t('guide.col.move')}</th>
+                <th scope="col">{t('guide.col.defense')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                features.map((f) => (
+                  <tr>
+                    <th scope="row">{cap(t(`feature.${f.id}`))}</th>
+                    <td>{yields(f.yields)}</td>
+                    <td>{f.moveCost}</td>
+                    <td>{pct(f.defense)}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+        <p class="dim">{t('guide.river')}</p>
+      </section>
+
+      <section id="resources" class="guide-section" aria-labelledby="g-resources">
+        <h2 id="g-resources">{t('guide.resources')}</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">{t('guide.col.resource')}</th>
+                <th scope="col">{t('guide.col.type')}</th>
+                <th scope="col">{t('guide.col.yields')}</th>
+                <th scope="col">{t('guide.col.where')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                RESOURCES.map((r) => (
+                  <tr>
+                    <th scope="row">{t(`resource.${r.id}`)}</th>
+                    <td>{t(`guide.kind.${r.kind}`)}</td>
+                    <td>{yields(r.yields)}</td>
+                    <td>{r.terrains.map(terrainName).join(', ')}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import '../scripts/swatches';
+</script>
+
+<style>
+  .toc ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2rem;
+  }
+  .guide-section {
+    margin-top: 3rem;
+    scroll-margin-top: 5rem;
+  }
+  .guide-kingdoms {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  }
+  .g-kingdom {
+    padding: 1.25rem;
+  }
+  .g-kingdom header {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+  .g-kingdom h3 {
+    margin: 0;
+  }
+  .motto {
+    margin: 0.2rem 0;
+    font-style: italic;
+  }
+  .g-kingdom dt {
+    font-weight: 700;
+    margin-top: 0.6rem;
+  }
+  .g-kingdom dd {
+    margin: 0.15rem 0 0;
+  }
+  .table-wrap {
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+  }
+  th,
+  td {
+    text-align: left;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  thead th {
+    font-family: var(--font-head);
+    border-bottom-width: 2px;
+  }
+  tbody th {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .swatch {
+    display: inline-block;
+    width: 0.9em;
+    height: 0.9em;
+    margin-right: 0.4em;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    vertical-align: -0.1em;
+  }
+  .dim {
+    color: var(--ink-soft);
+  }
+</style>

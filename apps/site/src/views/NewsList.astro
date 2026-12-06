@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import { localeHref, useT, type Locale } from '../i18n';
+import { formatDate, newsFor, newsSlug } from '../lib/news';
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const posts = await newsFor(lang);
+---
+
+<Base lang={lang} route="/news/" title={t('news.title')} description={t('news.lead')}>
+  <section class="section">
+    <div class="container prose-wrap">
+      <div class="section-head">
+        <h1>{t('news.title')}</h1>
+        <p class="lead">{t('news.lead')}</p>
+      </div>
+      {posts.length === 0 && <p class="notice">{t('news.empty')}</p>}
+      <ul class="news-list" role="list">
+        {
+          posts.map((p) => (
+            <li class="parchment news-item">
+              <article>
+                <h2>
+                  <a href={localeHref(lang, `/news/${newsSlug(p)}/`)}>{p.data.title}</a>
+                </h2>
+                <p class="date">
+                  <time datetime={p.data.date.toISOString().slice(0, 10)}>{formatDate(p.data.date, lang)}</time>
+                </p>
+                <p>{p.data.summary}</p>
+              </article>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .news-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+  .news-item {
+    padding: 1.25rem 1.5rem;
+  }
+  .news-item h2 {
+    margin: 0;
+    font-size: var(--step-1);
+  }
+  .date {
+    color: var(--ink-soft);
+    margin: 0.25rem 0 0.75rem;
+  }
+</style>

@@ -1,0 +1,12 @@
+---
+import NewsPost from '../../../views/NewsPost.astro';
+import { newsFor, newsSlug } from '../../../lib/news';
+
+export async function getStaticPaths() {
+  const posts = await newsFor('en');
+  return posts.map((post) => ({ params: { slug: newsSlug(post) }, props: { post } }));
+}
+const { post } = Astro.props;
+---
+
+<NewsPost lang="en" post={post} />

@@ -628,3 +628,32 @@ ul.grid {
 [hidden] {
   display: none !important;
 }
+
+/* Длинные тексты: новости, журнал изменений */
+.prose-wrap {
+  max-width: 52rem;
+}
+.prose {
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  line-height: 1.65;
+}
+.prose h2 {
+  margin-top: 2rem;
+}
+.prose ul {
+  padding-left: 1.4rem;
+}
+.prose li {
+  margin-bottom: 0.4rem;
+}
+.prose pre,
+pre {
+  overflow-x: auto;
+  padding: 1rem;
+  background: var(--surface-2);
+  border-radius: 4px;
+  line-height: 1.5;
+}
+.center {
+  text-align: center;
+}

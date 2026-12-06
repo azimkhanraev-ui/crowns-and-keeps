@@ -1,0 +1,45 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { useT, type Locale } from '../i18n';
+import { SITE } from '../data/site';
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const entry = await getEntry('changelog', 'changelog');
+if (!entry) throw new Error('CHANGELOG.md не найден');
+const { Content } = await render(entry);
+---
+
+<Base lang={lang} route="/changelog/" title={t('changelog.title')} description={t('changelog.lead')}>
+  <section class="section">
+    <div class="container prose-wrap">
+      <div class="section-head">
+        <h1>{t('changelog.title')}</h1>
+        <p class="lead">{t('changelog.lead')}</p>
+        {lang !== 'ru' && <p class="notice">{t('changelog.ruOnly')}</p>}
+      </div>
+      <article class="prose parchment changelog" lang="ru">
+        <Content />
+      </article>
+      {
+        SITE.repoUrl && (
+          <p class="center">
+            <a href={`${SITE.repoUrl}/blob/main/CHANGELOG.md`}>{t('changelog.source')}</a>
+          </p>
+        )
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Заголовок файла дублирует заголовок страницы */
+  .changelog :global(h1),
+  .changelog :global(h1 + p) {
+    display: none;
+  }
+</style>

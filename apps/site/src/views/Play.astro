@@ -1,0 +1,69 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import Base from '../layouts/Base.astro';
+import { asset, localeHref, useT, type Locale } from '../i18n';
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+// Сборка клиента копируется в /play/app/ интеграцией в astro.config.mjs; без неё ссылки не показываем.
+const available = fs.existsSync(path.resolve(process.cwd(), '../client/dist/index.html'));
+const appHref = asset(`/play/app/?lang=${lang}`);
+---
+
+<Base lang={lang} route="/play/" title={t('page.play.title')} description={t('play.lead')}>
+  <section class="section">
+    <div class="container section-head play">
+      <h1>{t('play.title')}</h1>
+      <p class="lead">{t('play.lead')}</p>
+      {
+        available ? (
+          <>
+            <p class="play-actions" data-play-ok>
+              <a class="btn btn-primary btn-lg" href={appHref}>
+                {t('play.start')}
+              </a>
+            </p>
+            <p class="notice" data-play-fail hidden>
+              {t('play.noWebgl')}{' '}
+              <a href={localeHref(lang, '/download/')}>{t('play.tryDesktop')}</a>
+            </p>
+            <noscript>
+              <p class="notice">{t('play.noJs')}</p>
+            </noscript>
+          </>
+        ) : (
+          <p class="notice">
+            {t('play.unavailable')} <a href={localeHref(lang, '/download/')}>{t('play.tryDesktop')}</a>
+          </p>
+        )
+      }
+      <ul class="play-notes">
+        <li>{t('play.note.saves')}</li>
+        <li>{t('play.note.browsers')}</li>
+        <li>{t('play.note.offline')}</li>
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import '../scripts/play-page';
+</script>
+
+<style>
+  .play-actions {
+    margin: 2rem 0;
+  }
+  .play-notes {
+    text-align: left;
+    max-width: 36rem;
+    margin: 2rem auto 0;
+  }
+  .play-notes li {
+    margin-bottom: 0.5rem;
+  }
+</style>

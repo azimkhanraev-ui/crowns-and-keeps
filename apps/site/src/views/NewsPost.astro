@@ -1,0 +1,38 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { localeHref, useT, type Locale } from '../i18n';
+import { formatDate, newsSlug, type NewsEntry } from '../lib/news';
+
+interface Props {
+  lang: Locale;
+  post: NewsEntry;
+}
+const { lang, post } = Astro.props;
+const t = useT(lang);
+const { Content } = await render(post);
+---
+
+<Base lang={lang} route={`/news/${newsSlug(post)}/`} title={post.data.title} description={post.data.summary}>
+  <section class="section">
+    <div class="container prose-wrap">
+      <p><a href={localeHref(lang, '/news/')}>← {t('news.all')}</a></p>
+      <article class="prose parchment post">
+        <h1>{post.data.title}</h1>
+        <p class="date">
+          <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date, lang)}</time>
+        </p>
+        <Content />
+      </article>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .post h1 {
+    margin-top: 0;
+  }
+  .date {
+    color: var(--ink-soft);
+  }
+</style>

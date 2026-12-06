@@ -1,8 +1,10 @@
 import { signal } from '@preact/signals';
 import { translate, type Lang } from '@ck/shared';
 
+const fromUrl = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('lang') : null;
 const saved = (typeof localStorage !== 'undefined' && localStorage.getItem('ck.lang')) as Lang | null;
-export const lang = signal<Lang>(saved === 'en' ? 'en' : 'ru');
+// Явный ?lang= (ссылка с сайта) важнее сохранённого выбора
+export const lang = signal<Lang>((fromUrl ?? saved) === 'en' ? 'en' : 'ru');
 
 export function setLang(l: Lang): void {
   lang.value = l;

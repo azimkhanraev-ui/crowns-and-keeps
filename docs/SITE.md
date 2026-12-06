@@ -139,4 +139,5 @@ GitHub Actions: release.yml (on push tag v*.*.*)
 - [x] S2
 - [x] S3 — сборка в GitHub Actions (локально на диске C: не хватает места под MSVC и Rust)
 - [x] S4
-- [ ] S5 … S6
+- [x] S5 (скриншоты: `npm run screenshots`)
+- [ ] S6

@@ -1,0 +1,94 @@
+---
+import Base from '../layouts/Base.astro';
+import { localeHref, useT, type Locale } from '../i18n';
+import { SITE } from '../data/site';
+import { checkServers, type ServerDef } from '../lib/servers';
+import list from '../data/servers.json';
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const servers = await checkServers(list as ServerDef[]);
+const checkedAt = new Intl.DateTimeFormat(lang === 'ru' ? 'ru-RU' : 'en-US', {
+  dateStyle: 'long',
+  timeStyle: 'short',
+  timeZone: 'UTC',
+}).format(new Date());
+---
+
+<Base lang={lang} route="/servers/" title={t('servers.title')} description={t('servers.lead')}>
+  <section class="section">
+    <div class="container prose-wrap">
+      <div class="section-head">
+        <h1>{t('servers.title')}</h1>
+        <p class="lead">{t('servers.lead')}</p>
+        <p class="notice">{t('servers.status')}</p>
+      </div>
+      {
+        servers.length === 0 ? (
+          <p class="parchment pad center">{t('servers.none')}</p>
+        ) : (
+          <>
+            <ul class="servers" role="list">
+              {servers.map((s) => (
+                <li class="parchment server">
+                  <h2>{s.name}</h2>
+                  <p>
+                    <code>{s.url}</code>
+                  </p>
+                  <p>
+                    {s.region} · {s.lang.toUpperCase()} ·{' '}
+                    <span class:list={['badge', s.online ? 'badge-ready' : 'badge-soon']}>
+                      {t(s.online ? 'servers.online' : 'servers.offline')}
+                    </span>
+                  </p>
+                </li>
+              ))}
+            </ul>
+            <p class="dim center">{t('servers.checked', { time: `${checkedAt} UTC` })}</p>
+          </>
+        )
+      }
+
+      <section class="prose own">
+        <h2>{t('servers.own.title')}</h2>
+        <p>{t('servers.own.text')}</p>
+        <pre><code>git clone {SITE.repoUrl}.git
+cd crowns-and-keeps
+docker build -f apps/server/Dockerfile -t crowns-server .
+docker run -p 8787:8787 crowns-server</code></pre>
+        <p>{t('servers.own.connect')}</p>
+        <p>
+          <a href={localeHref(lang, '/play/')}>{t('nav.play')}</a> · <a href={localeHref(lang, '/download/')}>{t('nav.download')}</a>
+        </p>
+      </section>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .pad {
+    padding: 1.5rem;
+  }
+  .servers {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  .server {
+    padding: 1rem 1.5rem;
+  }
+  .server h2 {
+    margin: 0;
+    font-size: var(--step-1);
+  }
+  .own {
+    margin-top: 3rem;
+  }
+  .dim {
+    color: var(--ink-soft);
+  }
+</style>

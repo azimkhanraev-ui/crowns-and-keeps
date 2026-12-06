@@ -7,5 +7,12 @@
   Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
   Cross-Origin-Opener-Policy: same-origin
 
+# Браузерная версия игры: свои инлайн-стили и соединения с игровыми серверами
+/play/app/*
+  ! Content-Security-Policy
+  ! X-Frame-Options
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' ws: wss:; worker-src 'self' blob:; frame-ancestors 'self'; base-uri 'self'; form-action 'none'
+  X-Frame-Options: SAMEORIGIN
+
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
