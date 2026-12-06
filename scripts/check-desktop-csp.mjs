@@ -39,10 +39,15 @@ const errs = [];
 p.on('pageerror', (e) => errs.push('pageerror ' + e));
 p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
 await p.goto('http://localhost:4180/?lang=ru');
-await p.getByText(/Одиночная игра/).click();
+await p.getByText(/^Скирмиш$/).click();
 await p.getByRole('button', { name: /^Начать$/ }).click();
-await p.waitForSelector('.topbar', { timeout: 20000 });
-await p.waitForTimeout(1500);
+// Мир (WebGL) и симуляция (Web Worker) поднялись: карта получена, бойцы видны в панели после выделения
+await p.waitForSelector('.hud-bottom', { timeout: 20000 });
+await p.waitForFunction(() => !document.querySelector('.loading-card'), null, { timeout: 60000 });
+await p.waitForTimeout(2000);
+await p.keyboard.press('F5');
+await p.waitForSelector('.king-hud', { timeout: 10000 });
+await p.waitForTimeout(500);
 if (process.argv[2]) await p.screenshot({ path: process.argv[2] });
 await b.close();
 srv.close();
