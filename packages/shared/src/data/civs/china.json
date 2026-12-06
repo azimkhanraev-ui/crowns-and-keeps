@@ -214,7 +214,162 @@
       "weakAgainst": {
         "ru": "Долгих войн: содержание армии и зданий дорого.",
         "en": "Long wars: the army and buildings are costly to keep."
+      },
+      "ai": {
+        "economy": 8,
+        "science": 5,
+        "war": 5,
+        "expansion": 6,
+        "navy": 3,
+        "diplomacy": 4,
+        "edictWhen": "growth",
+        "targets": ["leader"],
+        "uniqueUnitUse": "defense"
+      },
+      "lines": {
+        "greeting": {
+          "ru": "Под одним небом — один закон.",
+          "en": "Under one heaven, one law."
+        },
+        "war": {
+          "ru": "Ваше царство станет частью единого.",
+          "en": "Your kingdom will join the whole."
+        },
+        "peace": {
+          "ru": "Мир, пока стены крепки.",
+          "en": "Peace, while the walls are strong."
+        },
+        "defeat": {
+          "ru": "Единство было недолгим.",
+          "en": "Unity was brief."
+        }
       }
+    }
+  ],
+  "events": [
+    {
+      "id": "canal",
+      "title": {
+        "ru": "Канал",
+        "en": "A Canal"
+      },
+      "text": {
+        "ru": "Чиновники предлагают соединить реки.",
+        "en": "Officials propose linking the rivers."
+      },
+      "eras": [1, 3],
+      "options": [
+        {
+          "text": {
+            "ru": "Строить канал",
+            "en": "Build it"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "production",
+              "pct": 16
+            }
+          ],
+          "turns": 5
+        },
+        {
+          "text": {
+            "ru": "Чинить стены",
+            "en": "Repair the walls"
+          },
+          "effects": [
+            {
+              "k": "combat",
+              "vs": "all",
+              "pct": 16
+            }
+          ],
+          "turns": 5
+        }
+      ]
+    },
+    {
+      "id": "examination",
+      "title": {
+        "ru": "Испытания",
+        "en": "Examinations"
+      },
+      "text": {
+        "ru": "Пора отобрать чиновников по знаниям.",
+        "en": "Time to select officials by learning."
+      },
+      "eras": [2, 4],
+      "options": [
+        {
+          "text": {
+            "ru": "Провести испытания",
+            "en": "Hold the exams"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "science",
+              "pct": 20
+            }
+          ],
+          "turns": 5
+        },
+        {
+          "text": {
+            "ru": "Назначить родню",
+            "en": "Appoint kin"
+          },
+          "effects": [
+            {
+              "k": "stability",
+              "add": 2
+            }
+          ],
+          "turns": 7
+        }
+      ]
+    },
+    {
+      "id": "silkRoad",
+      "title": {
+        "ru": "Шёлковый путь",
+        "en": "Silk Road"
+      },
+      "text": {
+        "ru": "Посол вернулся с запада с конями и вестями.",
+        "en": "An envoy returns from the west with horses and news."
+      },
+      "eras": [2, 3],
+      "options": [
+        {
+          "text": {
+            "ru": "Открыть торговлю",
+            "en": "Open trade"
+          },
+          "effects": [
+            {
+              "k": "trade",
+              "pct": 33
+            }
+          ],
+          "turns": 5
+        },
+        {
+          "text": {
+            "ru": "Купить коней",
+            "en": "Buy horses"
+          },
+          "effects": [
+            {
+              "k": "combat",
+              "vs": "cavalry",
+              "pct": 20
+            }
+          ],
+          "turns": 10
+        }
+      ]
     }
   ]
 }

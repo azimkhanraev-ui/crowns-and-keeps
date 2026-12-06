@@ -1,7 +1,10 @@
 {
   "$schema": "./civ.schema.json",
   "id": "venice",
-  "name": { "ru": "Венеция", "en": "Venice" },
+  "name": {
+    "ru": "Венеция",
+    "en": "Venice"
+  },
   "color": "#00838f",
   "arms": {
     "field": "azure",
@@ -17,38 +20,72 @@
   "bonuses": [
     {
       "id": "tradeRoutes",
-      "name": { "ru": "Торговые пути", "en": "Trade Routes" },
+      "name": {
+        "ru": "Торговые пути",
+        "en": "Trade Routes"
+      },
       "text": {
         "ru": "+20% дохода от торговли; пути не прерываются войнами третьих стран.",
         "en": "+20% trade income; routes are not cut by other nations' wars."
       },
       "effects": [
-        { "k": "trade", "pct": 20 },
-        { "k": "rule", "id": "houseOfTrade" }
+        {
+          "k": "trade",
+          "pct": 20
+        },
+        {
+          "k": "rule",
+          "id": "houseOfTrade"
+        }
       ]
     },
     {
       "id": "lagoon",
-      "name": { "ru": "Лагуна", "en": "The Lagoon" },
+      "name": {
+        "ru": "Лагуна",
+        "en": "The Lagoon"
+      },
       "text": {
         "ru": "Прибрежные города на 50% крепче, флот на 10% сильнее.",
         "en": "Coastal cities are 50% sturdier; the fleet is 10% stronger."
       },
       "effects": [
-        { "k": "rule", "id": "lagoon" },
-        { "k": "combat", "vs": "naval", "pct": 10 }
+        {
+          "k": "rule",
+          "id": "lagoon"
+        },
+        {
+          "k": "combat",
+          "vs": "naval",
+          "pct": 10
+        }
       ]
     }
   ],
   "penalty": {
     "id": "littleLand",
-    "name": { "ru": "Мало земли", "en": "Little Land" },
-    "text": { "ru": "−15% еды.", "en": "−15% food." },
-    "effects": [{ "k": "yield", "res": "food", "pct": -15 }]
+    "name": {
+      "ru": "Мало земли",
+      "en": "Little Land"
+    },
+    "text": {
+      "ru": "−15% еды.",
+      "en": "−15% food."
+    },
+    "effects": [
+      {
+        "k": "yield",
+        "res": "food",
+        "pct": -15
+      }
+    ]
   },
   "uniqueUnit": {
     "id": "galleass",
-    "name": { "ru": "Большая галера", "en": "Great Galley" },
+    "name": {
+      "ru": "Большая галера",
+      "en": "Great Galley"
+    },
     "text": {
       "ru": "Торговая и боевая галера: крепче каракки и с пушками, но медленнее и дороже.",
       "en": "A merchant war galley: sturdier than a Carrack and armed with guns, but slower and more expensive."
@@ -68,21 +105,44 @@
   },
   "uniqueBuilding": {
     "id": "arsenal",
-    "name": { "ru": "Арсенал", "en": "Arsenal" },
-    "text": { "ru": "Корабли строятся быстрее.", "en": "Ships are built faster." },
+    "name": {
+      "ru": "Арсенал",
+      "en": "Arsenal"
+    },
+    "text": {
+      "ru": "Корабли строятся быстрее.",
+      "en": "Ships are built faster."
+    },
     "replaces": "harbor",
     "cost": 80,
     "effects": [
-      { "k": "flat", "res": "production", "n": 1 },
-      { "k": "train", "who": "naval", "pct": 30 }
+      {
+        "k": "flat",
+        "res": "production",
+        "n": 1
+      },
+      {
+        "k": "train",
+        "who": "naval",
+        "pct": 30
+      }
     ]
   },
   "leaders": [
     {
       "id": "pietroOrseolo",
-      "name": { "ru": "Пьетро II Орсеоло", "en": "Pietro II Orseolo" },
-      "years": { "ru": "961–1009, дож с 991", "en": "961–1009, doge from 991" },
-      "title": { "ru": "Дож Венеции", "en": "Doge of Venice" },
+      "name": {
+        "ru": "Пьетро II Орсеоло",
+        "en": "Pietro II Orseolo"
+      },
+      "years": {
+        "ru": "961–1009, дож с 991",
+        "en": "961–1009, doge from 991"
+      },
+      "title": {
+        "ru": "Дож Венеции",
+        "en": "Doge of Venice"
+      },
       "archetypes": ["merchant", "seafarer"],
       "peak": [3, 4],
       "difficulty": 2,
@@ -92,19 +152,34 @@
       },
       "bonus": {
         "id": "goldenBull",
-        "name": { "ru": "Торговые привилегии", "en": "Trade Privileges" },
+        "name": {
+          "ru": "Торговые привилегии",
+          "en": "Trade Privileges"
+        },
         "text": {
           "ru": "+10% золота. В эпохи I–II поселенцы на 25% дешевле.",
           "en": "+10% gold. Settlers are 25% cheaper in eras I–II."
         },
         "effects": [
-          { "k": "yield", "res": "gold", "pct": 10 },
-          { "k": "cost", "what": "settlers", "pct": -25, "eras": [1, 2] }
+          {
+            "k": "yield",
+            "res": "gold",
+            "pct": 10
+          },
+          {
+            "k": "cost",
+            "what": "settlers",
+            "pct": -25,
+            "eras": [1, 2]
+          }
         ]
       },
       "edict": {
         "id": "marriageOfTheSea",
-        "name": { "ru": "Обручение с морем", "en": "Marriage of the Sea" },
+        "name": {
+          "ru": "Обручение с морем",
+          "en": "Marriage of the Sea"
+        },
         "text": {
           "ru": "На 5 ходов флот на 20% сильнее и +30% влияния.",
           "en": "For 5 turns the fleet is 20% stronger and influence +30%."
@@ -112,8 +187,16 @@
         "cooldown": 10,
         "duration": 5,
         "effects": [
-          { "k": "combat", "vs": "naval", "pct": 20 },
-          { "k": "yield", "res": "influence", "pct": 30 }
+          {
+            "k": "combat",
+            "vs": "naval",
+            "pct": 20
+          },
+          {
+            "k": "yield",
+            "res": "influence",
+            "pct": 30
+          }
         ],
         "instant": []
       },
@@ -124,7 +207,161 @@
       "weakAgainst": {
         "ru": "Сухопутной армии, отрезающей от моря, и голода.",
         "en": "Land armies that cut it off from the sea, and famine."
+      },
+      "ai": {
+        "economy": 8,
+        "science": 5,
+        "war": 5,
+        "expansion": 6,
+        "navy": 9,
+        "diplomacy": 6,
+        "edictWhen": "war",
+        "targets": ["coast", "rich"],
+        "uniqueUnitUse": "sea"
+      },
+      "lines": {
+        "greeting": {
+          "ru": "Республика рада торговым друзьям.",
+          "en": "The Republic welcomes trading friends."
+        },
+        "war": {
+          "ru": "Галеры уже в море.",
+          "en": "The galleys are already at sea."
+        },
+        "peace": {
+          "ru": "Подпишем договор — и к делу.",
+          "en": "Let us sign and get to business."
+        },
+        "defeat": {
+          "ru": "Лагуна видела и худшее.",
+          "en": "The lagoon has seen worse."
+        }
       }
+    }
+  ],
+  "events": [
+    {
+      "id": "arsenalRush",
+      "title": {
+        "ru": "Заказ Арсенала",
+        "en": "Arsenal Order"
+      },
+      "text": {
+        "ru": "Мастера Арсенала готовы спустить галеры за день.",
+        "en": "The Arsenal can launch galleys in a day."
+      },
+      "eras": [4, 5],
+      "options": [
+        {
+          "text": {
+            "ru": "Строить флот",
+            "en": "Build the fleet"
+          },
+          "effects": [
+            {
+              "k": "combat",
+              "vs": "naval",
+              "pct": 40
+            }
+          ],
+          "turns": 10
+        },
+        {
+          "text": {
+            "ru": "Торговые галеры",
+            "en": "Merchant galleys"
+          },
+          "effects": [
+            {
+              "k": "trade",
+              "pct": 33
+            }
+          ],
+          "turns": 5
+        }
+      ]
+    },
+    {
+      "id": "marriageSea",
+      "title": {
+        "ru": "Обручение с морем",
+        "en": "Marriage of the Sea"
+      },
+      "text": {
+        "ru": "Дож бросает кольцо в лагуну.",
+        "en": "The Doge casts a ring into the lagoon."
+      },
+      "eras": [3, 5],
+      "options": [
+        {
+          "text": {
+            "ru": "Пышный праздник",
+            "en": "A grand festival"
+          },
+          "effects": [
+            {
+              "k": "stability",
+              "add": 2
+            }
+          ],
+          "turns": 7
+        },
+        {
+          "text": {
+            "ru": "Скромно и выгодно",
+            "en": "Modest and profitable"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "gold",
+              "pct": 27
+            }
+          ],
+          "turns": 5
+        }
+      ]
+    },
+    {
+      "id": "glassMasters",
+      "title": {
+        "ru": "Стеклодувы Мурано",
+        "en": "Glassmakers of Murano"
+      },
+      "text": {
+        "ru": "Секрет стекла хотят выведать соседи.",
+        "en": "Neighbours want the glassmakers’ secret."
+      },
+      "eras": [4, 5],
+      "options": [
+        {
+          "text": {
+            "ru": "Беречь секрет",
+            "en": "Guard the secret"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "gold",
+              "pct": 27
+            }
+          ],
+          "turns": 5
+        },
+        {
+          "text": {
+            "ru": "Обменять на знания",
+            "en": "Trade it for knowledge"
+          },
+          "effects": [
+            {
+              "k": "rule",
+              "id": "instantEureka"
+            }
+          ],
+          "turns": 0
+        }
+      ]
     }
   ]
 }

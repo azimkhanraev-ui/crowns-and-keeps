@@ -209,7 +209,163 @@
       "weakAgainst": {
         "ru": "Затяжной экономической гонки: хозяйство мало.",
         "en": "A long economic race: the economy is small."
+      },
+      "ai": {
+        "economy": 5,
+        "science": 5,
+        "war": 9,
+        "expansion": 7,
+        "navy": 3,
+        "diplomacy": 4,
+        "edictWhen": "war",
+        "targets": ["neighbor", "weakest"],
+        "uniqueUnitUse": "siege"
+      },
+      "lines": {
+        "greeting": {
+          "ru": "Северный ветер приветствует вас.",
+          "en": "The north wind greets you."
+        },
+        "war": {
+          "ru": "Полки, вперёд!",
+          "en": "Regiments, advance!"
+        },
+        "peace": {
+          "ru": "Мир, пока армия отдыхает.",
+          "en": "Peace, while the army rests."
+        },
+        "defeat": {
+          "ru": "Я хотя бы погиб в седле.",
+          "en": "At least I fell in the saddle."
+        }
       }
+    }
+  ],
+  "events": [
+    {
+      "id": "riksdag",
+      "title": {
+        "ru": "Риксдаг",
+        "en": "The Riksdag"
+      },
+      "text": {
+        "ru": "Четыре сословия собрались на риксдаг.",
+        "en": "The four estates meet at the Riksdag."
+      },
+      "eras": [5, 6],
+      "options": [
+        {
+          "text": {
+            "ru": "Утвердить подать",
+            "en": "Approve a levy"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "gold",
+              "pct": 27
+            }
+          ],
+          "turns": 5
+        },
+        {
+          "text": {
+            "ru": "Выслушать крестьян",
+            "en": "Hear the peasants"
+          },
+          "effects": [
+            {
+              "k": "stability",
+              "add": 2
+            }
+          ],
+          "turns": 7
+        }
+      ]
+    },
+    {
+      "id": "copperBoom",
+      "title": {
+        "ru": "Медь Фалуна",
+        "en": "Falun Copper"
+      },
+      "text": {
+        "ru": "Рудник дал небывало много меди.",
+        "en": "The mine yields more copper than ever."
+      },
+      "eras": [5, 6],
+      "options": [
+        {
+          "text": {
+            "ru": "Продать медь",
+            "en": "Sell the copper"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "gold",
+              "pct": 27
+            }
+          ],
+          "turns": 5
+        },
+        {
+          "text": {
+            "ru": "Лить пушки",
+            "en": "Cast guns"
+          },
+          "effects": [
+            {
+              "k": "combat",
+              "vs": "siege",
+              "pct": 40
+            }
+          ],
+          "turns": 10
+        }
+      ]
+    },
+    {
+      "id": "balticWinter",
+      "title": {
+        "ru": "Суровая зима",
+        "en": "Hard Winter"
+      },
+      "text": {
+        "ru": "Лёд сковал Балтику.",
+        "en": "Ice locks the Baltic."
+      },
+      "eras": [5, 6],
+      "options": [
+        {
+          "text": {
+            "ru": "Идти по льду",
+            "en": "March over the ice"
+          },
+          "effects": [
+            {
+              "k": "moves",
+              "who": "land",
+              "add": 1
+            }
+          ],
+          "turns": 4
+        },
+        {
+          "text": {
+            "ru": "Переждать",
+            "en": "Wait it out"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "food",
+              "pct": 20
+            }
+          ],
+          "turns": 5
+        }
+      ]
     }
   ]
 }

@@ -1,4 +1,4 @@
-import type { GameSettings, GameState, MapData, Player, PlayerId, Unit } from '../core/state';
+import type { GameSettings, GameState, MapData, Player, PlayerId, Unit, Modifier } from '../core/state';
 import { encodeBits } from '../core/bitset';
 import { UNKNOWN, NO_RESOURCE } from '../data/terrain';
 import { computeVisible, getExplored } from './fog';
@@ -20,6 +20,10 @@ export interface PlayerView {
   visible: string;
   players: PublicPlayer[];
   units: Unit[];
+  /** Событие державы, ждущее вашего решения */
+  pendingEvent: string | null;
+  /** Ваши временные эффекты */
+  modifiers: Modifier[];
 }
 
 function maskMap(map: MapData, explored: Uint8Array): MapData {
@@ -45,6 +49,8 @@ export function getPlayerView(state: GameState, playerId: PlayerId): PlayerView 
   return {
     me: playerId,
     turn: state.turn,
+    pendingEvent: state.players[playerId]?.pendingEvent ?? null,
+    modifiers: state.players[playerId]?.modifiers ?? [],
     settings,
     map: state.settings.fogOfWar ? maskMap(state.map, explored) : state.map,
     explored: encodeBits(explored),

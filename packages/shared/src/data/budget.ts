@@ -653,3 +653,20 @@ export function buildingEffectScore(e: BuildingEffect): number {
 export const buildingScore = (effects: readonly BuildingEffect[]) =>
   effects.reduce((a, e) => a + buildingEffectScore(e), 0);
 export const BUILDING_TOLERANCE = 0.1;
+
+/**
+ * Ценность варианта события: постоянные эффекты × число ходов + мгновенные правила × 10
+ * (как у указов: мгновенное правило стоит своих очков за 10 ходов перезарядки).
+ */
+export function eventOptionValue(o: { effects: readonly Effect[]; turns: number }): number {
+  let v = 0;
+  for (const e of o.effects) {
+    const r = e.k === 'rule' ? RULES[e.id] : undefined;
+    if (r?.kind === 'instant') v += r.cost * 10;
+    else v += effectRate(e).cost * o.turns;
+  }
+  return Math.round(v * 100) / 100;
+}
+/** Варианты одного события равноценны: max ≤ EVENT_OPTION_SPREAD × min; каждый в пределах EVENT_VALUE */
+export const EVENT_OPTION_SPREAD = 1.35;
+export const EVENT_VALUE: readonly [number, number] = [10, 40];

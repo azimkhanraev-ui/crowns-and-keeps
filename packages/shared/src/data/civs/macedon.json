@@ -199,7 +199,163 @@
       "weakAgainst": {
         "ru": "Затяжных войн и обороны: если правитель погибнет, начнётся смута.",
         "en": "Long wars and stubborn defence: if the ruler falls, turmoil follows."
+      },
+      "ai": {
+        "economy": 5,
+        "science": 5,
+        "war": 9,
+        "expansion": 7,
+        "navy": 3,
+        "diplomacy": 4,
+        "edictWhen": "war",
+        "targets": ["neighbor", "weakest"],
+        "uniqueUnitUse": "raids"
+      },
+      "lines": {
+        "greeting": {
+          "ru": "Мир велик, и я хочу увидеть его весь.",
+          "en": "The world is vast, and I want to see all of it."
+        },
+        "war": {
+          "ru": "Вперёд, к краю земли!",
+          "en": "Onward, to the edge of the earth!"
+        },
+        "peace": {
+          "ru": "Ваш город станет союзником.",
+          "en": "Your city shall be an ally."
+        },
+        "defeat": {
+          "ru": "Слишком рано…",
+          "en": "Too soon…"
+        }
       }
+    }
+  ],
+  "events": [
+    {
+      "id": "aristotle",
+      "title": {
+        "ru": "Учитель царевича",
+        "en": "The Prince's Tutor"
+      },
+      "text": {
+        "ru": "Знаменитый философ готов учить наследника.",
+        "en": "A famous philosopher offers to teach the heir."
+      },
+      "eras": [1, 2],
+      "options": [
+        {
+          "text": {
+            "ru": "Пригласить",
+            "en": "Invite him"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "science",
+              "pct": 20
+            }
+          ],
+          "turns": 5
+        },
+        {
+          "text": {
+            "ru": "Учить войне",
+            "en": "Teach war"
+          },
+          "effects": [
+            {
+              "k": "combat",
+              "vs": "cavalry",
+              "pct": 20
+            }
+          ],
+          "turns": 10
+        }
+      ]
+    },
+    {
+      "id": "newAlexandria",
+      "title": {
+        "ru": "Новый город",
+        "en": "A New City"
+      },
+      "text": {
+        "ru": "Войско стоит у удобной гавани.",
+        "en": "The army camps by a fine harbour."
+      },
+      "eras": [2, 3],
+      "options": [
+        {
+          "text": {
+            "ru": "Основать город",
+            "en": "Found a city"
+          },
+          "effects": [
+            {
+              "k": "cost",
+              "what": "settlers",
+              "pct": -50
+            }
+          ],
+          "turns": 5
+        },
+        {
+          "text": {
+            "ru": "Идти дальше",
+            "en": "March on"
+          },
+          "effects": [
+            {
+              "k": "moves",
+              "who": "land",
+              "add": 1
+            }
+          ],
+          "turns": 4
+        }
+      ]
+    },
+    {
+      "id": "pothos",
+      "title": {
+        "ru": "Тоска по дому",
+        "en": "Longing for Home"
+      },
+      "text": {
+        "ru": "Ветераны просят вернуться домой.",
+        "en": "Veterans ask to go home."
+      },
+      "eras": [2, 3],
+      "options": [
+        {
+          "text": {
+            "ru": "Отпустить с наградой",
+            "en": "Release them with rewards"
+          },
+          "effects": [
+            {
+              "k": "stability",
+              "add": 2
+            }
+          ],
+          "turns": 7
+        },
+        {
+          "text": {
+            "ru": "Убедить остаться",
+            "en": "Persuade them to stay"
+          },
+          "effects": [
+            {
+              "k": "combat",
+              "vs": "all",
+              "pct": 16
+            }
+          ],
+          "turns": 5
+        }
+      ]
     }
   ]
 }

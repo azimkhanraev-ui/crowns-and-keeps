@@ -205,6 +205,35 @@
       "weakAgainst": {
         "ru": "Быстрых морских держав: управление огромной страной дорого.",
         "en": "Fast maritime empires: running a vast land is costly."
+      },
+      "ai": {
+        "economy": 8,
+        "science": 5,
+        "war": 5,
+        "expansion": 6,
+        "navy": 3,
+        "diplomacy": 9,
+        "edictWhen": "crisis",
+        "targets": ["leader"],
+        "uniqueUnitUse": "raids"
+      },
+      "lines": {
+        "greeting": {
+          "ru": "В моём доме спорят все веры.",
+          "en": "In my house all faiths debate."
+        },
+        "war": {
+          "ru": "Мир со всеми не значит слабость.",
+          "en": "Peace with all is not weakness."
+        },
+        "peace": {
+          "ru": "Сядем и поговорим.",
+          "en": "Let us sit and talk."
+        },
+        "defeat": {
+          "ru": "Держава слишком велика для одного.",
+          "en": "The empire is too large for one."
+        }
       }
     },
     {
@@ -296,7 +325,162 @@
       "weakAgainst": {
         "ru": "Флота и дальних колоний: управление дорогое.",
         "en": "Navies and distant colonies: administration is costly."
+      },
+      "ai": {
+        "economy": 5,
+        "science": 5,
+        "war": 9,
+        "expansion": 7,
+        "navy": 3,
+        "diplomacy": 4,
+        "edictWhen": "war",
+        "targets": ["neighbor", "weakest"],
+        "uniqueUnitUse": "raids"
+      },
+      "lines": {
+        "greeting": {
+          "ru": "Я видел многие сады — ваш хорош.",
+          "en": "I have seen many gardens — yours is fine."
+        },
+        "war": {
+          "ru": "Пушки и всадники готовы.",
+          "en": "Guns and riders are ready."
+        },
+        "peace": {
+          "ru": "Запишу этот мир в свою книгу.",
+          "en": "I shall write this peace in my book."
+        },
+        "defeat": {
+          "ru": "Фергана далеко…",
+          "en": "Fergana is far away…"
+        }
       }
+    }
+  ],
+  "events": [
+    {
+      "id": "jharokha",
+      "title": {
+        "ru": "Окно для народа",
+        "en": "The Audience Window"
+      },
+      "text": {
+        "ru": "Народ ждёт, что правитель покажется ему.",
+        "en": "The people expect their ruler to appear."
+      },
+      "eras": [5, 6],
+      "options": [
+        {
+          "text": {
+            "ru": "Принять прошения о пошлинах",
+            "en": "Hear toll petitions"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "gold",
+              "pct": 27
+            }
+          ],
+          "turns": 5
+        },
+        {
+          "text": {
+            "ru": "Показаться народу",
+            "en": "Appear before the people"
+          },
+          "effects": [
+            {
+              "k": "stability",
+              "add": 2
+            }
+          ],
+          "turns": 7
+        }
+      ]
+    },
+    {
+      "id": "gardenTomb",
+      "title": {
+        "ru": "Сад-усыпальница",
+        "en": "Garden Tomb"
+      },
+      "text": {
+        "ru": "Зодчие предлагают великий сад.",
+        "en": "Architects propose a great garden."
+      },
+      "eras": [5, 6],
+      "options": [
+        {
+          "text": {
+            "ru": "Строить",
+            "en": "Build it"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "culture",
+              "pct": 33
+            }
+          ],
+          "turns": 5
+        },
+        {
+          "text": {
+            "ru": "Строить крепость",
+            "en": "Build a fort"
+          },
+          "effects": [
+            {
+              "k": "combat",
+              "vs": "all",
+              "pct": 16
+            }
+          ],
+          "turns": 5
+        }
+      ]
+    },
+    {
+      "id": "translationsPersian",
+      "title": {
+        "ru": "Перевод книг",
+        "en": "Book Translations"
+      },
+      "text": {
+        "ru": "Учёные предлагают перевести книги на персидский.",
+        "en": "Scholars propose translating books into Persian."
+      },
+      "eras": [5, 6],
+      "options": [
+        {
+          "text": {
+            "ru": "Переводить",
+            "en": "Translate"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "science",
+              "pct": 20
+            }
+          ],
+          "turns": 5
+        },
+        {
+          "text": {
+            "ru": "Одарить послов",
+            "en": "Gift the envoys"
+          },
+          "effects": [
+            {
+              "k": "rule",
+              "id": "instantRelations"
+            }
+          ],
+          "turns": 0
+        }
+      ]
     }
   ]
 }

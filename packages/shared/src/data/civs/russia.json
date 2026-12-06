@@ -204,7 +204,163 @@
       "weakAgainst": {
         "ru": "Ранних завоевателей: сила приходит поздно, модернизация дорога.",
         "en": "Early conquerors: strength comes late and modernisation is costly."
+      },
+      "ai": {
+        "economy": 5,
+        "science": 9,
+        "war": 5,
+        "expansion": 6,
+        "navy": 9,
+        "diplomacy": 4,
+        "edictWhen": "growth",
+        "targets": ["coast", "rich"],
+        "uniqueUnitUse": "spearhead"
+      },
+      "lines": {
+        "greeting": {
+          "ru": "Мы учимся у всех — учитесь и у нас.",
+          "en": "We learn from everyone — learn from us too."
+        },
+        "war": {
+          "ru": "Флот и полки готовы.",
+          "en": "The fleet and regiments are ready."
+        },
+        "peace": {
+          "ru": "Окно в мир должно быть открыто.",
+          "en": "The window to the world must stay open."
+        },
+        "defeat": {
+          "ru": "Реформы не окончены…",
+          "en": "The reforms are unfinished…"
+        }
       }
+    }
+  ],
+  "events": [
+    {
+      "id": "kunstkamera",
+      "title": {
+        "ru": "Кунсткамера",
+        "en": "The Kunstkamera"
+      },
+      "text": {
+        "ru": "Царь велит собрать редкости и книги.",
+        "en": "The tsar orders rarities and books to be collected."
+      },
+      "eras": [5, 6],
+      "options": [
+        {
+          "text": {
+            "ru": "Открыть музей",
+            "en": "Open the museum"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "science",
+              "pct": 20
+            }
+          ],
+          "turns": 5
+        },
+        {
+          "text": {
+            "ru": "Строить верфь",
+            "en": "Build a shipyard"
+          },
+          "effects": [
+            {
+              "k": "combat",
+              "vs": "naval",
+              "pct": 40
+            }
+          ],
+          "turns": 10
+        }
+      ]
+    },
+    {
+      "id": "uralWorks",
+      "title": {
+        "ru": "Уральские заводы",
+        "en": "Ural Works"
+      },
+      "text": {
+        "ru": "На Урале нашли руду.",
+        "en": "Ore is found in the Urals."
+      },
+      "eras": [5, 6],
+      "options": [
+        {
+          "text": {
+            "ru": "Строить заводы",
+            "en": "Build works"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "iron",
+              "pct": 40
+            }
+          ],
+          "turns": 5
+        },
+        {
+          "text": {
+            "ru": "Продавать железо",
+            "en": "Sell the iron"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "gold",
+              "pct": 27
+            }
+          ],
+          "turns": 5
+        }
+      ]
+    },
+    {
+      "id": "assemblies",
+      "title": {
+        "ru": "Ассамблеи",
+        "en": "Assemblies"
+      },
+      "text": {
+        "ru": "Царь велит устраивать собрания по-новому.",
+        "en": "The tsar orders new-style gatherings."
+      },
+      "eras": [5, 6],
+      "options": [
+        {
+          "text": {
+            "ru": "Проводить",
+            "en": "Hold them"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "culture",
+              "pct": 33
+            }
+          ],
+          "turns": 5
+        },
+        {
+          "text": {
+            "ru": "Отменить",
+            "en": "Cancel them"
+          },
+          "effects": [
+            {
+              "k": "stability",
+              "add": 2
+            }
+          ],
+          "turns": 7
+        }
+      ]
     }
   ]
 }

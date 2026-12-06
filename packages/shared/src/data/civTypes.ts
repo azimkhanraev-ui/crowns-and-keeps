@@ -148,14 +148,20 @@ export interface Leader {
   goodAgainst: Localized;
   weakAgainst: Localized;
   ai?: LeaderAi;
-  /** Короткие реплики: greeting, war, peace, defeat… */
-  lines?: Record<string, Localized>;
+  /** Короткие реплики правителя */
+  lines?: Record<LineKey, Localized>;
 }
+
+/** Реплики: приветствие, объявление войны, мир, поражение */
+export const LINE_KEYS = ['greeting', 'war', 'peace', 'defeat'] as const;
+export type LineKey = (typeof LINE_KEYS)[number];
 
 export interface CivEvent {
   id: string;
   title: Localized;
   text: Localized;
+  /** В каких эпохах событие может случиться */
+  eras: [Era, Era];
   /** Варианты выбора: эффекты — на N ходов */
   options: { text: Localized; effects: Effect[]; turns: number }[];
 }

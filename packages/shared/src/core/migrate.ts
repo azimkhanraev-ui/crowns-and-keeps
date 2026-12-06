@@ -5,6 +5,7 @@ import { STATE_VERSION, type GameSettings, type GameState, type PlayerSetup } fr
 /**
  * Миграция сохранений и сохранённых настроек между версиями формата.
  * v1 → v2: `kingdomId` прежних королевств → `civId` + `leaderId` (docs/CIVS.md, раздел 5).
+ * v2 → v3: у игроков появились события и временные модификаторы.
  */
 
 type Legacy = { kingdomId?: string; civId?: string; leaderId?: string };
@@ -39,6 +40,20 @@ export function migrateState(raw: unknown): GameState {
   if (typeof st?.version !== 'number' || st.version > STATE_VERSION || st.version < 1)
     throw new SaveVersionError('error.saveVersion');
   if (st.version === STATE_VERSION) return st;
+  const v2 = st.version === 1 ? migrateV1(st) : st;
+  return {
+    ...v2,
+    version: STATE_VERSION,
+    players: v2.players.map((p) => ({
+      ...p,
+      pendingEvent: p.pendingEvent ?? null,
+      lastEventTurn: p.lastEventTurn ?? 0,
+      modifiers: p.modifiers ?? [],
+    })),
+  };
+}
+
+function migrateV1(st: GameState): GameState {
   // v1 → v2
   const settings = migrateSettings(st.settings);
   const players = st.players as (GameState['players'][number] & Legacy)[];
@@ -46,7 +61,7 @@ export function migrateState(raw: unknown): GameState {
   const resolved = resolveChoices(players.map(legacyChoice), settings.seed, settings.gameLength);
   return {
     ...st,
-    version: STATE_VERSION,
+    version: 2,
     settings,
     players: players.map((p, i) => {
       const { kingdomId: _drop, ...rest } = p;

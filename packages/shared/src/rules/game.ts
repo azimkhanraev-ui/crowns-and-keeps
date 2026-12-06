@@ -120,6 +120,9 @@ export function createGame(settings: GameSettings): GameState {
     startTile: starts[i] as number,
     explored: emptyBits(n),
     techs: startingTechs(settings.gameLength),
+    pendingEvent: null,
+    lastEventTurn: 0,
+    modifiers: [],
   }));
   const state: GameState = {
     version: STATE_VERSION,

@@ -208,7 +208,163 @@
       "weakAgainst": {
         "ru": "Сильного флота у соседей: дальние владения дороги и уязвимы.",
         "en": "Strong rival fleets: distant holdings are costly and exposed."
+      },
+      "ai": {
+        "economy": 8,
+        "science": 5,
+        "war": 5,
+        "expansion": 6,
+        "navy": 9,
+        "diplomacy": 6,
+        "edictWhen": "war",
+        "targets": ["coast", "rich"],
+        "uniqueUnitUse": "raids"
+      },
+      "lines": {
+        "greeting": {
+          "ru": "Корона рада вашим послам.",
+          "en": "The Crown welcomes your envoys."
+        },
+        "war": {
+          "ru": "Наши терции выступают.",
+          "en": "Our tercios march."
+        },
+        "peace": {
+          "ru": "Пусть корабли везут товары, а не войска.",
+          "en": "Let ships carry goods, not troops."
+        },
+        "defeat": {
+          "ru": "Корона Кастилии склонилась.",
+          "en": "The crown of Castile has bowed."
+        }
       }
+    }
+  ],
+  "events": [
+    {
+      "id": "universitySalamanca",
+      "title": {
+        "ru": "Школа в Саламанке",
+        "en": "School of Salamanca"
+      },
+      "text": {
+        "ru": "Учёные спорят о праве и деньгах.",
+        "en": "Scholars debate law and money."
+      },
+      "eras": [5, 6],
+      "options": [
+        {
+          "text": {
+            "ru": "Поддержать",
+            "en": "Support them"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "science",
+              "pct": 20
+            }
+          ],
+          "turns": 5
+        },
+        {
+          "text": {
+            "ru": "Строить собор",
+            "en": "Build a cathedral"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "culture",
+              "pct": 33
+            }
+          ],
+          "turns": 5
+        }
+      ]
+    },
+    {
+      "id": "treasureFleet",
+      "title": {
+        "ru": "Серебряный флот",
+        "en": "Silver Fleet"
+      },
+      "text": {
+        "ru": "Из-за моря пришёл флот с серебром.",
+        "en": "A silver fleet arrives from overseas."
+      },
+      "eras": [5, 6],
+      "options": [
+        {
+          "text": {
+            "ru": "Охранять конвой",
+            "en": "Escort the convoy"
+          },
+          "effects": [
+            {
+              "k": "combat",
+              "vs": "naval",
+              "pct": 40
+            }
+          ],
+          "turns": 10
+        },
+        {
+          "text": {
+            "ru": "Раздать долги",
+            "en": "Pay off debts"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "gold",
+              "pct": 27
+            }
+          ],
+          "turns": 5
+        }
+      ]
+    },
+    {
+      "id": "cortes",
+      "title": {
+        "ru": "Кортесы",
+        "en": "The Cortes"
+      },
+      "text": {
+        "ru": "Города просят созвать кортесы.",
+        "en": "The towns ask for the Cortes to be summoned."
+      },
+      "eras": [5, 6],
+      "options": [
+        {
+          "text": {
+            "ru": "Просить налог",
+            "en": "Ask for a tax"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "gold",
+              "pct": 27
+            }
+          ],
+          "turns": 5
+        },
+        {
+          "text": {
+            "ru": "Подтвердить вольности",
+            "en": "Confirm liberties"
+          },
+          "effects": [
+            {
+              "k": "stability",
+              "add": 2
+            }
+          ],
+          "turns": 7
+        }
+      ]
     }
   ]
 }

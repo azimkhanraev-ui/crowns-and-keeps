@@ -212,7 +212,167 @@
       "weakAgainst": {
         "ru": "Затяжной войны на суше: людей мало, наёмники дороги в длинной войне.",
         "en": "Long land wars: manpower is scarce, and mercenaries are costly in long wars."
+      },
+      "ai": {
+        "economy": 8,
+        "science": 5,
+        "war": 5,
+        "expansion": 6,
+        "navy": 9,
+        "diplomacy": 6,
+        "edictWhen": "war",
+        "targets": ["coast", "rich"],
+        "uniqueUnitUse": "raids"
+      },
+      "lines": {
+        "greeting": {
+          "ru": "Море соединяет нас.",
+          "en": "The sea joins us."
+        },
+        "war": {
+          "ru": "Если нет пути — я проложу его.",
+          "en": "If there is no road, I will make one."
+        },
+        "peace": {
+          "ru": "Пусть наши купцы спорят вместо армий.",
+          "en": "Let our merchants argue instead of our armies."
+        },
+        "defeat": {
+          "ru": "Я сделал всё, что мог.",
+          "en": "I did all I could."
+        }
       }
+    }
+  ],
+  "events": [
+    {
+      "id": "tophet",
+      "title": {
+        "ru": "Совет ста четырёх",
+        "en": "Council of 104"
+      },
+      "text": {
+        "ru": "Судьи совета обвиняют полководца в неудаче.",
+        "en": "The council judges blame a general for defeat."
+      },
+      "eras": [1, 3],
+      "options": [
+        {
+          "text": {
+            "ru": "Помиловать",
+            "en": "Pardon him"
+          },
+          "effects": [
+            {
+              "k": "combat",
+              "vs": "all",
+              "pct": 16
+            }
+          ],
+          "turns": 5
+        },
+        {
+          "text": {
+            "ru": "Наказать",
+            "en": "Punish him"
+          },
+          "effects": [
+            {
+              "k": "stability",
+              "add": 2
+            }
+          ],
+          "turns": 7
+        }
+      ]
+    },
+    {
+      "id": "tinRoute",
+      "title": {
+        "ru": "Оловянный путь",
+        "en": "The Tin Route"
+      },
+      "text": {
+        "ru": "Кормчие знают путь к далёким рудникам.",
+        "en": "Pilots know the way to distant mines."
+      },
+      "eras": [1, 3],
+      "options": [
+        {
+          "text": {
+            "ru": "Хранить тайну",
+            "en": "Keep it secret"
+          },
+          "effects": [
+            {
+              "k": "trade",
+              "pct": 33
+            }
+          ],
+          "turns": 5
+        },
+        {
+          "text": {
+            "ru": "Снарядить экспедицию",
+            "en": "Send an expedition"
+          },
+          "effects": [
+            {
+              "k": "moves",
+              "who": "naval",
+              "add": 1
+            },
+            {
+              "k": "cost",
+              "what": "settlers",
+              "pct": -22
+            }
+          ],
+          "turns": 5
+        }
+      ]
+    },
+    {
+      "id": "mercPay",
+      "title": {
+        "ru": "Жалованье наёмникам",
+        "en": "Mercenary Pay"
+      },
+      "text": {
+        "ru": "Наёмники требуют платы.",
+        "en": "The mercenaries demand pay."
+      },
+      "eras": [1, 3],
+      "options": [
+        {
+          "text": {
+            "ru": "Заплатить",
+            "en": "Pay them"
+          },
+          "effects": [
+            {
+              "k": "combat",
+              "vs": "all",
+              "pct": 16
+            }
+          ],
+          "turns": 5
+        },
+        {
+          "text": {
+            "ru": "Распустить часть",
+            "en": "Dismiss some"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "gold",
+              "pct": 27
+            }
+          ],
+          "turns": 5
+        }
+      ]
     }
   ]
 }

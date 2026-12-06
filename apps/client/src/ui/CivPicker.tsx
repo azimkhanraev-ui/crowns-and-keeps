@@ -276,6 +276,7 @@ export function CivPicker({
                 <dt>{t('picker.weakAgainst')}</dt>
                 <dd>{loc(cur.leader.weakAgainst, L)}</dd>
               </dl>
+              {cur.leader.lines && <p class="quote">«{loc(cur.leader.lines.greeting, L)}»</p>}
               <details>
                 <summary>{t('picker.history')}</summary>
                 <p>{loc(cur.civ.history, L)}</p>

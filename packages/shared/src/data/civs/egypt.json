@@ -198,7 +198,162 @@
       "weakAgainst": {
         "ru": "Быстрых завоевателей: расширение медленное, армия скромная.",
         "en": "Fast conquerors: expansion is slow and the army modest."
+      },
+      "ai": {
+        "economy": 8,
+        "science": 5,
+        "war": 5,
+        "expansion": 6,
+        "navy": 3,
+        "diplomacy": 4,
+        "edictWhen": "growth",
+        "targets": ["leader"],
+        "uniqueUnitUse": "raids"
+      },
+      "lines": {
+        "greeting": {
+          "ru": "Нил приветствует вас.",
+          "en": "The Nile greets you."
+        },
+        "war": {
+          "ru": "Колесницы готовы.",
+          "en": "The chariots are ready."
+        },
+        "peace": {
+          "ru": "Запишем мир на камне.",
+          "en": "Let us carve the peace in stone."
+        },
+        "defeat": {
+          "ru": "Мои храмы будут стоять.",
+          "en": "My temples will stand."
+        }
       }
+    }
+  ],
+  "events": [
+    {
+      "id": "floodHigh",
+      "title": {
+        "ru": "Высокий разлив",
+        "en": "High Flood"
+      },
+      "text": {
+        "ru": "Нил разлился сильнее обычного.",
+        "en": "The Nile floods higher than usual."
+      },
+      "eras": [1, 2],
+      "options": [
+        {
+          "text": {
+            "ru": "Запасти зерно",
+            "en": "Store the grain"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "food",
+              "pct": 20
+            }
+          ],
+          "turns": 5
+        },
+        {
+          "text": {
+            "ru": "Отправить зерно на продажу",
+            "en": "Sell the grain"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "gold",
+              "pct": 27
+            }
+          ],
+          "turns": 5
+        }
+      ]
+    },
+    {
+      "id": "scribes",
+      "title": {
+        "ru": "Дом жизни",
+        "en": "House of Life"
+      },
+      "text": {
+        "ru": "Писцы просят расширить храмовую школу.",
+        "en": "Scribes ask to enlarge the temple school."
+      },
+      "eras": [1, 3],
+      "options": [
+        {
+          "text": {
+            "ru": "Расширить",
+            "en": "Enlarge it"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "science",
+              "pct": 20
+            }
+          ],
+          "turns": 5
+        },
+        {
+          "text": {
+            "ru": "Строить храм",
+            "en": "Build a temple"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "culture",
+              "pct": 33
+            }
+          ],
+          "turns": 5
+        }
+      ]
+    },
+    {
+      "id": "punt",
+      "title": {
+        "ru": "Плавание в Пунт",
+        "en": "Voyage to Punt"
+      },
+      "text": {
+        "ru": "Корабли готовы плыть за благовониями.",
+        "en": "Ships are ready to sail for incense."
+      },
+      "eras": [1, 2],
+      "options": [
+        {
+          "text": {
+            "ru": "Отправить",
+            "en": "Send them"
+          },
+          "effects": [
+            {
+              "k": "trade",
+              "pct": 33
+            }
+          ],
+          "turns": 5
+        },
+        {
+          "text": {
+            "ru": "Одарить соседей",
+            "en": "Gift neighbours"
+          },
+          "effects": [
+            {
+              "k": "rule",
+              "id": "instantRelations"
+            }
+          ],
+          "turns": 0
+        }
+      ]
     }
   ]
 }

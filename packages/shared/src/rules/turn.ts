@@ -3,6 +3,7 @@ import type { GameEvent } from './commands';
 import { seasonOf, yearOf } from '../data/calendar';
 import { UNITS } from '../data/units';
 import { updateExplored } from './fog';
+import { expireModifiers, rollCivEvents } from './civEvents';
 
 /** Завершает ход для всех: экономика, рост, события, смена сезона. */
 export function resolveTurn(state: GameState): GameEvent[] {
@@ -13,6 +14,7 @@ export function resolveTurn(state: GameState): GameEvent[] {
     p.endedTurn = false;
     if (p.alive) updateExplored(state, p.id);
   }
+  expireModifiers(state);
   if (seasonOf(state.turn) === 'spring') {
     const year = yearOf(state.turn, state.settings.gameLength);
     events.push(
@@ -21,5 +23,6 @@ export function resolveTurn(state: GameState): GameEvent[] {
         : { key: 'event.newYear', params: { year } },
     );
   }
+  events.push(...rollCivEvents(state));
   return events;
 }

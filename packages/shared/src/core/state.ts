@@ -1,3 +1,4 @@
+import type { Effect } from '../data/civTypes';
 import type { RngState } from './rng';
 import type {
   Difficulty,
@@ -65,6 +66,19 @@ export interface Player {
   explored: string;
   /** Изученные технологии (data/techs) */
   techs: string[];
+  /** Событие державы, ждущее решения игрока (id из данных державы) */
+  pendingEvent: string | null;
+  /** Ход последнего события (события не чаще раза в EVENT_GAP ходов) */
+  lastEventTurn: number;
+  /** Временные эффекты (события, позже — указы) */
+  modifiers: Modifier[];
+}
+
+export interface Modifier {
+  source: string;
+  effects: Effect[];
+  /** Действует, пока номер хода меньше until */
+  until: number;
 }
 
 export interface GameState {
@@ -80,7 +94,8 @@ export interface GameState {
 }
 
 /** 2 — державы и правители вместо королевств (миграция в core/migrate.ts) */
-export const STATE_VERSION = 2;
+/** 3 — события держав и временные модификаторы */
+export const STATE_VERSION = 3;
 
 /** Статичная карта (после генерации не меняется). Плоские массивы, индекс = y * width + x. */
 export interface MapData {

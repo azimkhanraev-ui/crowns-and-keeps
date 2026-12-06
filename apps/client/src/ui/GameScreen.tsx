@@ -1,3 +1,5 @@
+import { CivArms } from './CivPicker';
+import { describeEffects, findCiv, findEvent } from '@ck/shared';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import {
   FEATURES,
@@ -298,7 +300,11 @@ export function GameScreen() {
       {v && me && (
         <>
           <header class="topbar parchment">
-            <Crest seed={`player:${me.id}:${me.name}`} size={30} />
+            {findCiv(me.civId) ? (
+              <CivArms civ={findCiv(me.civId)!} size={30} />
+            ) : (
+              <Crest seed={`player:${me.id}:${me.name}`} size={30} />
+            )}
             <b>{me.name}</b>
             <span class="sep" />
             <span>
@@ -345,6 +351,7 @@ export function GameScreen() {
             </button>
           </header>
           {selUnit && <UnitPanel unit={selUnit} v={v} />}
+          {v.pendingEvent && <EventDialog v={v} />}
           <div class="minimap parchment">
             <canvas ref={miniRef} onPointerDown={onMiniPointer} onPointerMove={onMiniPointer} />
           </div>
@@ -358,6 +365,41 @@ export function GameScreen() {
           {hover.tile >= 0 && <TileTooltip v={v} tile={hover.tile} x={hover.x} y={hover.y} />}
         </>
       )}
+    </div>
+  );
+}
+
+/** Событие державы: выбор одного из равноценных вариантов */
+function EventDialog({ v }: { v: PlayerView }) {
+  const me = v.players[v.me];
+  const civ = me ? findCiv(me.civId) : undefined;
+  const ev = me && v.pendingEvent ? findEvent(me.civId, v.pendingEvent) : undefined;
+  if (!civ || !ev) return null;
+  const L = lang.value;
+  return (
+    <div class="overlay" role="dialog" aria-modal="true">
+      <div class="parchment event-dialog">
+        <h2 class="title">
+          <CivArms civ={civ} size={28} /> {loc(ev.title, L)}
+        </h2>
+        <p>{loc(ev.text, L)}</p>
+        <div class="event-options">
+          {ev.options.map((o, i) => (
+            <button
+              key={i}
+              class="btn secondary"
+              disabled={busy.value}
+              onClick={() => void sendCommand({ type: 'chooseEvent', option: i })}
+            >
+              <b>{loc(o.text, L)}</b>
+              <small>
+                {describeEffects(o.effects, L).replace(/\.$/, '')} —{' '}
+                {o.turns > 0 ? t('civEvent.turns', { n: o.turns }) : t('civEvent.now')}
+              </small>
+            </button>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }

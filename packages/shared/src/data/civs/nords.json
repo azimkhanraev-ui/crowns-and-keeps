@@ -1,7 +1,10 @@
 {
   "$schema": "./civ.schema.json",
   "id": "nords",
-  "name": { "ru": "Норды", "en": "Norse" },
+  "name": {
+    "ru": "Норды",
+    "en": "Norse"
+  },
   "color": "#37474f",
   "arms": {
     "field": "sable",
@@ -17,35 +20,68 @@
   "bonuses": [
     {
       "id": "seaRaids",
-      "name": { "ru": "Морские набеги", "en": "Sea Raids" },
+      "name": {
+        "ru": "Морские набеги",
+        "en": "Sea Raids"
+      },
       "text": {
         "ru": "Корабли ходят на 1 клетку дальше, набеги приносят двойную добычу.",
         "en": "Ships move 1 tile further; raids bring double loot."
       },
       "effects": [
-        { "k": "rule", "id": "raids" },
-        { "k": "moves", "who": "naval", "add": 1 }
+        {
+          "k": "rule",
+          "id": "raids"
+        },
+        {
+          "k": "moves",
+          "who": "naval",
+          "add": 1
+        }
       ]
     },
     {
       "id": "longships",
-      "name": { "ru": "Длинные корабли", "en": "Longships" },
+      "name": {
+        "ru": "Длинные корабли",
+        "en": "Longships"
+      },
       "text": {
         "ru": "Отряды выходят в море без верфи и высаживаются без штрафа.",
         "en": "Units embark without a shipyard and land without penalty."
       },
-      "effects": [{ "k": "rule", "id": "longships" }]
+      "effects": [
+        {
+          "k": "rule",
+          "id": "longships"
+        }
+      ]
     }
   ],
   "penalty": {
     "id": "weakScience",
-    "name": { "ru": "Слабая наука", "en": "Weak Science" },
-    "text": { "ru": "−15% науки.", "en": "−15% science." },
-    "effects": [{ "k": "yield", "res": "science", "pct": -15 }]
+    "name": {
+      "ru": "Слабая наука",
+      "en": "Weak Science"
+    },
+    "text": {
+      "ru": "−15% науки.",
+      "en": "−15% science."
+    },
+    "effects": [
+      {
+        "k": "yield",
+        "res": "science",
+        "pct": -15
+      }
+    ]
   },
   "uniqueUnit": {
     "id": "berserker",
-    "name": { "ru": "Берсерк", "en": "Berserker" },
+    "name": {
+      "ru": "Берсерк",
+      "en": "Berserker"
+    },
     "text": {
       "ru": "Пехотинец, сильный в атаке и высаживающийся с моря без штрафа. Слабее латника в защите и дороже.",
       "en": "An infantryman strong in attack who lands from the sea without penalty. Weaker in defence than a Man-at-Arms and more expensive."
@@ -65,22 +101,49 @@
   },
   "uniqueBuilding": {
     "id": "longhouse",
-    "name": { "ru": "Длинный дом", "en": "Longhouse" },
-    "text": { "ru": "Еда, производство и дешёвые корабли.", "en": "Food, production and cheaper ships." },
+    "name": {
+      "ru": "Длинный дом",
+      "en": "Longhouse"
+    },
+    "text": {
+      "ru": "Еда, производство и дешёвые корабли.",
+      "en": "Food, production and cheaper ships."
+    },
     "replaces": "harbor",
     "cost": 80,
     "effects": [
-      { "k": "flat", "res": "food", "n": 1 },
-      { "k": "flat", "res": "production", "n": 1 },
-      { "k": "train", "who": "naval", "pct": 15 }
+      {
+        "k": "flat",
+        "res": "food",
+        "n": 1
+      },
+      {
+        "k": "flat",
+        "res": "production",
+        "n": 1
+      },
+      {
+        "k": "train",
+        "who": "naval",
+        "pct": 15
+      }
     ]
   },
   "leaders": [
     {
       "id": "haraldHardrada",
-      "name": { "ru": "Харальд Суровый", "en": "Harald Hardrada" },
-      "years": { "ru": "ок. 1015–1066", "en": "c. 1015–1066" },
-      "title": { "ru": "Король Норвегии", "en": "King of Norway" },
+      "name": {
+        "ru": "Харальд Суровый",
+        "en": "Harald Hardrada"
+      },
+      "years": {
+        "ru": "ок. 1015–1066",
+        "en": "c. 1015–1066"
+      },
+      "title": {
+        "ru": "Король Норвегии",
+        "en": "King of Norway"
+      },
       "archetypes": ["seafarer"],
       "peak": [3, 3],
       "difficulty": 2,
@@ -90,27 +153,52 @@
       },
       "bonus": {
         "id": "varangianService",
-        "name": { "ru": "Варяжская служба", "en": "Varangian Service" },
+        "name": {
+          "ru": "Варяжская служба",
+          "en": "Varangian Service"
+        },
         "text": {
           "ru": "+15% золота. В эпохи I–II обзор +1, поселенцы ходят на 1 клетку дальше.",
           "en": "+15% gold. In eras I–II: +1 vision, settlers move 1 tile further."
         },
         "effects": [
-          { "k": "yield", "res": "gold", "pct": 15 },
-          { "k": "vision", "add": 1, "eras": [1, 2] },
-          { "k": "moves", "who": "civilian", "add": 1, "eras": [1, 2] }
+          {
+            "k": "yield",
+            "res": "gold",
+            "pct": 15
+          },
+          {
+            "k": "vision",
+            "add": 1,
+            "eras": [1, 2]
+          },
+          {
+            "k": "moves",
+            "who": "civilian",
+            "add": 1,
+            "eras": [1, 2]
+          }
         ]
       },
       "edict": {
         "id": "greatExpedition",
-        "name": { "ru": "Великий поход", "en": "Great Expedition" },
+        "name": {
+          "ru": "Великий поход",
+          "en": "Great Expedition"
+        },
         "text": {
           "ru": "На 5 ходов корабли ходят ещё на 1 клетку дальше; все отряды восстанавливают здоровье.",
           "en": "For 5 turns ships move 1 more tile; all units heal."
         },
         "cooldown": 12,
         "duration": 5,
-        "effects": [{ "k": "moves", "who": "naval", "add": 1 }],
+        "effects": [
+          {
+            "k": "moves",
+            "who": "naval",
+            "add": 1
+          }
+        ],
         "instant": ["instantHeal"]
       },
       "goodAgainst": {
@@ -120,7 +208,167 @@
       "weakAgainst": {
         "ru": "Крепостей вглубь суши и держав-учёных: отставание в технологиях.",
         "en": "Inland fortresses and scholarly empires: falls behind in technology."
+      },
+      "ai": {
+        "economy": 5,
+        "science": 5,
+        "war": 5,
+        "expansion": 6,
+        "navy": 9,
+        "diplomacy": 4,
+        "edictWhen": "war",
+        "targets": ["coast", "rich"],
+        "uniqueUnitUse": "spearhead"
+      },
+      "lines": {
+        "greeting": {
+          "ru": "Ветер сегодня попутный.",
+          "en": "The wind is fair today."
+        },
+        "war": {
+          "ru": "Готовьте корабли и щиты.",
+          "en": "Ready the ships and shields."
+        },
+        "peace": {
+          "ru": "Мир — пока не задует снова.",
+          "en": "Peace — until the wind turns."
+        },
+        "defeat": {
+          "ru": "Сага кончилась раньше, чем я думал.",
+          "en": "The saga ended sooner than I thought."
+        }
       }
+    }
+  ],
+  "events": [
+    {
+      "id": "thing",
+      "title": {
+        "ru": "Тинг",
+        "en": "The Thing"
+      },
+      "text": {
+        "ru": "Свободные люди собрались на тинг решать споры.",
+        "en": "Free men gather at the thing to settle disputes."
+      },
+      "eras": [2, 4],
+      "options": [
+        {
+          "text": {
+            "ru": "Взыскать виру",
+            "en": "Levy the fines"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "gold",
+              "pct": 27
+            }
+          ],
+          "turns": 5
+        },
+        {
+          "text": {
+            "ru": "Примирить роды",
+            "en": "Reconcile the kin"
+          },
+          "effects": [
+            {
+              "k": "stability",
+              "add": 2
+            }
+          ],
+          "turns": 7
+        }
+      ]
+    },
+    {
+      "id": "longVoyage",
+      "title": {
+        "ru": "Дальний поход",
+        "en": "A Long Voyage"
+      },
+      "text": {
+        "ru": "Мореходы зовут плыть за неведомые острова.",
+        "en": "Sailors urge a voyage beyond unknown isles."
+      },
+      "eras": [2, 4],
+      "options": [
+        {
+          "text": {
+            "ru": "Снарядить корабли",
+            "en": "Fit out the ships"
+          },
+          "effects": [
+            {
+              "k": "moves",
+              "who": "naval",
+              "add": 1
+            },
+            {
+              "k": "cost",
+              "what": "settlers",
+              "pct": -22
+            }
+          ],
+          "turns": 5
+        },
+        {
+          "text": {
+            "ru": "Торговать на юге",
+            "en": "Trade in the south"
+          },
+          "effects": [
+            {
+              "k": "trade",
+              "pct": 33
+            }
+          ],
+          "turns": 5
+        }
+      ]
+    },
+    {
+      "id": "runestone",
+      "title": {
+        "ru": "Рунный камень",
+        "en": "Runestone"
+      },
+      "text": {
+        "ru": "Вдова просит поставить камень в память о муже.",
+        "en": "A widow asks for a stone in memory of her husband."
+      },
+      "eras": [2, 4],
+      "options": [
+        {
+          "text": {
+            "ru": "Поставить камень",
+            "en": "Raise the stone"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "culture",
+              "pct": 33
+            }
+          ],
+          "turns": 5
+        },
+        {
+          "text": {
+            "ru": "Отправить дружину",
+            "en": "Send the retinue"
+          },
+          "effects": [
+            {
+              "k": "combat",
+              "vs": "infantry",
+              "pct": 20
+            }
+          ],
+          "turns": 10
+        }
+      ]
     }
   ]
 }

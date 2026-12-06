@@ -1,7 +1,10 @@
 {
   "$schema": "./civ.schema.json",
   "id": "byzantium",
-  "name": { "ru": "Византия", "en": "Byzantium" },
+  "name": {
+    "ru": "Византия",
+    "en": "Byzantium"
+  },
   "color": "#5e2a84",
   "arms": {
     "field": "purpure",
@@ -17,32 +20,69 @@
   "bonuses": [
     {
       "id": "romanLegacy",
-      "name": { "ru": "Наследие Рима", "en": "Legacy of Rome" },
-      "text": { "ru": "+15% влияния.", "en": "+15% influence." },
-      "effects": [{ "k": "yield", "res": "influence", "pct": 15 }]
+      "name": {
+        "ru": "Наследие Рима",
+        "en": "Legacy of Rome"
+      },
+      "text": {
+        "ru": "+15% влияния.",
+        "en": "+15% influence."
+      },
+      "effects": [
+        {
+          "k": "yield",
+          "res": "influence",
+          "pct": 15
+        }
+      ]
     },
     {
       "id": "impregnableCity",
-      "name": { "ru": "Неприступный город", "en": "Impregnable City" },
+      "name": {
+        "ru": "Неприступный город",
+        "en": "Impregnable City"
+      },
       "text": {
         "ru": "Стены вдвое дешевле. Корабли применяют греческий огонь.",
         "en": "Walls cost half. Ships use Greek fire."
       },
       "effects": [
-        { "k": "cost", "what": "walls", "pct": -50 },
-        { "k": "rule", "id": "greekFire" }
+        {
+          "k": "cost",
+          "what": "walls",
+          "pct": -50
+        },
+        {
+          "k": "rule",
+          "id": "greekFire"
+        }
       ]
     }
   ],
   "penalty": {
     "id": "costlyMercenaries",
-    "name": { "ru": "Дорогие наёмники", "en": "Costly Mercenaries" },
-    "text": { "ru": "Наёмники на 60% дороже.", "en": "Mercenaries cost 60% more." },
-    "effects": [{ "k": "cost", "what": "mercenaries", "pct": 60 }]
+    "name": {
+      "ru": "Дорогие наёмники",
+      "en": "Costly Mercenaries"
+    },
+    "text": {
+      "ru": "Наёмники на 60% дороже.",
+      "en": "Mercenaries cost 60% more."
+    },
+    "effects": [
+      {
+        "k": "cost",
+        "what": "mercenaries",
+        "pct": 60
+      }
+    ]
   },
   "uniqueUnit": {
     "id": "cataphract",
-    "name": { "ru": "Катафракт", "en": "Cataphract" },
+    "name": {
+      "ru": "Катафракт",
+      "en": "Cataphract"
+    },
     "text": {
       "ru": "Конный воин в броне с головы до ног. Сильнее тяжёлого всадника, но медленнее и дороже.",
       "en": "A horseman armoured head to toe. Stronger than a Heavy Horseman, but slower and more expensive."
@@ -62,21 +102,43 @@
   },
   "uniqueBuilding": {
     "id": "hippodrome",
-    "name": { "ru": "Ипподром", "en": "Hippodrome" },
-    "text": { "ru": "Стабильность и влияние.", "en": "Stability and influence." },
+    "name": {
+      "ru": "Ипподром",
+      "en": "Hippodrome"
+    },
+    "text": {
+      "ru": "Стабильность и влияние.",
+      "en": "Stability and influence."
+    },
     "replaces": "amphitheater",
     "cost": 75,
     "effects": [
-      { "k": "stability", "n": 2 },
-      { "k": "flat", "res": "influence", "n": 2 }
+      {
+        "k": "stability",
+        "n": 2
+      },
+      {
+        "k": "flat",
+        "res": "influence",
+        "n": 2
+      }
     ]
   },
   "leaders": [
     {
       "id": "justinian",
-      "name": { "ru": "Юстиниан I", "en": "Justinian I" },
-      "years": { "ru": "ок. 482–565, правил с 527", "en": "c. 482–565, reigned from 527" },
-      "title": { "ru": "Император ромеев", "en": "Emperor of the Romans" },
+      "name": {
+        "ru": "Юстиниан I",
+        "en": "Justinian I"
+      },
+      "years": {
+        "ru": "ок. 482–565, правил с 527",
+        "en": "c. 482–565, reigned from 527"
+      },
+      "title": {
+        "ru": "Император ромеев",
+        "en": "Emperor of the Romans"
+      },
       "archetypes": ["diplomat", "scholar"],
       "peak": [3, 3],
       "difficulty": 2,
@@ -86,26 +148,46 @@
       },
       "bonus": {
         "id": "corpusJuris",
-        "name": { "ru": "Свод гражданского права", "en": "Corpus Juris Civilis" },
+        "name": {
+          "ru": "Свод гражданского права",
+          "en": "Corpus Juris Civilis"
+        },
         "text": {
           "ru": "Стабильность городов +1. В эпохи I–II +10% науки.",
           "en": "+1 city stability. +10% science in eras I–II."
         },
         "effects": [
-          { "k": "stability", "add": 1 },
-          { "k": "yield", "res": "science", "pct": 10, "eras": [1, 2] }
+          {
+            "k": "stability",
+            "add": 1
+          },
+          {
+            "k": "yield",
+            "res": "science",
+            "pct": 10,
+            "eras": [1, 2]
+          }
         ]
       },
       "edict": {
         "id": "eternalPeace",
-        "name": { "ru": "Вечный мир", "en": "Eternal Peace" },
+        "name": {
+          "ru": "Вечный мир",
+          "en": "Eternal Peace"
+        },
         "text": {
           "ru": "Отношения со всеми соседями улучшаются; на 5 ходов +30% влияния.",
           "en": "Relations with all neighbours improve; +30% influence for 5 turns."
         },
         "cooldown": 11,
         "duration": 5,
-        "effects": [{ "k": "yield", "res": "influence", "pct": 30 }],
+        "effects": [
+          {
+            "k": "yield",
+            "res": "influence",
+            "pct": 30
+          }
+        ],
         "instant": ["instantRelations"]
       },
       "goodAgainst": {
@@ -115,7 +197,167 @@
       "weakAgainst": {
         "ru": "Подвижной конницы, которая обходит крепости, и войны на много фронтов.",
         "en": "Mobile cavalry that bypasses fortresses, and wars on many fronts."
+      },
+      "ai": {
+        "economy": 5,
+        "science": 9,
+        "war": 5,
+        "expansion": 5,
+        "navy": 3,
+        "diplomacy": 9,
+        "edictWhen": "crisis",
+        "targets": ["leader"],
+        "uniqueUnitUse": "raids"
+      },
+      "lines": {
+        "greeting": {
+          "ru": "Империя приветствует вас.",
+          "en": "The Empire greets you."
+        },
+        "war": {
+          "ru": "Закон и меч восстановят границы.",
+          "en": "Law and sword will restore the borders."
+        },
+        "peace": {
+          "ru": "Пусть договор будет записан.",
+          "en": "Let the treaty be written down."
+        },
+        "defeat": {
+          "ru": "Стены пали, но законы останутся.",
+          "en": "The walls have fallen, but the laws remain."
+        }
       }
+    }
+  ],
+  "events": [
+    {
+      "id": "hippodromeRace",
+      "title": {
+        "ru": "Скачки на ипподроме",
+        "en": "Hippodrome Races"
+      },
+      "text": {
+        "ru": "Партии «синих» и «зелёных» спорят громче обычного.",
+        "en": "The Blues and Greens are louder than usual."
+      },
+      "eras": [2, 4],
+      "options": [
+        {
+          "text": {
+            "ru": "Устроить игры",
+            "en": "Stage the games"
+          },
+          "effects": [
+            {
+              "k": "stability",
+              "add": 2
+            }
+          ],
+          "turns": 7
+        },
+        {
+          "text": {
+            "ru": "Поднять налоги",
+            "en": "Raise taxes"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "gold",
+              "pct": 27
+            }
+          ],
+          "turns": 5
+        }
+      ]
+    },
+    {
+      "id": "silkworms",
+      "title": {
+        "ru": "Шелкопряды",
+        "en": "Silkworms"
+      },
+      "text": {
+        "ru": "Монахи привезли яйца шелкопряда с Востока.",
+        "en": "Monks bring silkworm eggs from the East."
+      },
+      "eras": [3, 4],
+      "options": [
+        {
+          "text": {
+            "ru": "Казённые мастерские",
+            "en": "State workshops"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "gold",
+              "pct": 27
+            }
+          ],
+          "turns": 5
+        },
+        {
+          "text": {
+            "ru": "Подарки соседям",
+            "en": "Gifts to neighbours"
+          },
+          "effects": [
+            {
+              "k": "rule",
+              "id": "instantRelations"
+            }
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    {
+      "id": "theme",
+      "title": {
+        "ru": "Фемы",
+        "en": "The Themes"
+      },
+      "text": {
+        "ru": "Стратиги просят землю для воинов-поселенцев.",
+        "en": "Generals ask for land for soldier-settlers."
+      },
+      "eras": [3, 5],
+      "options": [
+        {
+          "text": {
+            "ru": "Раздать наделы",
+            "en": "Grant holdings"
+          },
+          "effects": [
+            {
+              "k": "combat",
+              "vs": "all",
+              "pct": 10
+            },
+            {
+              "k": "cost",
+              "what": "settlers",
+              "pct": -17
+            }
+          ],
+          "turns": 5
+        },
+        {
+          "text": {
+            "ru": "Сохранить казну",
+            "en": "Keep the treasury"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "gold",
+              "pct": 27
+            }
+          ],
+          "turns": 5
+        }
+      ]
     }
   ]
 }

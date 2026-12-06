@@ -7,6 +7,9 @@ import {
   PEAK_MIN,
   PENALTY_MIN,
   RULES,
+  EVENT_OPTION_SPREAD,
+  EVENT_VALUE,
+  eventOptionValue,
   UNIT_ABILITIES,
   UNIT_TOLERANCE,
   buildingScore,
@@ -161,7 +164,32 @@ export function civIssues(civ: CivDef): string[] {
   const errs: string[] = [];
   for (const t of [...civ.bonuses, civ.penalty]) errs.push(...effectIssues(`${civ.id} ${t.id}`, t.effects));
   errs.push(...unitIssues(civ.uniqueUnit), ...buildingIssues(civ.uniqueBuilding));
-  for (const leader of civ.leaders) errs.push(...pickIssues({ civ, leader }));
+  for (const leader of civ.leaders) {
+    errs.push(...pickIssues({ civ, leader }));
+    if (!leader.ai) errs.push(`${civ.id}/${leader.id}: нет подсказок для ИИ (ai)`);
+    if (!leader.lines) errs.push(`${civ.id}/${leader.id}: нет реплик (lines)`);
+  }
+  const events = civ.events ?? [];
+  if (events.length < 3) errs.push(`${civ.id}: событий ${events.length}, нужно 3–5`);
+  for (const ev of events) {
+    const where = `${civ.id} событие ${ev.id}`;
+    const values = ev.options.map((o) => eventOptionValue(o));
+    for (const [i, o] of ev.options.entries()) {
+      errs.push(
+        ...effectIssues(
+          `${where} вариант ${i + 1}`,
+          o.effects.filter((e) => !(e.k === 'rule' && RULES[e.id]?.kind === 'instant')),
+        ),
+      );
+      const v = values[i]!;
+      if (v < EVENT_VALUE[0] || v > EVENT_VALUE[1])
+        errs.push(
+          `${where}: вариант ${i + 1} стоит ${v} очков, допустимо ${EVENT_VALUE[0]}–${EVENT_VALUE[1]}`,
+        );
+    }
+    if (Math.max(...values) > EVENT_OPTION_SPREAD * Math.min(...values))
+      errs.push(`${where}: варианты неравноценны (${values.join(' / ')})`);
+  }
   return errs;
 }
 
@@ -177,6 +205,7 @@ export function allIssues(civs: readonly CivDef[]): string[] {
     claim(c.id, 'державы');
     claim(c.uniqueUnit.id, 'юнита');
     claim(c.uniqueBuilding.id, 'здания');
+    for (const e of c.events ?? []) claim(`${c.id}.${e.id}`, 'события');
     for (const l of c.leaders) {
       claim(l.id, 'правителя');
       if (l.uniqueUnit) claim(l.uniqueUnit.id, 'юнита');

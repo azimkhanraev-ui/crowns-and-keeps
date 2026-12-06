@@ -164,7 +164,7 @@ const leader = z
     goodAgainst: text,
     weakAgainst: text,
     ai: ai.optional(),
-    lines: z.record(z.string(), text).optional(),
+    lines: z.object({ greeting: text, war: text, peace: text, defeat: text }).strict().optional(),
   })
   .strict();
 
@@ -173,9 +173,12 @@ const event = z
     id,
     title: text,
     text,
+    eras,
     options: z
-      .array(z.object({ text, effects: z.array(effect), turns: z.number().int().min(0).max(30) }).strict())
-      .min(1)
+      .array(
+        z.object({ text, effects: z.array(effect).min(1), turns: z.number().int().min(0).max(30) }).strict(),
+      )
+      .min(2)
       .max(3),
   })
   .strict();
@@ -204,7 +207,7 @@ export const CivSchema = z
     uniqueUnit: unit,
     uniqueBuilding: building,
     leaders: z.array(leader).min(1).max(3),
-    events: z.array(event).max(5).optional(),
+    events: z.array(event).min(3).max(5).optional(),
   })
   .strict();
 

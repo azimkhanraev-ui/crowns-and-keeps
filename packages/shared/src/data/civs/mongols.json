@@ -1,7 +1,10 @@
 {
   "$schema": "./civ.schema.json",
   "id": "mongols",
-  "name": { "ru": "Монголы", "en": "Mongols" },
+  "name": {
+    "ru": "Монголы",
+    "en": "Mongols"
+  },
   "color": "#d4a017",
   "arms": {
     "field": "or",
@@ -17,35 +20,72 @@
   "bonuses": [
     {
       "id": "steppeCavalry",
-      "name": { "ru": "Степная конница", "en": "Steppe Cavalry" },
+      "name": {
+        "ru": "Степная конница",
+        "en": "Steppe Cavalry"
+      },
       "text": {
         "ru": "Кавалерия ходит на 1 клетку дальше и не теряет ход на смену местности и переправу.",
         "en": "Cavalry moves 1 tile further and loses no moves to terrain changes or river crossings."
       },
       "effects": [
-        { "k": "rule", "id": "steppeMobility" },
-        { "k": "moves", "who": "cavalry", "add": 1 }
+        {
+          "k": "rule",
+          "id": "steppeMobility"
+        },
+        {
+          "k": "moves",
+          "who": "cavalry",
+          "add": 1
+        }
       ]
     },
     {
       "id": "yam",
-      "name": { "ru": "Ям", "en": "Yam" },
-      "text": { "ru": "Обзор +1, +10% дохода от торговли.", "en": "+1 vision, +10% trade income." },
+      "name": {
+        "ru": "Ям",
+        "en": "Yam"
+      },
+      "text": {
+        "ru": "Обзор +1, +10% дохода от торговли.",
+        "en": "+1 vision, +10% trade income."
+      },
       "effects": [
-        { "k": "vision", "add": 1 },
-        { "k": "trade", "pct": 10 }
+        {
+          "k": "vision",
+          "add": 1
+        },
+        {
+          "k": "trade",
+          "pct": 10
+        }
       ]
     }
   ],
   "penalty": {
     "id": "nomadRealm",
-    "name": { "ru": "Кочевая держава", "en": "Nomad Realm" },
-    "text": { "ru": "Здания на 25% дороже.", "en": "Buildings cost 25% more." },
-    "effects": [{ "k": "cost", "what": "buildings", "pct": 25 }]
+    "name": {
+      "ru": "Кочевая держава",
+      "en": "Nomad Realm"
+    },
+    "text": {
+      "ru": "Здания на 25% дороже.",
+      "en": "Buildings cost 25% more."
+    },
+    "effects": [
+      {
+        "k": "cost",
+        "what": "buildings",
+        "pct": 25
+      }
+    ]
   },
   "uniqueUnit": {
     "id": "khanArcher",
-    "name": { "ru": "Ханский лучник", "en": "Khan's Archer" },
+    "name": {
+      "ru": "Ханский лучник",
+      "en": "Khan's Archer"
+    },
     "text": {
       "ru": "Конный стрелок: бьёт издалека и отходит после атаки. Слабее рыцаря в ближнем бою.",
       "en": "A mounted archer who shoots from range and withdraws after attacking. Weaker than a Knight in melee."
@@ -65,7 +105,10 @@
   },
   "uniqueBuilding": {
     "id": "kurultai",
-    "name": { "ru": "Курултай", "en": "Kurultai" },
+    "name": {
+      "ru": "Курултай",
+      "en": "Kurultai"
+    },
     "text": {
       "ru": "Собрание знати: влияние и опыт войск.",
       "en": "Assembly of nobles: influence and troop experience."
@@ -73,16 +116,33 @@
     "replaces": "court",
     "cost": 110,
     "effects": [
-      { "k": "flat", "res": "influence", "n": 3 },
-      { "k": "xp", "who": "all", "n": 8 }
+      {
+        "k": "flat",
+        "res": "influence",
+        "n": 3
+      },
+      {
+        "k": "xp",
+        "who": "all",
+        "n": 8
+      }
     ]
   },
   "leaders": [
     {
       "id": "genghisKhan",
-      "name": { "ru": "Чингисхан", "en": "Genghis Khan" },
-      "years": { "ru": "ок. 1162–1227", "en": "c. 1162–1227" },
-      "title": { "ru": "Великий хан", "en": "Great Khan" },
+      "name": {
+        "ru": "Чингисхан",
+        "en": "Genghis Khan"
+      },
+      "years": {
+        "ru": "ок. 1162–1227",
+        "en": "c. 1162–1227"
+      },
+      "title": {
+        "ru": "Великий хан",
+        "en": "Great Khan"
+      },
       "archetypes": ["conqueror"],
       "peak": [4, 4],
       "difficulty": 2,
@@ -92,27 +152,52 @@
       },
       "bonus": {
         "id": "yassa",
-        "name": { "ru": "Яса", "en": "Yassa" },
+        "name": {
+          "ru": "Яса",
+          "en": "Yassa"
+        },
         "text": {
           "ru": "Стабильность городов +1. В эпохи I–II поселенцы на 25% дешевле, кавалерия на 6% сильнее.",
           "en": "+1 city stability. In eras I–II settlers are 25% cheaper and cavalry 6% stronger."
         },
         "effects": [
-          { "k": "stability", "add": 1 },
-          { "k": "cost", "what": "settlers", "pct": -25, "eras": [1, 2] },
-          { "k": "combat", "vs": "cavalry", "pct": 6, "eras": [1, 2] }
+          {
+            "k": "stability",
+            "add": 1
+          },
+          {
+            "k": "cost",
+            "what": "settlers",
+            "pct": -25,
+            "eras": [1, 2]
+          },
+          {
+            "k": "combat",
+            "vs": "cavalry",
+            "pct": 6,
+            "eras": [1, 2]
+          }
         ]
       },
       "edict": {
         "id": "greatKurultai",
-        "name": { "ru": "Великий курултай", "en": "Great Kurultai" },
+        "name": {
+          "ru": "Великий курултай",
+          "en": "Great Kurultai"
+        },
         "text": {
           "ru": "Вся кавалерия получает +1 к движению на 5 ходов.",
           "en": "All cavalry gains +1 movement for 5 turns."
         },
         "cooldown": 10,
         "duration": 5,
-        "effects": [{ "k": "moves", "who": "cavalry", "add": 1 }],
+        "effects": [
+          {
+            "k": "moves",
+            "who": "cavalry",
+            "add": 1
+          }
+        ],
         "instant": []
       },
       "goodAgainst": {
@@ -122,7 +207,160 @@
       "weakAgainst": {
         "ru": "Пикинёров, стен и держав-строителей: здания дороги, осады долги.",
         "en": "Pikemen, walls and builder empires: buildings are costly and sieges long."
+      },
+      "ai": {
+        "economy": 5,
+        "science": 5,
+        "war": 9,
+        "expansion": 7,
+        "navy": 3,
+        "diplomacy": 4,
+        "edictWhen": "war",
+        "targets": ["neighbor", "weakest"],
+        "uniqueUnitUse": "raids"
+      },
+      "lines": {
+        "greeting": {
+          "ru": "Степь велика, места хватит всем — пока.",
+          "en": "The steppe is wide; there is room for all — for now."
+        },
+        "war": {
+          "ru": "Ваши стены нас не остановят.",
+          "en": "Your walls will not stop us."
+        },
+        "peace": {
+          "ru": "Пусть караваны идут свободно.",
+          "en": "Let the caravans travel freely."
+        },
+        "defeat": {
+          "ru": "Ветер переменился.",
+          "en": "The wind has turned."
+        }
       }
+    }
+  ],
+  "events": [
+    {
+      "id": "yam",
+      "title": {
+        "ru": "Ямская служба",
+        "en": "The Yam"
+      },
+      "text": {
+        "ru": "Гонцы просят новые станции на дорогах.",
+        "en": "Couriers ask for new relay stations."
+      },
+      "eras": [3, 5],
+      "options": [
+        {
+          "text": {
+            "ru": "Построить станции",
+            "en": "Build stations"
+          },
+          "effects": [
+            {
+              "k": "moves",
+              "who": "cavalry",
+              "add": 1
+            }
+          ],
+          "turns": 7
+        },
+        {
+          "text": {
+            "ru": "Брать пошлину",
+            "en": "Collect tolls"
+          },
+          "effects": [
+            {
+              "k": "trade",
+              "pct": 33
+            }
+          ],
+          "turns": 5
+        }
+      ]
+    },
+    {
+      "id": "kurultaiCall",
+      "title": {
+        "ru": "Созыв курултая",
+        "en": "Calling the Kurultai"
+      },
+      "text": {
+        "ru": "Нойоны съезжаются выбрать путь державы.",
+        "en": "The noyans gather to choose the realm’s path."
+      },
+      "eras": [3, 5],
+      "options": [
+        {
+          "text": {
+            "ru": "Поход",
+            "en": "Campaign"
+          },
+          "effects": [
+            {
+              "k": "combat",
+              "vs": "cavalry",
+              "pct": 20
+            }
+          ],
+          "turns": 10
+        },
+        {
+          "text": {
+            "ru": "Дань и мир",
+            "en": "Tribute and peace"
+          },
+          "effects": [
+            {
+              "k": "rule",
+              "id": "instantTribute"
+            }
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    {
+      "id": "paiza",
+      "title": {
+        "ru": "Пайцза",
+        "en": "The Paiza"
+      },
+      "text": {
+        "ru": "Купцы просят охранные грамоты.",
+        "en": "Merchants ask for safe-conduct tablets."
+      },
+      "eras": [3, 5],
+      "options": [
+        {
+          "text": {
+            "ru": "Выдать пайцзы",
+            "en": "Issue paizas"
+          },
+          "effects": [
+            {
+              "k": "trade",
+              "pct": 33
+            }
+          ],
+          "turns": 5
+        },
+        {
+          "text": {
+            "ru": "Отказать",
+            "en": "Refuse"
+          },
+          "effects": [
+            {
+              "k": "stability",
+              "add": 2
+            }
+          ],
+          "turns": 7
+        }
+      ]
     }
   ]
 }

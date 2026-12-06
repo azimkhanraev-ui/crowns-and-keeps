@@ -213,6 +213,35 @@
       "weakAgainst": {
         "ru": "Дипломатов и культуры: покорённые города долго нестабильны.",
         "en": "Diplomats and culture: conquered cities stay restless for long."
+      },
+      "ai": {
+        "economy": 5,
+        "science": 5,
+        "war": 9,
+        "expansion": 7,
+        "navy": 3,
+        "diplomacy": 4,
+        "edictWhen": "growth",
+        "targets": ["neighbor", "weakest"],
+        "uniqueUnitUse": "siege"
+      },
+      "lines": {
+        "greeting": {
+          "ru": "Самарканд открыт для мастеров.",
+          "en": "Samarkand is open to craftsmen."
+        },
+        "war": {
+          "ru": "Мы пришли с камнемётами.",
+          "en": "We have come with siege engines."
+        },
+        "peace": {
+          "ru": "Мир — пока это выгодно.",
+          "en": "Peace — while it pays."
+        },
+        "defeat": {
+          "ru": "Пусть мой город помнит меня.",
+          "en": "Let my city remember me."
+        }
       }
     },
     {
@@ -336,7 +365,162 @@
       "weakAgainst": {
         "ru": "Ранних завоевателей — армия в первые эпохи слаба.",
         "en": "Early conquerors: the army is weak in the first eras."
+      },
+      "ai": {
+        "economy": 5,
+        "science": 9,
+        "war": 5,
+        "expansion": 5,
+        "navy": 3,
+        "diplomacy": 4,
+        "edictWhen": "growth",
+        "targets": ["leader"],
+        "uniqueUnitUse": "siege"
+      },
+      "lines": {
+        "greeting": {
+          "ru": "Звёзды видны и с вашей земли.",
+          "en": "The stars are visible from your land too."
+        },
+        "war": {
+          "ru": "Придётся отложить наблюдения.",
+          "en": "The observations must wait."
+        },
+        "peace": {
+          "ru": "Обменяемся книгами.",
+          "en": "Let us exchange books."
+        },
+        "defeat": {
+          "ru": "Таблицы останутся.",
+          "en": "The tables will remain."
+        }
       }
+    }
+  ],
+  "events": [
+    {
+      "id": "registan",
+      "title": {
+        "ru": "Регистан",
+        "en": "The Registan"
+      },
+      "text": {
+        "ru": "Зодчие предлагают новую площадь в столице.",
+        "en": "Architects propose a new square in the capital."
+      },
+      "eras": [4, 5],
+      "options": [
+        {
+          "text": {
+            "ru": "Строить",
+            "en": "Build it"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "culture",
+              "pct": 33
+            }
+          ],
+          "turns": 5
+        },
+        {
+          "text": {
+            "ru": "Строить медресе",
+            "en": "Build a madrasa"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "science",
+              "pct": 20
+            }
+          ],
+          "turns": 5
+        }
+      ]
+    },
+    {
+      "id": "caravanserai",
+      "title": {
+        "ru": "Караван-сарай",
+        "en": "Caravanserai"
+      },
+      "text": {
+        "ru": "Купцы просят стоянки на пути через степь.",
+        "en": "Merchants ask for stops across the steppe."
+      },
+      "eras": [4, 5],
+      "options": [
+        {
+          "text": {
+            "ru": "Брать пошлину",
+            "en": "Charge tolls"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "gold",
+              "pct": 27
+            }
+          ],
+          "turns": 5
+        },
+        {
+          "text": {
+            "ru": "Принимать бесплатно",
+            "en": "Host them freely"
+          },
+          "effects": [
+            {
+              "k": "stability",
+              "add": 2
+            }
+          ],
+          "turns": 7
+        }
+      ]
+    },
+    {
+      "id": "princesFeud",
+      "title": {
+        "ru": "Спор царевичей",
+        "en": "Princes' Feud"
+      },
+      "text": {
+        "ru": "Внуки правителя делят уделы.",
+        "en": "The ruler’s grandsons quarrel over appanages."
+      },
+      "eras": [4, 5],
+      "options": [
+        {
+          "text": {
+            "ru": "Рассудить",
+            "en": "Judge between them"
+          },
+          "effects": [
+            {
+              "k": "stability",
+              "add": 2
+            }
+          ],
+          "turns": 7
+        },
+        {
+          "text": {
+            "ru": "Отправить в поход",
+            "en": "Send them to war"
+          },
+          "effects": [
+            {
+              "k": "combat",
+              "vs": "all",
+              "pct": 16
+            }
+          ],
+          "turns": 5
+        }
+      ]
     }
   ]
 }

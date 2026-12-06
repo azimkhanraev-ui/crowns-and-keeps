@@ -1,7 +1,10 @@
 {
   "$schema": "./civ.schema.json",
   "id": "caliphate",
-  "name": { "ru": "Халифат", "en": "Caliphate" },
+  "name": {
+    "ru": "Халифат",
+    "en": "Caliphate"
+  },
   "color": "#2e6b30",
   "arms": {
     "field": "vert",
@@ -17,32 +20,68 @@
   "bonuses": [
     {
       "id": "goldenAgeOfScience",
-      "name": { "ru": "Золотой век наук", "en": "Golden Age of Learning" },
-      "text": { "ru": "+10% науки.", "en": "+10% science." },
-      "effects": [{ "k": "yield", "res": "science", "pct": 10 }]
+      "name": {
+        "ru": "Золотой век наук",
+        "en": "Golden Age of Learning"
+      },
+      "text": {
+        "ru": "+10% науки.",
+        "en": "+10% science."
+      },
+      "effects": [
+        {
+          "k": "yield",
+          "res": "science",
+          "pct": 10
+        }
+      ]
     },
     {
       "id": "caravanRoutes",
-      "name": { "ru": "Караванные пути", "en": "Caravan Routes" },
+      "name": {
+        "ru": "Караванные пути",
+        "en": "Caravan Routes"
+      },
       "text": {
         "ru": "+15% дохода от торговли. Пустыня не даёт штрафов, оазисы приносят больше.",
         "en": "+15% trade income. Deserts carry no penalty and oases yield more."
       },
       "effects": [
-        { "k": "trade", "pct": 15 },
-        { "k": "rule", "id": "desertNative" }
+        {
+          "k": "trade",
+          "pct": 15
+        },
+        {
+          "k": "rule",
+          "id": "desertNative"
+        }
       ]
     }
   ],
   "penalty": {
     "id": "littleTimber",
-    "name": { "ru": "Мало дерева", "en": "Little Timber" },
-    "text": { "ru": "−30% дерева.", "en": "−30% wood." },
-    "effects": [{ "k": "yield", "res": "wood", "pct": -30 }]
+    "name": {
+      "ru": "Мало дерева",
+      "en": "Little Timber"
+    },
+    "text": {
+      "ru": "−30% дерева.",
+      "en": "−30% wood."
+    },
+    "effects": [
+      {
+        "k": "yield",
+        "res": "wood",
+        "pct": -30
+      }
+    ]
   },
   "uniqueUnit": {
     "id": "mamluk",
-    "name": { "ru": "Мамлюк", "en": "Mamluk" },
+    "name": {
+      "ru": "Мамлюк",
+      "en": "Mamluk"
+    },
     "text": {
       "ru": "Элитный конный воин: сильнее тяжёлого всадника, но дороже.",
       "en": "An elite horseman: stronger than a Heavy Horseman, but more expensive."
@@ -62,21 +101,44 @@
   },
   "uniqueBuilding": {
     "id": "houseOfWisdom",
-    "name": { "ru": "Дом мудрости", "en": "House of Wisdom" },
-    "text": { "ru": "Библиотека и переводческая школа.", "en": "A library and a school of translators." },
+    "name": {
+      "ru": "Дом мудрости",
+      "en": "House of Wisdom"
+    },
+    "text": {
+      "ru": "Библиотека и переводческая школа.",
+      "en": "A library and a school of translators."
+    },
     "replaces": "library",
     "cost": 70,
     "effects": [
-      { "k": "flat", "res": "science", "n": 2 },
-      { "k": "cityPct", "res": "science", "pct": 10 }
+      {
+        "k": "flat",
+        "res": "science",
+        "n": 2
+      },
+      {
+        "k": "cityPct",
+        "res": "science",
+        "pct": 10
+      }
     ]
   },
   "leaders": [
     {
       "id": "harunAlRashid",
-      "name": { "ru": "Харун ар-Рашид", "en": "Harun al-Rashid" },
-      "years": { "ru": "763/766–809, халиф с 786", "en": "763/766–809, caliph from 786" },
-      "title": { "ru": "Халиф", "en": "Caliph" },
+      "name": {
+        "ru": "Харун ар-Рашид",
+        "en": "Harun al-Rashid"
+      },
+      "years": {
+        "ru": "763/766–809, халиф с 786",
+        "en": "763/766–809, caliph from 786"
+      },
+      "title": {
+        "ru": "Халиф",
+        "en": "Caliph"
+      },
       "archetypes": ["scholar", "merchant"],
       "peak": [3, 4],
       "difficulty": 1,
@@ -86,20 +148,39 @@
       },
       "bonus": {
         "id": "baghdadCourt",
-        "name": { "ru": "Багдадский двор", "en": "Court of Baghdad" },
+        "name": {
+          "ru": "Багдадский двор",
+          "en": "Court of Baghdad"
+        },
         "text": {
           "ru": "+10% культуры и влияния. В эпохи I–II поселенцы на 25% дешевле.",
           "en": "+10% culture and influence. Settlers are 25% cheaper in eras I–II."
         },
         "effects": [
-          { "k": "yield", "res": "culture", "pct": 10 },
-          { "k": "yield", "res": "influence", "pct": 10 },
-          { "k": "cost", "what": "settlers", "pct": -25, "eras": [1, 2] }
+          {
+            "k": "yield",
+            "res": "culture",
+            "pct": 10
+          },
+          {
+            "k": "yield",
+            "res": "influence",
+            "pct": 10
+          },
+          {
+            "k": "cost",
+            "what": "settlers",
+            "pct": -25,
+            "eras": [1, 2]
+          }
         ]
       },
       "edict": {
         "id": "translateAncientBooks",
-        "name": { "ru": "Перевод древних книг", "en": "Translation of Ancient Books" },
+        "name": {
+          "ru": "Перевод древних книг",
+          "en": "Translation of Ancient Books"
+        },
         "text": {
           "ru": "Мгновенное озарение в текущей технологии.",
           "en": "An instant breakthrough in the current technology."
@@ -116,7 +197,161 @@
       "weakAgainst": {
         "ru": "Ранней агрессии и морской блокады: мало дерева на флот и укрепления.",
         "en": "Early aggression and naval blockade: little timber for ships and forts."
+      },
+      "ai": {
+        "economy": 8,
+        "science": 9,
+        "war": 5,
+        "expansion": 5,
+        "navy": 3,
+        "diplomacy": 6,
+        "edictWhen": "growth",
+        "targets": ["rich"],
+        "uniqueUnitUse": "raids"
+      },
+      "lines": {
+        "greeting": {
+          "ru": "Мир вам и вашему дому.",
+          "en": "Peace upon you and your house."
+        },
+        "war": {
+          "ru": "Наше терпение кончилось.",
+          "en": "Our patience is at an end."
+        },
+        "peace": {
+          "ru": "Пусть торговля и знание соединят нас.",
+          "en": "Let trade and learning unite us."
+        },
+        "defeat": {
+          "ru": "Тысяча ночей прошла.",
+          "en": "A thousand nights have passed."
+        }
       }
+    }
+  ],
+  "events": [
+    {
+      "id": "translation",
+      "title": {
+        "ru": "Переводы",
+        "en": "Translations"
+      },
+      "text": {
+        "ru": "Переводчики просят средства на греческие рукописи.",
+        "en": "Translators ask for funds for Greek manuscripts."
+      },
+      "eras": [3, 4],
+      "options": [
+        {
+          "text": {
+            "ru": "Оплатить переводы",
+            "en": "Pay for translations"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "science",
+              "pct": 20
+            }
+          ],
+          "turns": 5
+        },
+        {
+          "text": {
+            "ru": "Строить мечеть",
+            "en": "Build a mosque"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "culture",
+              "pct": 33
+            }
+          ],
+          "turns": 5
+        }
+      ]
+    },
+    {
+      "id": "paperMill",
+      "title": {
+        "ru": "Бумажная мельница",
+        "en": "Paper Mill"
+      },
+      "text": {
+        "ru": "Мастера из Самарканда умеют делать бумагу.",
+        "en": "Craftsmen from Samarkand know how to make paper."
+      },
+      "eras": [3, 4],
+      "options": [
+        {
+          "text": {
+            "ru": "Открыть мельницу",
+            "en": "Open the mill"
+          },
+          "effects": [
+            {
+              "k": "rule",
+              "id": "instantEureka"
+            }
+          ],
+          "turns": 0
+        },
+        {
+          "text": {
+            "ru": "Торговать бумагой",
+            "en": "Trade the paper"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "gold",
+              "pct": 27
+            }
+          ],
+          "turns": 5
+        }
+      ]
+    },
+    {
+      "id": "pilgrimRoad",
+      "title": {
+        "ru": "Дорога паломников",
+        "en": "Pilgrim Road"
+      },
+      "text": {
+        "ru": "Нужно обустроить колодцы на пути паломников.",
+        "en": "Wells are needed along the pilgrim road."
+      },
+      "eras": [3, 4],
+      "options": [
+        {
+          "text": {
+            "ru": "Вырыть колодцы",
+            "en": "Dig the wells"
+          },
+          "effects": [
+            {
+              "k": "stability",
+              "add": 2
+            }
+          ],
+          "turns": 7
+        },
+        {
+          "text": {
+            "ru": "Охранять караваны",
+            "en": "Guard the caravans"
+          },
+          "effects": [
+            {
+              "k": "trade",
+              "pct": 33
+            }
+          ],
+          "turns": 5
+        }
+      ]
     }
   ]
 }

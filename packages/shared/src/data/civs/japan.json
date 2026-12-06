@@ -222,7 +222,160 @@
       "weakAgainst": {
         "ru": "Морских держав: флот слаб и дорог.",
         "en": "Sea powers: the fleet is weak and costly."
+      },
+      "ai": {
+        "economy": 5,
+        "science": 5,
+        "war": 9,
+        "expansion": 7,
+        "navy": 3,
+        "diplomacy": 4,
+        "edictWhen": "war",
+        "targets": ["neighbor", "weakest"],
+        "uniqueUnitUse": "defense"
+      },
+      "lines": {
+        "greeting": {
+          "ru": "Время перемен.",
+          "en": "A time of change."
+        },
+        "war": {
+          "ru": "Ружья заряжены.",
+          "en": "The guns are loaded."
+        },
+        "peace": {
+          "ru": "Свободная торговля выгоднее войны.",
+          "en": "Free trade is better than war."
+        },
+        "defeat": {
+          "ru": "Жизнь — словно сон.",
+          "en": "Life is like a dream."
+        }
       }
+    }
+  ],
+  "events": [
+    {
+      "id": "teaCeremony",
+      "title": {
+        "ru": "Чайная церемония",
+        "en": "Tea Ceremony"
+      },
+      "text": {
+        "ru": "Мастер чая приглашает князей.",
+        "en": "A tea master invites the lords."
+      },
+      "eras": [5, 6],
+      "options": [
+        {
+          "text": {
+            "ru": "Пригласить союзников",
+            "en": "Invite allies"
+          },
+          "effects": [
+            {
+              "k": "rule",
+              "id": "instantRelations"
+            }
+          ],
+          "turns": 0
+        },
+        {
+          "text": {
+            "ru": "Устроить праздник",
+            "en": "Hold a festival"
+          },
+          "effects": [
+            {
+              "k": "stability",
+              "add": 2
+            }
+          ],
+          "turns": 5
+        }
+      ]
+    },
+    {
+      "id": "nanbanTrade",
+      "title": {
+        "ru": "Южные корабли",
+        "en": "Southern Ships"
+      },
+      "text": {
+        "ru": "В порт пришли иноземные корабли.",
+        "en": "Foreign ships arrive in port."
+      },
+      "eras": [5, 6],
+      "options": [
+        {
+          "text": {
+            "ru": "Торговать",
+            "en": "Trade"
+          },
+          "effects": [
+            {
+              "k": "trade",
+              "pct": 33
+            }
+          ],
+          "turns": 5
+        },
+        {
+          "text": {
+            "ru": "Купить ружья",
+            "en": "Buy guns"
+          },
+          "effects": [
+            {
+              "k": "combat",
+              "vs": "ranged",
+              "pct": 20
+            }
+          ],
+          "turns": 10
+        }
+      ]
+    },
+    {
+      "id": "swordHunt",
+      "title": {
+        "ru": "Сбор мечей",
+        "en": "Sword Hunt"
+      },
+      "text": {
+        "ru": "Предлагают отобрать оружие у крестьян.",
+        "en": "It is proposed to disarm the peasants."
+      },
+      "eras": [5, 6],
+      "options": [
+        {
+          "text": {
+            "ru": "Отобрать мечи",
+            "en": "Collect the swords"
+          },
+          "effects": [
+            {
+              "k": "stability",
+              "add": 2
+            }
+          ],
+          "turns": 7
+        },
+        {
+          "text": {
+            "ru": "Набрать в войско",
+            "en": "Enlist them"
+          },
+          "effects": [
+            {
+              "k": "combat",
+              "vs": "infantry",
+              "pct": 20
+            }
+          ],
+          "turns": 10
+        }
+      ]
     }
   ]
 }

@@ -202,7 +202,163 @@
       "weakAgainst": {
         "ru": "Бастионных крепостей и держав, давящих на стабильность.",
         "en": "Star forts and empires that press on stability."
+      },
+      "ai": {
+        "economy": 5,
+        "science": 5,
+        "war": 9,
+        "expansion": 7,
+        "navy": 3,
+        "diplomacy": 4,
+        "edictWhen": "war",
+        "targets": ["neighbor", "weakest"],
+        "uniqueUnitUse": "spearhead"
+      },
+      "lines": {
+        "greeting": {
+          "ru": "Город двух морей приветствует вас.",
+          "en": "The city of two seas greets you."
+        },
+        "war": {
+          "ru": "Пушки уже отлиты.",
+          "en": "The cannon are already cast."
+        },
+        "peace": {
+          "ru": "Пусть торговые пути будут открыты.",
+          "en": "Let the trade routes be open."
+        },
+        "defeat": {
+          "ru": "Стены моих врагов были крепче.",
+          "en": "My enemies’ walls were stronger."
+        }
       }
+    }
+  ],
+  "events": [
+    {
+      "id": "devshirme",
+      "title": {
+        "ru": "Набор в войско",
+        "en": "Recruitment"
+      },
+      "text": {
+        "ru": "Пора пополнить гвардию.",
+        "en": "Time to replenish the guard."
+      },
+      "eras": [4, 6],
+      "options": [
+        {
+          "text": {
+            "ru": "Пополнить гвардию",
+            "en": "Replenish the guard"
+          },
+          "effects": [
+            {
+              "k": "combat",
+              "vs": "infantry",
+              "pct": 20
+            }
+          ],
+          "turns": 10
+        },
+        {
+          "text": {
+            "ru": "Набрать писцов",
+            "en": "Recruit scribes"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "science",
+              "pct": 20
+            }
+          ],
+          "turns": 5
+        }
+      ]
+    },
+    {
+      "id": "bazaar",
+      "title": {
+        "ru": "Крытый базар",
+        "en": "Covered Bazaar"
+      },
+      "text": {
+        "ru": "Купцы просят новый рынок.",
+        "en": "Merchants ask for a new market."
+      },
+      "eras": [5, 6],
+      "options": [
+        {
+          "text": {
+            "ru": "Строить базар",
+            "en": "Build the bazaar"
+          },
+          "effects": [
+            {
+              "k": "trade",
+              "pct": 33
+            }
+          ],
+          "turns": 5
+        },
+        {
+          "text": {
+            "ru": "Строить мечеть",
+            "en": "Build a mosque"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "culture",
+              "pct": 33
+            }
+          ],
+          "turns": 5
+        }
+      ]
+    },
+    {
+      "id": "fleetLevy",
+      "title": {
+        "ru": "Новый флот",
+        "en": "A New Fleet"
+      },
+      "text": {
+        "ru": "Капудан-паша просит корабли.",
+        "en": "The grand admiral asks for ships."
+      },
+      "eras": [5, 6],
+      "options": [
+        {
+          "text": {
+            "ru": "Строить флот",
+            "en": "Build the fleet"
+          },
+          "effects": [
+            {
+              "k": "combat",
+              "vs": "naval",
+              "pct": 40
+            }
+          ],
+          "turns": 10
+        },
+        {
+          "text": {
+            "ru": "Укрепить казну",
+            "en": "Fill the treasury"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "gold",
+              "pct": 27
+            }
+          ],
+          "turns": 5
+        }
+      ]
     }
   ]
 }

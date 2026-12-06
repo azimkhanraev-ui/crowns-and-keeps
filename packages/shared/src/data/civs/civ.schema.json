@@ -3539,16 +3539,46 @@
           },
           "lines": {
             "type": "object",
-            "propertyNames": { "type": "string" },
-            "additionalProperties": {
-              "type": "object",
-              "properties": {
-                "ru": { "type": "string", "minLength": 1 },
-                "en": { "type": "string", "minLength": 1 }
+            "properties": {
+              "greeting": {
+                "type": "object",
+                "properties": {
+                  "ru": { "type": "string", "minLength": 1 },
+                  "en": { "type": "string", "minLength": 1 }
+                },
+                "required": ["ru", "en"],
+                "additionalProperties": false
               },
-              "required": ["ru", "en"],
-              "additionalProperties": false
-            }
+              "war": {
+                "type": "object",
+                "properties": {
+                  "ru": { "type": "string", "minLength": 1 },
+                  "en": { "type": "string", "minLength": 1 }
+                },
+                "required": ["ru", "en"],
+                "additionalProperties": false
+              },
+              "peace": {
+                "type": "object",
+                "properties": {
+                  "ru": { "type": "string", "minLength": 1 },
+                  "en": { "type": "string", "minLength": 1 }
+                },
+                "required": ["ru", "en"],
+                "additionalProperties": false
+              },
+              "defeat": {
+                "type": "object",
+                "properties": {
+                  "ru": { "type": "string", "minLength": 1 },
+                  "en": { "type": "string", "minLength": 1 }
+                },
+                "required": ["ru", "en"],
+                "additionalProperties": false
+              }
+            },
+            "required": ["greeting", "war", "peace", "defeat"],
+            "additionalProperties": false
           }
         },
         "required": [
@@ -3569,6 +3599,7 @@
       }
     },
     "events": {
+      "minItems": 3,
       "maxItems": 5,
       "type": "array",
       "items": {
@@ -3593,8 +3624,36 @@
             "required": ["ru", "en"],
             "additionalProperties": false
           },
+          "eras": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "anyOf": [
+                  { "type": "number", "const": 1 },
+                  { "type": "number", "const": 2 },
+                  { "type": "number", "const": 3 },
+                  { "type": "number", "const": 4 },
+                  { "type": "number", "const": 5 },
+                  { "type": "number", "const": 6 }
+                ]
+              },
+              {
+                "anyOf": [
+                  { "type": "number", "const": 1 },
+                  { "type": "number", "const": 2 },
+                  { "type": "number", "const": 3 },
+                  { "type": "number", "const": 4 },
+                  { "type": "number", "const": 5 },
+                  { "type": "number", "const": 6 }
+                ]
+              }
+            ],
+            "items": false,
+            "minItems": 2,
+            "maxItems": 2
+          },
           "options": {
-            "minItems": 1,
+            "minItems": 2,
             "maxItems": 3,
             "type": "array",
             "items": {
@@ -3610,6 +3669,7 @@
                   "additionalProperties": false
                 },
                 "effects": {
+                  "minItems": 1,
                   "type": "array",
                   "items": {
                     "oneOf": [
@@ -4086,7 +4146,7 @@
             }
           }
         },
-        "required": ["id", "title", "text", "options"],
+        "required": ["id", "title", "text", "eras", "options"],
         "additionalProperties": false
       }
     }

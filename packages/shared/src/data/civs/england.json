@@ -203,6 +203,35 @@
       "weakAgainst": {
         "ru": "Тяжёлой пехоты и осадных машин в ближнем бою.",
         "en": "Heavy infantry and siege engines at close quarters."
+      },
+      "ai": {
+        "economy": 5,
+        "science": 5,
+        "war": 9,
+        "expansion": 7,
+        "navy": 3,
+        "diplomacy": 4,
+        "edictWhen": "crisis",
+        "targets": ["neighbor", "weakest"],
+        "uniqueUnitUse": "defense"
+      },
+      "lines": {
+        "greeting": {
+          "ru": "Добро пожаловать ко двору.",
+          "en": "Welcome to our court."
+        },
+        "war": {
+          "ru": "Наши лучники уже в поле.",
+          "en": "Our archers are already in the field."
+        },
+        "peace": {
+          "ru": "Довольно сражений — время турниров.",
+          "en": "Enough battles — time for tournaments."
+        },
+        "defeat": {
+          "ru": "Корона уходит другому.",
+          "en": "The crown passes to another."
+        }
       }
     },
     {
@@ -325,7 +354,162 @@
       "weakAgainst": {
         "ru": "Сухопутного вторжения: пехота слаба и дорога.",
         "en": "Land invasion: the infantry is weak and costly."
+      },
+      "ai": {
+        "economy": 5,
+        "science": 5,
+        "war": 5,
+        "expansion": 6,
+        "navy": 9,
+        "diplomacy": 9,
+        "edictWhen": "peace",
+        "targets": ["coast", "rich"],
+        "uniqueUnitUse": "sea"
+      },
+      "lines": {
+        "greeting": {
+          "ru": "Наши корабли видели много берегов.",
+          "en": "Our ships have seen many shores."
+        },
+        "war": {
+          "ru": "Флот выйдет в море на рассвете.",
+          "en": "The fleet sails at dawn."
+        },
+        "peace": {
+          "ru": "Торговля полезнее войны.",
+          "en": "Trade serves better than war."
+        },
+        "defeat": {
+          "ru": "Сердце королевы не дрогнет и теперь.",
+          "en": "The queen’s heart will not falter even now."
+        }
       }
+    }
+  ],
+  "events": [
+    {
+      "id": "parliament",
+      "title": {
+        "ru": "Созыв парламента",
+        "en": "Summoning Parliament"
+      },
+      "text": {
+        "ru": "Нужны деньги, а общины хотят быть услышанными.",
+        "en": "Money is needed, and the Commons want a hearing."
+      },
+      "eras": [4, 6],
+      "options": [
+        {
+          "text": {
+            "ru": "Утвердить налог",
+            "en": "Grant the tax"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "gold",
+              "pct": 27
+            }
+          ],
+          "turns": 5
+        },
+        {
+          "text": {
+            "ru": "Выслушать жалобы",
+            "en": "Hear grievances"
+          },
+          "effects": [
+            {
+              "k": "stability",
+              "add": 2
+            }
+          ],
+          "turns": 7
+        }
+      ]
+    },
+    {
+      "id": "woolStaple",
+      "title": {
+        "ru": "Шерстяная пристань",
+        "en": "Wool Staple"
+      },
+      "text": {
+        "ru": "Купцы-шерстяники просят единый рынок вывоза.",
+        "en": "Wool merchants ask for a single export market."
+      },
+      "eras": [4, 5],
+      "options": [
+        {
+          "text": {
+            "ru": "Учредить пристань",
+            "en": "Found the staple"
+          },
+          "effects": [
+            {
+              "k": "trade",
+              "pct": 33
+            }
+          ],
+          "turns": 5
+        },
+        {
+          "text": {
+            "ru": "Ткать дома",
+            "en": "Weave at home"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "production",
+              "pct": 16
+            }
+          ],
+          "turns": 5
+        }
+      ]
+    },
+    {
+      "id": "archeryButts",
+      "title": {
+        "ru": "Стрельбища",
+        "en": "Archery Butts"
+      },
+      "text": {
+        "ru": "Указ велит мужчинам упражняться в стрельбе по воскресеньям.",
+        "en": "A decree bids men practise archery on Sundays."
+      },
+      "eras": [4, 5],
+      "options": [
+        {
+          "text": {
+            "ru": "Строго соблюдать",
+            "en": "Enforce it"
+          },
+          "effects": [
+            {
+              "k": "combat",
+              "vs": "ranged",
+              "pct": 20
+            }
+          ],
+          "turns": 10
+        },
+        {
+          "text": {
+            "ru": "Ярмарка вместо стрельб",
+            "en": "A fair instead"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "gold",
+              "pct": 27
+            }
+          ],
+          "turns": 5
+        }
+      ]
     }
   ]
 }

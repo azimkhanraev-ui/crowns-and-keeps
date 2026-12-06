@@ -207,7 +207,163 @@
       "weakAgainst": {
         "ru": "Затяжной войны и коалиций: усталость от войн растёт быстро.",
         "en": "Long wars and coalitions: war fatigue builds fast."
+      },
+      "ai": {
+        "economy": 8,
+        "science": 5,
+        "war": 9,
+        "expansion": 7,
+        "navy": 3,
+        "diplomacy": 4,
+        "edictWhen": "war",
+        "targets": ["neighbor", "weakest"],
+        "uniqueUnitUse": "siege"
+      },
+      "lines": {
+        "greeting": {
+          "ru": "Приветствую. Европа меняется.",
+          "en": "Greetings. Europe is changing."
+        },
+        "war": {
+          "ru": "Армия выступает.",
+          "en": "The army marches."
+        },
+        "peace": {
+          "ru": "Мир — и новый кодекс.",
+          "en": "Peace — and a new code."
+        },
+        "defeat": {
+          "ru": "Даже у победителей бывает Ватерлоо.",
+          "en": "Even victors meet their Waterloo."
+        }
       }
+    }
+  ],
+  "events": [
+    {
+      "id": "salon",
+      "title": {
+        "ru": "Салон",
+        "en": "The Salon"
+      },
+      "text": {
+        "ru": "Философы собираются в парижском салоне.",
+        "en": "Philosophers gather in a Paris salon."
+      },
+      "eras": [6, 6],
+      "options": [
+        {
+          "text": {
+            "ru": "Поддержать",
+            "en": "Support them"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "science",
+              "pct": 20
+            }
+          ],
+          "turns": 5
+        },
+        {
+          "text": {
+            "ru": "Устроить выставку",
+            "en": "Hold an exhibition"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "culture",
+              "pct": 33
+            }
+          ],
+          "turns": 5
+        }
+      ]
+    },
+    {
+      "id": "metric",
+      "title": {
+        "ru": "Новые меры",
+        "en": "New Measures"
+      },
+      "text": {
+        "ru": "Учёные предлагают единые меры длины и веса.",
+        "en": "Scientists propose common measures of length and weight."
+      },
+      "eras": [6, 6],
+      "options": [
+        {
+          "text": {
+            "ru": "Ввести меры",
+            "en": "Adopt them"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "production",
+              "pct": 16
+            }
+          ],
+          "turns": 5
+        },
+        {
+          "text": {
+            "ru": "Отложить",
+            "en": "Postpone"
+          },
+          "effects": [
+            {
+              "k": "stability",
+              "add": 2
+            }
+          ],
+          "turns": 7
+        }
+      ]
+    },
+    {
+      "id": "telegraph",
+      "title": {
+        "ru": "Оптический телеграф",
+        "en": "Optical Telegraph"
+      },
+      "text": {
+        "ru": "Изобретатель предлагает башни с семафорами.",
+        "en": "An inventor proposes semaphore towers."
+      },
+      "eras": [6, 6],
+      "options": [
+        {
+          "text": {
+            "ru": "Строить башни",
+            "en": "Build the towers"
+          },
+          "effects": [
+            {
+              "k": "moves",
+              "who": "land",
+              "add": 1
+            }
+          ],
+          "turns": 4
+        },
+        {
+          "text": {
+            "ru": "Отдать заказ армии",
+            "en": "Give it to the army"
+          },
+          "effects": [
+            {
+              "k": "combat",
+              "vs": "all",
+              "pct": 16
+            }
+          ],
+          "turns": 5
+        }
+      ]
     }
   ]
 }

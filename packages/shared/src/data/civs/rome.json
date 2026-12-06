@@ -207,6 +207,35 @@
       "weakAgainst": {
         "ru": "Поздних держав, переживших натиск, и конных армий на просторе.",
         "en": "Late empires that survive the onslaught, and cavalry armies in open country."
+      },
+      "ai": {
+        "economy": 5,
+        "science": 5,
+        "war": 9,
+        "expansion": 7,
+        "navy": 3,
+        "diplomacy": 4,
+        "edictWhen": "war",
+        "targets": ["neighbor", "weakest"],
+        "uniqueUnitUse": "spearhead"
+      },
+      "lines": {
+        "greeting": {
+          "ru": "Приветствую. Рим помнит друзей.",
+          "en": "Greetings. Rome remembers its friends."
+        },
+        "war": {
+          "ru": "Жребий брошен.",
+          "en": "The die is cast."
+        },
+        "peace": {
+          "ru": "Мир на наших условиях.",
+          "en": "Peace, on our terms."
+        },
+        "defeat": {
+          "ru": "И это тоже войдёт в мои записки.",
+          "en": "This too will go into my commentaries."
+        }
       }
     },
     {
@@ -280,7 +309,162 @@
       "weakAgainst": {
         "ru": "Быстрой агрессии в начале, пока армия мала.",
         "en": "Fast early aggression while the army is small."
+      },
+      "ai": {
+        "economy": 8,
+        "science": 5,
+        "war": 5,
+        "expansion": 6,
+        "navy": 3,
+        "diplomacy": 4,
+        "edictWhen": "crisis",
+        "targets": ["leader"],
+        "uniqueUnitUse": "spearhead"
+      },
+      "lines": {
+        "greeting": {
+          "ru": "Пусть боги хранят ваш город.",
+          "en": "May the gods keep your city."
+        },
+        "war": {
+          "ru": "Мы долго терпели.",
+          "en": "We have been patient long enough."
+        },
+        "peace": {
+          "ru": "Двери храма Януса закрыты.",
+          "en": "The doors of Janus are closed."
+        },
+        "defeat": {
+          "ru": "Хорошо ли я сыграл свою роль?",
+          "en": "Did I play my part well?"
+        }
       }
+    }
+  ],
+  "events": [
+    {
+      "id": "triumph",
+      "title": {
+        "ru": "Триумф",
+        "en": "Triumph"
+      },
+      "text": {
+        "ru": "Сенат решает, давать ли полководцу триумф.",
+        "en": "The Senate debates granting a general a triumph."
+      },
+      "eras": [1, 3],
+      "options": [
+        {
+          "text": {
+            "ru": "Дать триумф",
+            "en": "Grant it"
+          },
+          "effects": [
+            {
+              "k": "stability",
+              "add": 2
+            }
+          ],
+          "turns": 7
+        },
+        {
+          "text": {
+            "ru": "Отправить в новый поход",
+            "en": "Send him on campaign"
+          },
+          "effects": [
+            {
+              "k": "combat",
+              "vs": "infantry",
+              "pct": 20
+            }
+          ],
+          "turns": 10
+        }
+      ]
+    },
+    {
+      "id": "aqueductProject",
+      "title": {
+        "ru": "Новый акведук",
+        "en": "A New Aqueduct"
+      },
+      "text": {
+        "ru": "Цензоры предлагают провести воду в город.",
+        "en": "The censors propose bringing water to the city."
+      },
+      "eras": [2, 3],
+      "options": [
+        {
+          "text": {
+            "ru": "Строить",
+            "en": "Build it"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "food",
+              "pct": 20
+            }
+          ],
+          "turns": 5
+        },
+        {
+          "text": {
+            "ru": "Чеканить монету",
+            "en": "Mint coin"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "gold",
+              "pct": 27
+            }
+          ],
+          "turns": 5
+        }
+      ]
+    },
+    {
+      "id": "grainDole",
+      "title": {
+        "ru": "Хлебные раздачи",
+        "en": "Grain Dole"
+      },
+      "text": {
+        "ru": "Народ на форуме требует хлеба.",
+        "en": "The crowd in the forum demands bread."
+      },
+      "eras": [2, 3],
+      "options": [
+        {
+          "text": {
+            "ru": "Продать зерно",
+            "en": "Sell the grain"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "gold",
+              "pct": 27
+            }
+          ],
+          "turns": 5
+        },
+        {
+          "text": {
+            "ru": "Раздать хлеб",
+            "en": "Hand out bread"
+          },
+          "effects": [
+            {
+              "k": "stability",
+              "add": 2
+            }
+          ],
+          "turns": 7
+        }
+      ]
     }
   ]
 }

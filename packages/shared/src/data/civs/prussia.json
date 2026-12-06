@@ -199,7 +199,163 @@
       "weakAgainst": {
         "ru": "Долгой войны против нескольких соседей: армия дорога.",
         "en": "A long war against several neighbours: the army is costly."
+      },
+      "ai": {
+        "economy": 5,
+        "science": 5,
+        "war": 9,
+        "expansion": 7,
+        "navy": 3,
+        "diplomacy": 4,
+        "edictWhen": "war",
+        "targets": ["neighbor", "weakest"],
+        "uniqueUnitUse": "spearhead"
+      },
+      "lines": {
+        "greeting": {
+          "ru": "Добро пожаловать в Сан-Суси.",
+          "en": "Welcome to Sanssouci."
+        },
+        "war": {
+          "ru": "Пехота, косым строем — вперёд!",
+          "en": "Infantry, oblique order — forward!"
+        },
+        "peace": {
+          "ru": "Государь — первый слуга государства.",
+          "en": "The ruler is the first servant of the state."
+        },
+        "defeat": {
+          "ru": "Флейта звучит тише.",
+          "en": "The flute plays softer now."
+        }
       }
+    }
+  ],
+  "events": [
+    {
+      "id": "potato",
+      "title": {
+        "ru": "Картофельный указ",
+        "en": "Potato Decree"
+      },
+      "text": {
+        "ru": "Король велит сажать картофель.",
+        "en": "The king orders potatoes to be planted."
+      },
+      "eras": [6, 6],
+      "options": [
+        {
+          "text": {
+            "ru": "Сажать картофель",
+            "en": "Plant potatoes"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "food",
+              "pct": 20
+            }
+          ],
+          "turns": 5
+        },
+        {
+          "text": {
+            "ru": "Продать зерно",
+            "en": "Sell the grain"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "gold",
+              "pct": 27
+            }
+          ],
+          "turns": 5
+        }
+      ]
+    },
+    {
+      "id": "oderBruch",
+      "title": {
+        "ru": "Осушение болот",
+        "en": "Draining the Marshes"
+      },
+      "text": {
+        "ru": "Инженеры предлагают осушить пойму реки.",
+        "en": "Engineers propose draining the river marsh."
+      },
+      "eras": [6, 6],
+      "options": [
+        {
+          "text": {
+            "ru": "Осушить",
+            "en": "Drain them"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "production",
+              "pct": 16
+            }
+          ],
+          "turns": 5
+        },
+        {
+          "text": {
+            "ru": "Строить крепость",
+            "en": "Build a fortress"
+          },
+          "effects": [
+            {
+              "k": "combat",
+              "vs": "all",
+              "pct": 16
+            }
+          ],
+          "turns": 5
+        }
+      ]
+    },
+    {
+      "id": "flutes",
+      "title": {
+        "ru": "Концерт в Сан-Суси",
+        "en": "Concert at Sanssouci"
+      },
+      "text": {
+        "ru": "Король играет на флейте для гостей.",
+        "en": "The king plays the flute for guests."
+      },
+      "eras": [6, 6],
+      "options": [
+        {
+          "text": {
+            "ru": "Пригласить послов",
+            "en": "Invite envoys"
+          },
+          "effects": [
+            {
+              "k": "rule",
+              "id": "instantRelations"
+            }
+          ],
+          "turns": 0
+        },
+        {
+          "text": {
+            "ru": "Пригласить учёных",
+            "en": "Invite scholars"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "science",
+              "pct": 20
+            }
+          ],
+          "turns": 5
+        }
+      ]
     }
   ]
 }

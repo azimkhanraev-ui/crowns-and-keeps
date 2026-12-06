@@ -2,10 +2,14 @@ import type { GameState, PlayerId } from '../core/state';
 import { isLandPassable, landMoveCost } from './terrainRules';
 import { canStopAt, planPath } from './units';
 import { updateExplored } from './fog';
+import { chooseEvent } from './civEvents';
 
 /** Все действия игроков и ботов — только через команды. */
 export type Command =
-  { type: 'endTurn' } | { type: 'cancelEndTurn' } | { type: 'moveUnit'; unitId: number; to: number };
+  | { type: 'endTurn' }
+  | { type: 'cancelEndTurn' }
+  | { type: 'moveUnit'; unitId: number; to: number }
+  | { type: 'chooseEvent'; option: number };
 
 export type CommandType = Command['type'];
 
@@ -52,6 +56,8 @@ export function applyCommand(state: GameState, playerId: PlayerId, cmd: Command)
       return { ok: true, events: [] };
     case 'moveUnit':
       return moveUnit(state, playerId, cmd.unitId, cmd.to);
+    case 'chooseEvent':
+      return chooseEvent(state, player, cmd.option);
     default: {
       const never: never = cmd;
       return fail(`error.unknownCommand:${(never as { type: string }).type}`);

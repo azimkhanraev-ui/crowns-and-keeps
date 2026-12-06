@@ -1,7 +1,10 @@
 {
   "$schema": "./civ.schema.json",
   "id": "franks",
-  "name": { "ru": "Франки", "en": "Franks" },
+  "name": {
+    "ru": "Франки",
+    "en": "Franks"
+  },
   "color": "#1f4e9c",
   "arms": {
     "field": "azure",
@@ -17,32 +20,68 @@
   "bonuses": [
     {
       "id": "chivalry",
-      "name": { "ru": "Рыцарство", "en": "Chivalry" },
+      "name": {
+        "ru": "Рыцарство",
+        "en": "Chivalry"
+      },
       "text": {
         "ru": "Кавалерия на 10% сильнее и набирает опыт вдвое быстрее.",
         "en": "Cavalry is 10% stronger and gains experience twice as fast."
       },
       "effects": [
-        { "k": "rule", "id": "chivalry" },
-        { "k": "combat", "vs": "cavalry", "pct": 10 }
+        {
+          "k": "rule",
+          "id": "chivalry"
+        },
+        {
+          "k": "combat",
+          "vs": "cavalry",
+          "pct": 10
+        }
       ]
     },
     {
       "id": "vassalOath",
-      "name": { "ru": "Вассальная присяга", "en": "Oath of Fealty" },
-      "text": { "ru": "Вассалы присылают ополчение.", "en": "Vassals send levies." },
-      "effects": [{ "k": "rule", "id": "vassalLevies" }]
+      "name": {
+        "ru": "Вассальная присяга",
+        "en": "Oath of Fealty"
+      },
+      "text": {
+        "ru": "Вассалы присылают ополчение.",
+        "en": "Vassals send levies."
+      },
+      "effects": [
+        {
+          "k": "rule",
+          "id": "vassalLevies"
+        }
+      ]
     }
   ],
   "penalty": {
     "id": "costlyArmy",
-    "name": { "ru": "Дорогая армия", "en": "Costly Army" },
-    "text": { "ru": "Содержание армии на 30% дороже.", "en": "Army upkeep is 30% higher." },
-    "effects": [{ "k": "upkeep", "what": "units", "pct": 30 }]
+    "name": {
+      "ru": "Дорогая армия",
+      "en": "Costly Army"
+    },
+    "text": {
+      "ru": "Содержание армии на 30% дороже.",
+      "en": "Army upkeep is 30% higher."
+    },
+    "effects": [
+      {
+        "k": "upkeep",
+        "what": "units",
+        "pct": 30
+      }
+    ]
   },
   "uniqueUnit": {
     "id": "paladin",
-    "name": { "ru": "Паладин", "en": "Paladin" },
+    "name": {
+      "ru": "Паладин",
+      "en": "Paladin"
+    },
     "text": {
       "ru": "Тяжёлый конный воин, который не отступает. Сильнее и крепче тяжёлого всадника, но медленнее и дороже.",
       "en": "A heavy mounted warrior who never retreats. Stronger and tougher than a Heavy Horseman, but slower and more expensive."
@@ -62,21 +101,44 @@
   },
   "uniqueBuilding": {
     "id": "tourneyField",
-    "name": { "ru": "Турнирное поле", "en": "Tourney Field" },
-    "text": { "ru": "Опыт кавалерии и престиж.", "en": "Cavalry experience and prestige." },
+    "name": {
+      "ru": "Турнирное поле",
+      "en": "Tourney Field"
+    },
+    "text": {
+      "ru": "Опыт кавалерии и престиж.",
+      "en": "Cavalry experience and prestige."
+    },
     "replaces": "stable",
     "cost": 70,
     "effects": [
-      { "k": "xp", "who": "cavalry", "n": 20 },
-      { "k": "flat", "res": "influence", "n": 1 }
+      {
+        "k": "xp",
+        "who": "cavalry",
+        "n": 20
+      },
+      {
+        "k": "flat",
+        "res": "influence",
+        "n": 1
+      }
     ]
   },
   "leaders": [
     {
       "id": "charlemagne",
-      "name": { "ru": "Карл Великий", "en": "Charlemagne" },
-      "years": { "ru": "747/748–814", "en": "747/748–814" },
-      "title": { "ru": "Король франков, император", "en": "King of the Franks, Emperor" },
+      "name": {
+        "ru": "Карл Великий",
+        "en": "Charlemagne"
+      },
+      "years": {
+        "ru": "747/748–814",
+        "en": "747/748–814"
+      },
+      "title": {
+        "ru": "Король франков, император",
+        "en": "King of the Franks, Emperor"
+      },
       "archetypes": ["builder", "conqueror"],
       "peak": [3, 3],
       "difficulty": 1,
@@ -86,26 +148,46 @@
       },
       "bonus": {
         "id": "carolingianRenaissance",
-        "name": { "ru": "Каролингское возрождение", "en": "Carolingian Renaissance" },
+        "name": {
+          "ru": "Каролингское возрождение",
+          "en": "Carolingian Renaissance"
+        },
         "text": {
           "ru": "+10% науки. В эпохи I–II поселенцы на 25% дешевле.",
           "en": "+10% science. Settlers are 25% cheaper in eras I–II."
         },
         "effects": [
-          { "k": "yield", "res": "science", "pct": 10 },
-          { "k": "cost", "what": "settlers", "pct": -25, "eras": [1, 2] }
+          {
+            "k": "yield",
+            "res": "science",
+            "pct": 10
+          },
+          {
+            "k": "cost",
+            "what": "settlers",
+            "pct": -25,
+            "eras": [1, 2]
+          }
         ]
       },
       "edict": {
         "id": "capitulary",
-        "name": { "ru": "Капитулярий", "en": "Capitulary" },
+        "name": {
+          "ru": "Капитулярий",
+          "en": "Capitulary"
+        },
         "text": {
           "ru": "В каждом городе появляется отряд ополчения, на 6 ходов стабильность +2.",
           "en": "Every city raises a militia unit; +2 stability for 6 turns."
         },
         "cooldown": 12,
         "duration": 6,
-        "effects": [{ "k": "stability", "add": 2 }],
+        "effects": [
+          {
+            "k": "stability",
+            "add": 2
+          }
+        ],
         "instant": ["instantMilitia"]
       },
       "goodAgainst": {
@@ -115,7 +197,162 @@
       "weakAgainst": {
         "ru": "Пикинёров и затяжной войны: армия дорога в содержании.",
         "en": "Pikemen and long wars: the army is costly to maintain."
+      },
+      "ai": {
+        "economy": 8,
+        "science": 5,
+        "war": 9,
+        "expansion": 7,
+        "navy": 3,
+        "diplomacy": 4,
+        "edictWhen": "war",
+        "targets": ["neighbor", "weakest"],
+        "uniqueUnitUse": "raids"
+      },
+      "lines": {
+        "greeting": {
+          "ru": "Да хранит вас мир под нашей рукой.",
+          "en": "May peace keep you under our hand."
+        },
+        "war": {
+          "ru": "Мечи франков решат этот спор.",
+          "en": "Frankish swords will settle this."
+        },
+        "peace": {
+          "ru": "Пусть будет мир и учение.",
+          "en": "Let there be peace and learning."
+        },
+        "defeat": {
+          "ru": "Королевство переживёт и это.",
+          "en": "The kingdom will outlast even this."
+        }
       }
+    }
+  ],
+  "events": [
+    {
+      "id": "fieldOfMay",
+      "title": {
+        "ru": "Майское поле",
+        "en": "Field of May"
+      },
+      "text": {
+        "ru": "Знать съехалась на весенний смотр войска.",
+        "en": "The nobles gather for the spring muster."
+      },
+      "eras": [2, 4],
+      "options": [
+        {
+          "text": {
+            "ru": "Провести смотр конницы",
+            "en": "Review the cavalry"
+          },
+          "effects": [
+            {
+              "k": "combat",
+              "vs": "cavalry",
+              "pct": 20
+            }
+          ],
+          "turns": 10
+        },
+        {
+          "text": {
+            "ru": "Обсудить законы",
+            "en": "Discuss the laws"
+          },
+          "effects": [
+            {
+              "k": "stability",
+              "add": 2
+            }
+          ],
+          "turns": 7
+        }
+      ]
+    },
+    {
+      "id": "palaceSchool",
+      "title": {
+        "ru": "Дворцовая школа",
+        "en": "Palace School"
+      },
+      "text": {
+        "ru": "Учёные со всей Европы просят покровительства.",
+        "en": "Scholars from across Europe seek patronage."
+      },
+      "eras": [3, 4],
+      "options": [
+        {
+          "text": {
+            "ru": "Открыть школу",
+            "en": "Open the school"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "science",
+              "pct": 20
+            }
+          ],
+          "turns": 5
+        },
+        {
+          "text": {
+            "ru": "Переписать книги",
+            "en": "Copy the books"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "culture",
+              "pct": 33
+            }
+          ],
+          "turns": 5
+        }
+      ]
+    },
+    {
+      "id": "missiDominici",
+      "title": {
+        "ru": "Посланцы государя",
+        "en": "The Sovereign's Envoys"
+      },
+      "text": {
+        "ru": "Пары посланцев объезжают графства и проверяют судей.",
+        "en": "Pairs of envoys tour the counties and inspect the judges."
+      },
+      "eras": [3, 5],
+      "options": [
+        {
+          "text": {
+            "ru": "Собрать недоимки",
+            "en": "Collect arrears"
+          },
+          "effects": [
+            {
+              "k": "yield",
+              "res": "gold",
+              "pct": 27
+            }
+          ],
+          "turns": 5
+        },
+        {
+          "text": {
+            "ru": "Наказать произвол",
+            "en": "Curb abuses"
+          },
+          "effects": [
+            {
+              "k": "stability",
+              "add": 2
+            }
+          ],
+          "turns": 7
+        }
+      ]
     }
   ]
 }
