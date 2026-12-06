@@ -12,6 +12,7 @@
 npm install
 npm run dev          # клиент: http://localhost:5173
 npm run dev:server   # сервер (онлайн-режим): ws://localhost:8787, проверка: /health
+npm run dev:site     # сайт игры: http://localhost:4321
 ```
 
 ## Команды
@@ -29,6 +30,7 @@ npm run dev:server   # сервер (онлайн-режим): ws://localhost:87
 - `packages/shared` — игровая логика (детерминированная, без DOM), данные баланса (`src/data`), i18n.
 - `apps/client` — Vite + PixiJS + Preact; движок одиночной игры в Web Worker.
 - `apps/server` — Node.js + WebSocket.
+- `apps/site` — сайт игры на Astro (скачивание, игра в браузере, энциклопедия). Устройство и деплой — [docs/SITE.md](docs/SITE.md).
 
 ## Управление
 

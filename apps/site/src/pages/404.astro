@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import Arms from '../components/Arms.astro';
+import { localeHref, useT } from '../i18n';
+
+const t = useT('ru');
+const te = useT('en');
+const arms = { field: 'argent', second: 'sable', division: 'plain', charge: 'key', chargeTincture: 'sable' } as const;
+---
+
+<Base lang="ru" route="/404/" title={t('404.title')} noindex>
+  <section class="section">
+    <div class="container section-head">
+      <Arms arms={arms} uid="nf" size="lg" />
+      <h1>{t('404.title')}</h1>
+      <p class="lead">{t('404.text')}</p>
+      <p><a class="btn btn-primary" href={localeHref('ru', '/')}>{t('404.home')}</a></p>
+      <p lang="en">{te('404.text')} <a href={localeHref('en', '/')}>{te('404.home')}</a></p>
+    </div>
+  </section>
+</Base>

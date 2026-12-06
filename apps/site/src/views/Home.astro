@@ -1,6 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import Arms from '../components/Arms.astro';
+import Banners from '../components/Banners.astro';
+import Ornament from '../components/Ornament.astro';
+import Screenshots from '../components/Screenshots.astro';
+import { KINGDOMS } from '@ck/shared';
+import { FEATURES } from '../data/features';
 import { localeHref, useT, type Locale } from '../i18n';
 
 interface Props {
@@ -8,19 +13,380 @@ interface Props {
 }
 const { lang } = Astro.props;
 const t = useT(lang);
-const arms = { field: 'gules', second: 'or', division: 'chief', charge: 'crown', chargeTincture: 'or' } as const;
+const heroArms = { field: 'gules', second: 'or', division: 'chief', charge: 'crown', chargeTincture: 'or' } as const;
+const downloadHref = localeHref(lang, '/download/');
+const faq = [1, 2, 3, 4, 5, 6];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: t('site.name'),
+  alternateName: lang === 'ru' ? 'Crowns & Keeps' : 'Короны и Крепости',
+  applicationCategory: 'GameApplication',
+  applicationSubCategory: 'Strategy',
+  operatingSystem: 'Windows, macOS, Linux, Web browser',
+  description: t('site.description'),
+  inLanguage: ['ru', 'en'],
+  url: new URL(localeHref(lang, '/'), Astro.site).href,
+  image: new URL(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/og/${lang}.png`, Astro.site).href,
+};
 ---
 
-<Base lang={lang} route="/">
-  <section class="section">
-    <div class="container section-head">
-      <Arms arms={arms} uid="hero" size="xl" />
+<Base lang={lang} route="/" jsonLd={jsonLd}>
+  <section class="hero">
+    <Banners />
+    <div class="container hero-inner">
+      <Arms arms={heroArms} uid="hero" size="xl" class="hero-arms" />
       <h1>{t('site.name')}</h1>
-      <p class="lead">{t('site.tagline')}</p>
-      <p>
-        <a class="btn btn-primary" href={localeHref(lang, '/download/')}>{t('hero.downloadAll')}</a>
-        <a class="btn btn-secondary" href={localeHref(lang, '/play/')}>{t('hero.play')}</a>
-      </p>
+      <p class="lead hero-tagline">{t('site.tagline')}</p>
+      <div class="hero-actions">
+        <a
+          class="btn btn-primary"
+          href={downloadHref}
+          data-download-os
+          data-label-windows={t('hero.download', { os: t('os.windows') })}
+          data-label-macos={t('hero.download', { os: t('os.macos') })}
+          data-label-linux={t('hero.download', { os: t('os.linux') })}
+        >
+          <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12 3v12 M7 10l5 5 5-5 M4 20h16"></path>
+          </svg>
+          <span data-download-label>{t('hero.downloadAll')}</span>
+        </a>
+        <a class="btn btn-secondary" href={localeHref(lang, '/play/')}>
+          <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M7 4l13 8-13 8z"></path>
+          </svg>
+          {t('hero.play')}
+        </a>
+      </div>
+      <p class="hero-all"><a href={downloadHref}>{t('hero.allPlatforms')}</a></p>
+      <p class="notice hero-status">{t('hero.status')}</p>
+    </div>
+  </section>
+
+  <section class="section" id="features" aria-labelledby="features-title">
+    <div class="container">
+      <div class="section-head">
+        <Ornament />
+        <h2 id="features-title">{t('features.title')}</h2>
+      </div>
+      <ul class="grid features" role="list">
+        {
+          FEATURES.map((f) => (
+            <li class="card parchment reveal feature">
+              <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d={f.icon} />
+              </svg>
+              <h3>{t(`feature.${f.id}.title`)}</h3>
+              <p>{t(`feature.${f.id}.text`)}</p>
+              <span class:list={['badge', f.status === 'ready' ? 'badge-ready' : 'badge-soon']}>
+                {f.status === 'ready' ? t('features.ready') : `${t('features.planned')} · ${f.stage}`}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="kingdoms" aria-labelledby="kingdoms-title">
+    <div class="container">
+      <div class="section-head">
+        <Ornament />
+        <h2 id="kingdoms-title">{t('kingdoms.title')}</h2>
+        <p>{t('kingdoms.lead')}</p>
+        <p class="notice">{t('kingdoms.note')}</p>
+      </div>
+      <ul class="kingdoms" role="list">
+        {
+          KINGDOMS.map((k) => (
+            <li class="kingdom parchment reveal">
+              <div class="kingdom-head">
+                <Arms arms={k.arms} uid={`k-${k.id}`} size="lg" title={t(`kingdom.${k.id}.name`)} />
+                <div>
+                  <h3>{t(`kingdom.${k.id}.name`)}</h3>
+                  <p class="motto">{t(`kingdom.${k.id}.motto`)}</p>
+                  {k.beginnerFriendly && <span class="badge badge-ready">{t('kingdom.beginner')}</span>}
+                </div>
+              </div>
+              <dl class="kingdom-traits">
+                <dt>{t('kingdoms.bonuses')}</dt>
+                <dd>{t(`kingdom.${k.id}.bonus1`)}</dd>
+                <dd>{t(`kingdom.${k.id}.bonus2`)}</dd>
+                <dt>{t('kingdoms.penalty')}</dt>
+                <dd>{t(`kingdom.${k.id}.penalty`)}</dd>
+                <dt>{t('kingdoms.unique')}</dt>
+                <dd>{t(`kingdom.${k.id}.unit`)}</dd>
+                <dd>{t(`kingdom.${k.id}.building`)}</dd>
+                <dt>{t('kingdoms.edict')}</dt>
+                <dd>{t(`kingdom.${k.id}.edict`)}</dd>
+              </dl>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="modes" aria-labelledby="modes-title">
+    <div class="container">
+      <div class="section-head">
+        <Ornament />
+        <h2 id="modes-title">{t('modes.title')}</h2>
+      </div>
+      <ul class="grid" role="list">
+        {
+          ['single', 'online', 'custom'].map((m) => (
+            <li class="card parchment reveal">
+              <h3>{t(`modes.${m}.title`)}</h3>
+              <p>{t(`modes.${m}.text`)}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="screenshots" aria-labelledby="shots-title">
+    <div class="container">
+      <div class="section-head">
+        <Ornament />
+        <h2 id="shots-title">{t('shots.title')}</h2>
+      </div>
+      <Screenshots lang={lang} />
+    </div>
+  </section>
+
+  <section class="section" id="requirements" aria-labelledby="req-title">
+    <div class="container">
+      <div class="section-head">
+        <Ornament />
+        <h2 id="req-title">{t('req.title')}</h2>
+      </div>
+      <ul class="grid" role="list">
+        <li class="card parchment reveal">
+          <h3>{t('req.browser.title')}</h3>
+          <p>{t('req.browser.text')}</p>
+        </li>
+        <li class="card parchment reveal">
+          <h3>{t('req.desktop.title')}</h3>
+          <p>{t('req.desktop.text')}</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="faq" aria-labelledby="faq-title">
+    <div class="container narrow">
+      <div class="section-head">
+        <Ornament />
+        <h2 id="faq-title">{t('faq.title')}</h2>
+      </div>
+      <div class="faq">
+        {
+          faq.map((n) => (
+            <details class="parchment">
+              <summary>{t(`faq.q${n}`)}</summary>
+              <p>{t(`faq.a${n}`)}</p>
+            </details>
+          ))
+        }
+      </div>
     </div>
   </section>
 </Base>
+
+<script>
+  import '../scripts/hero-download';
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(3rem, 2rem + 5vw, 7rem) 0 clamp(2.5rem, 2rem + 3vw, 5rem);
+    border-bottom: 1px solid var(--line);
+    background:
+      radial-gradient(ellipse at 50% 30%, light-dark(rgb(255 250 235 / 0.7), rgb(120 70 20 / 0.25)), transparent 65%),
+      var(--bg-deep);
+  }
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  :global(.hero-arms) {
+    margin-bottom: 1rem;
+  }
+  .hero h1 {
+    margin-bottom: 0.2em;
+  }
+  .hero-tagline {
+    max-width: 40rem;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 0.75rem;
+  }
+  .btn-icon {
+    width: 1.2em;
+    height: 1.2em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .hero-all {
+    margin: 0.9rem 0 1.5rem;
+  }
+  .hero-status {
+    max-width: 44rem;
+    text-align: left;
+    font-size: 0.95em;
+  }
+
+  .section-alt {
+    background: color-mix(in srgb, var(--bg-deep) 55%, transparent);
+    border-block: 1px solid color-mix(in srgb, var(--line) 50%, transparent);
+  }
+  .narrow {
+    max-width: 52rem;
+  }
+
+  .features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .feature {
+    display: flex;
+    flex-direction: column;
+  }
+  .feature p {
+    flex: 1;
+  }
+  .feature .badge {
+    align-self: flex-start;
+    margin-top: 0.75rem;
+  }
+  .feature-icon {
+    width: 2.4rem;
+    height: 2.4rem;
+    margin-bottom: 0.5rem;
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .kingdoms {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  }
+  .kingdom {
+    padding: 1.4rem 1.5rem;
+  }
+  .kingdom-head {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 0.75rem;
+  }
+  .kingdom-head h3 {
+    margin: 0;
+  }
+  .motto {
+    margin: 0 0 0.35rem;
+    font-style: italic;
+    color: var(--ink-soft);
+  }
+  .kingdom-traits {
+    margin: 0;
+    font-size: 0.95em;
+  }
+  .kingdom-traits dt {
+    margin-top: 0.6rem;
+    font-family: var(--font-head);
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .kingdom-traits dd {
+    margin: 0;
+    padding-left: 1rem;
+    position: relative;
+  }
+  .kingdom-traits dd::before {
+    content: '';
+    position: absolute;
+    left: 0.1rem;
+    top: 0.65em;
+    width: 0.4rem;
+    height: 0.4rem;
+    transform: rotate(45deg);
+    background: var(--gold);
+  }
+
+  .faq {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .faq details {
+    padding: 0.25rem 1.25rem;
+  }
+  .faq summary {
+    cursor: pointer;
+    padding: 0.75rem 0;
+    font-weight: 600;
+  }
+  .faq details p {
+    margin-top: 0;
+  }
+
+  :global(.shots) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 28rem), 1fr));
+  }
+  :global(.shot figure) {
+    margin: 0;
+    padding: 0.6rem;
+  }
+  :global(.shot img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+  }
+  :global(.shot figcaption) {
+    padding: 0.5rem 0.25rem 0.1rem;
+    color: var(--ink-soft);
+    font-size: 0.95em;
+  }
+  :global(.shots-soon) {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 2rem;
+    text-align: center;
+    color: var(--ink-soft);
+  }
+  :global(.shots-soon svg) {
+    width: 7rem;
+    color: var(--line);
+  }
+</style>

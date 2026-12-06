@@ -135,5 +135,5 @@ GitHub Actions: release.yml (on push tag v*.*.*)
 ## 9. Статус
 
 - [x] S0
-- [ ] S1
+- [x] S1 (Lighthouse локально: 100/100/100/100 на / и /en/)
 - [ ] S2 … S6

@@ -124,4 +124,11 @@ export const en: Record<string, string> = {
   'page.download.title': 'Download',
   'page.play.title': 'Play in the browser',
   'page.notReady': 'This section is still in the works.',
+  '404.title': 'These lands are not on the map',
+  '404.text': 'The royal cartographers know no such page. Perhaps the spring flood washed it away.',
+  '404.home': 'Return to the capital',
+  'shot.menu': 'Main menu',
+  'shot.setup': 'Game setup',
+  'shot.game': 'The start of a game',
+  'shot.huge': 'A huge map without fog of war',
 };

@@ -1,0 +1,23 @@
+---
+import { KINGDOMS, armsToSvg } from '@ck/shared';
+
+/** Декоративные знамёна королевств, слегка колышутся (отключается при prefers-reduced-motion). */
+const picks = ['franks', 'byzantium', 'england', 'rus'] as const;
+const banners = picks.map((id) => KINGDOMS.find((k) => k.id === id)!);
+const hex = (c: number) => `#${c.toString(16).padStart(6, '0')}`;
+---
+
+<div class="banners" aria-hidden="true">
+  {
+    banners.map((k, i) => (
+      <svg class={`banner banner-${i}`} viewBox="0 0 60 150" focusable="false">
+        <rect x="0" y="4" width="60" height="5" rx="2" fill="#6b4a22" />
+        <circle cx="2" cy="6.5" r="4" fill="#c99a2e" />
+        <circle cx="58" cy="6.5" r="4" fill="#c99a2e" />
+        <path d="M6 9 H54 V128 L30 146 L6 128 Z" fill={hex(k.color)} stroke="#2a1d10" stroke-width="1.5" />
+        <path d="M6 9 H54 V18 H6 Z" fill="#000" opacity="0.18" />
+        <Fragment set:html={armsToSvg(k.arms, `ban${i}`).replace("<svg ", "<svg x=\"12\" y=\"36\" width=\"36\" height=\"40\" ")} />
+      </svg>
+    ))
+  }
+</div>

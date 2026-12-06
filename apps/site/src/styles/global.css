@@ -526,3 +526,101 @@ kbd {
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- знамёна в шапке главной ---------- */
+.banners {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.banner {
+  position: absolute;
+  top: 0;
+  width: clamp(3.5rem, 2rem + 4vw, 6.5rem);
+  height: auto;
+  transform-origin: 50% 0;
+  filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.3));
+}
+.banner-0 {
+  left: 4%;
+}
+.banner-1 {
+  left: 14%;
+  top: -1.5rem;
+}
+.banner-2 {
+  right: 14%;
+  top: -1.5rem;
+}
+.banner-3 {
+  right: 4%;
+}
+@media (max-width: 900px) {
+  .banner-1,
+  .banner-2 {
+    display: none;
+  }
+  .banner {
+    opacity: 0.55;
+  }
+}
+@media (max-width: 520px) {
+  .banners {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .banner {
+    animation: sway 7s ease-in-out infinite alternate;
+  }
+  .banner-1 {
+    animation-delay: -2s;
+  }
+  .banner-2 {
+    animation-delay: -4s;
+  }
+  .banner-3 {
+    animation-delay: -1s;
+  }
+  @keyframes sway {
+    from {
+      transform: rotate(-1.6deg);
+    }
+    to {
+      transform: rotate(1.6deg);
+    }
+  }
+}
+
+ul.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (max-width: 440px) {
+  .header-inner {
+    gap: 0.5rem;
+  }
+  .brand {
+    gap: 0.4rem;
+  }
+  .brand-name {
+    font-size: 1rem;
+  }
+  .header-tools {
+    gap: 0.35rem;
+  }
+  .lang-switch {
+    gap: 0.1rem;
+  }
+  .lang-switch a {
+    min-width: 2.25rem;
+    min-height: 2.5rem;
+    line-height: 2.5rem;
+  }
+  .theme-toggle {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}
