@@ -6,16 +6,10 @@ import {
   BUDGET_TOTAL,
   CIVS,
   LEGACY_KINGDOMS,
-  STATE_VERSION,
   UNITS,
   allIssues,
-  createGame,
-  defaultSettings,
   findLeader,
-  getPlayerView,
   leaderInLength,
-  migrateSettings,
-  migrateState,
   pickIssues,
   pickReport,
   picksFor,
@@ -23,7 +17,6 @@ import {
   unitIssues,
   unitScore,
   type CivDef,
-  type GameState,
 } from '../src';
 import { CivSchema } from '../src/data/civSchema';
 
@@ -136,77 +129,11 @@ describe('выбор державы', () => {
     expect(a[0]).toEqual({ civId: 'franks', leaderId: 'charlemagne' });
     for (const c of a) expect(findLeader(c.civId, c.leaderId)).toBeDefined();
   });
-
-  it('в новой партии у каждого игрока держава и правитель', () => {
-    const s = defaultSettings('civ-game');
-    s.players[1] = { ...s.players[1]!, civId: 'venice', leaderId: 'pietroOrseolo' };
-    const g = createGame(s);
-    expect(g.players[1]).toMatchObject({ civId: 'venice', leaderId: 'pietroOrseolo' });
-    for (const p of g.players) expect(findLeader(p.civId, p.leaderId)).toBeDefined();
-    expect(getPlayerView(g, 0).players[1]).toMatchObject({ civId: 'venice', leaderId: 'pietroOrseolo' });
-  });
 });
 
-describe('миграция прежних королевств', () => {
-  /** Сохранение версии 1: как его писала игра до держав */
-  function v1Save(kingdoms: string[]): unknown {
-    const s = defaultSettings('old-save');
-    const g = createGame(s);
-    const old = clone(g) as unknown as Record<string, unknown> & {
-      players: Record<string, unknown>[];
-      settings: Record<string, unknown> & { players: Record<string, unknown>[] };
-    };
-    old.version = 1;
-    delete old.settings.gameLength;
-    old.players.forEach((p, i) => {
-      delete p.civId;
-      delete p.leaderId;
-      p.kingdomId = kingdoms[i];
-    });
-    old.settings.players.forEach((p, i) => {
-      delete p.civId;
-      delete p.leaderId;
-      p.kingdomId = kingdoms[i];
-    });
-    return old;
-  }
-
+describe('прежние королевства', () => {
   it('каждое прежнее королевство становится державой с правителем', () => {
     for (const [old, to] of Object.entries(LEGACY_KINGDOMS))
       expect(findLeader(to.civId, to.leaderId), old).toBeDefined();
-  });
-
-  it('сохранение v1 открывается: Орда → Монголы и Чингисхан, «случайное» разрешается', () => {
-    const st = migrateState(v1Save(['horde', 'random', 'venice']));
-    expect(st.version).toBe(STATE_VERSION);
-    expect(st.players[0]).toMatchObject({ civId: 'mongols', leaderId: 'genghisKhan' });
-    expect(st.players[2]).toMatchObject({ civId: 'venice', leaderId: 'pietroOrseolo' });
-    expect(findLeader(st.players[1]!.civId, st.players[1]!.leaderId)).toBeDefined();
-    expect(st.players.some((p) => 'kingdomId' in p)).toBe(false);
-    expect(st.settings.players[0]).toMatchObject({ civId: 'mongols', leaderId: 'genghisKhan' });
-    // Миграция детерминирована, партия продолжается
-    expect(migrateState(v1Save(['horde', 'random', 'venice']))).toEqual(st);
-    expect(getPlayerView(st, 0).turn).toBe(0);
-  });
-
-  it('текущая версия не меняется, будущая и мусор отвергаются', () => {
-    const g: GameState = createGame(defaultSettings('now'));
-    expect(migrateState(clone(g))).toEqual(g);
-    expect(() => migrateState({ ...clone(g), version: STATE_VERSION + 1 })).toThrow();
-    expect(() => migrateState({ hello: 1 })).toThrow();
-  });
-
-  it('сохранённые настройки со старым kingdomId', () => {
-    const s = clone(defaultSettings('x')) as unknown as { players: Record<string, unknown>[] };
-    s.players[0] = {
-      name: 'A',
-      kingdomId: 'rus',
-      isHuman: true,
-      difficulty: 'knight',
-      personality: 'random',
-    };
-    const m = migrateSettings(s);
-    expect(m.players[0]).toMatchObject({ civId: 'rus', leaderId: 'yaroslavTheWise' });
-    expect('kingdomId' in m.players[0]!).toBe(false);
   });
 });

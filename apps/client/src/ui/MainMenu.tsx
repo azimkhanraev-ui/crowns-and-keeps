@@ -11,11 +11,13 @@ interface Item {
 
 export function MainMenu() {
   const items: Item[] = [
-    { key: 'menu.single', action: () => (screen.value = { id: 'newGame' }) },
-    { key: 'menu.online', action: () => (screen.value = { id: 'online' }) },
-    { key: 'menu.load', action: () => (screen.value = { id: 'load' }) },
+    { key: 'menu.skirmish', stage: 'M1' },
+    { key: 'menu.siege', stage: 'M6' },
+    { key: 'menu.online', stage: 'M11' },
+    { key: 'menu.tutorial', stage: 'M12' },
+    { key: 'menu.load', stage: 'M4' },
     { key: 'menu.settings', action: () => (screen.value = { id: 'settings' }) },
-    { key: 'menu.help', stage: 'M9' },
+    { key: 'menu.help', stage: 'M12' },
   ];
   return (
     <div class="menu-screen">

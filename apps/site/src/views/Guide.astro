@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Arms from '../components/Arms.astro';
 import { useT, type Locale } from '../i18n';
-import { CIVS, ERA_ROMAN, FEATURES, RELIEFS, RESOURCES, TERRAINS, UNITS, YIELD_KEYS, loc, type Yields } from '@ck/shared';
+import { CIVS, ERA_ROMAN, UNITS, loc } from '@ck/shared';
 
 /** Энциклопедия собирается из packages/shared/src/data — числа всегда совпадают с игрой. */
 interface Props {
@@ -10,21 +10,10 @@ interface Props {
 }
 const { lang } = Astro.props;
 const t = useT(lang);
-const yields = (y: Yields) => {
-  const parts = YIELD_KEYS.filter((k) => y[k]).map((k) => `${y[k]! > 0 ? '+' : ''}${y[k]} ${t(`yield.${k}`).toLowerCase()}`);
-  return parts.length ? parts.join(', ') : '—';
-};
 const pct = (n: number) => (n ? `${n > 0 ? '+' : ''}${n}%` : '—');
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-const land = TERRAINS.filter((x) => !x.water);
-const water = TERRAINS.filter((x) => x.water);
-const features = FEATURES.filter((f) => f.id !== 'none');
-const terrainName = (i: number) => t(`terrain.${TERRAINS[i]!.id}`);
 const sections = [
   ['kingdoms', 'guide.kingdoms'],
-  ['units', 'guide.units'],
-  ['terrain', 'guide.terrain'],
-  ['resources', 'guide.resources'],
 ] as const;
 ---
 
@@ -84,152 +73,6 @@ const sections = [
         </div>
       </section>
 
-      <section id="units" class="guide-section" aria-labelledby="g-units">
-        <h2 id="g-units">{t('guide.units')}</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">{t('guide.col.unit')}</th>
-                <th scope="col">{t('guide.col.type')}</th>
-                <th scope="col">{t('guide.col.era')}</th>
-                <th scope="col">{t('unit.strength')}</th>
-                <th scope="col">{t('unit.moves')}</th>
-                <th scope="col">{t('guide.col.vision')}</th>
-                <th scope="col">{t('unit.hp')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {
-                Object.values(UNITS).map((u) => (
-                  <tr>
-                    <th scope="row">{loc(u.name, lang)}</th>
-                    <td>{t(`guide.cat.${u.category}`)}</td>
-                    <td>{ERA_ROMAN[u.era]}</td>
-                    <td>{u.strength || '—'}</td>
-                    <td>{u.moves}</td>
-                    <td>{u.vision}</td>
-                    <td>{u.hp}</td>
-                  </tr>
-                ))
-              }
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section id="terrain" class="guide-section" aria-labelledby="g-terrain">
-        <h2 id="g-terrain">{t('guide.terrain')}</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">{t('guide.col.terrain')}</th>
-                <th scope="col">{t('guide.col.yields')}</th>
-                <th scope="col">{t('guide.col.move')}</th>
-                <th scope="col">{t('guide.col.defense')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {
-                [...land, ...water].map((x) => (
-                  <tr>
-                    <th scope="row">
-                      <span class="swatch" data-color={x.color.toString(16).padStart(6, '0')} aria-hidden="true" />
-                      {t(`terrain.${x.id}`)}
-                      {x.water && <small> · {t('guide.water')}</small>}
-                    </th>
-                    <td>{yields(x.yields)}</td>
-                    <td>{x.moveCost}</td>
-                    <td>{pct(x.defense)}</td>
-                  </tr>
-                ))
-              }
-            </tbody>
-          </table>
-        </div>
-        <h3>{t('guide.relief')}</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">{t('guide.col.relief')}</th>
-                <th scope="col">{t('guide.col.yields')}</th>
-                <th scope="col">{t('guide.col.move')}</th>
-                <th scope="col">{t('guide.col.defense')}</th>
-                <th scope="col">{t('guide.col.visionBonus')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {
-                RELIEFS.map((r) => (
-                  <tr>
-                    <th scope="row">{cap(t(`relief.${r.id}`))}</th>
-                    <td>{yields(r.yields)}</td>
-                    <td>{r.passable ? r.moveCost : t('guide.impassable')}</td>
-                    <td>{pct(r.defense)}</td>
-                    <td>{r.visionBonus ? `+${r.visionBonus}` : '—'}</td>
-                  </tr>
-                ))
-              }
-            </tbody>
-          </table>
-        </div>
-        <h3>{t('guide.features')}</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">{t('guide.col.feature')}</th>
-                <th scope="col">{t('guide.col.yields')}</th>
-                <th scope="col">{t('guide.col.move')}</th>
-                <th scope="col">{t('guide.col.defense')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {
-                features.map((f) => (
-                  <tr>
-                    <th scope="row">{cap(t(`feature.${f.id}`))}</th>
-                    <td>{yields(f.yields)}</td>
-                    <td>{f.moveCost}</td>
-                    <td>{pct(f.defense)}</td>
-                  </tr>
-                ))
-              }
-            </tbody>
-          </table>
-        </div>
-        <p class="dim">{t('guide.river')}</p>
-      </section>
-
-      <section id="resources" class="guide-section" aria-labelledby="g-resources">
-        <h2 id="g-resources">{t('guide.resources')}</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">{t('guide.col.resource')}</th>
-                <th scope="col">{t('guide.col.type')}</th>
-                <th scope="col">{t('guide.col.yields')}</th>
-                <th scope="col">{t('guide.col.where')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {
-                RESOURCES.map((r) => (
-                  <tr>
-                    <th scope="row">{t(`resource.${r.id}`)}</th>
-                    <td>{t(`guide.kind.${r.kind}`)}</td>
-                    <td>{yields(r.yields)}</td>
-                    <td>{r.terrains.map(terrainName).join(', ')}</td>
-                  </tr>
-                ))
-              }
-            </tbody>
-          </table>
-        </div>
-      </section>
     </div>
   </section>
 </Base>

@@ -10,12 +10,12 @@
   },
   "dependencies": {
     "@preact/signals": "^2.11.4",
-    "peerjs": "^1.5.5",
-    "pixi.js": "^8.23.0",
-    "preact": "^11.3.0"
+    "preact": "^11.3.0",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@preact/preset-vite": "^2.10.6",
+    "@types/three": "^0.187.0",
     "vite": "^8.4.1"
   }
 }

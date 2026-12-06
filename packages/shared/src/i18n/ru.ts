@@ -1,7 +1,10 @@
 export const ru: Record<string, string> = {
   'app.title': 'Короны и Крепости',
-  'app.subtitle': 'Средневековая пошаговая стратегия',
+  'app.subtitle': 'Замковая стратегия в реальном времени',
   'menu.single': 'Одиночная игра',
+  'menu.skirmish': 'Скирмиш',
+  'menu.siege': 'Осада',
+  'menu.tutorial': 'Обучение',
   'menu.online': 'Онлайн',
   'menu.load': 'Загрузить',
   'menu.settings': 'Настройки',

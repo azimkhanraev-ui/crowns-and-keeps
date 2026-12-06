@@ -8,3 +8,6 @@ apps/server/data/
 screenshots/
 apps/site/.astro/
 release-notes.md
+
+# Референс-скриншот (чужая игра) — не коммитить
+picture-*.jpeg

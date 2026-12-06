@@ -1,31 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  MAP_SIZES,
-  START_FAIRNESS,
-  createGame,
-  defaultSettings,
-  lengthBalance,
-  pickReport,
-  picksFor,
-  simulate,
-  startSpread,
-  startValue,
-  tournament,
-} from '../src';
-
-describe('честность стартов', () => {
-  it('на разных картах каждый старт в пределах ±10% от среднего', () => {
-    for (const world of ['continents', 'archipelago', 'plains', 'highlands'] as const)
-      for (let k = 0; k < 3; k++) {
-        const s = defaultSettings(`starts-${world}-${k}`);
-        Object.assign(s, { mapSize: 'medium', ...MAP_SIZES.medium, worldType: world });
-        s.players = [...s.players, { ...s.players[1]! }, { ...s.players[1]! }, { ...s.players[1]! }];
-        const st = createGame(s);
-        const spread = startSpread(st.players.map((p) => startValue(st.map, p.startTile)));
-        expect(spread, `${world} ${k}`).toBeLessThanOrEqual(START_FAIRNESS);
-      }
-  });
-});
+import { lengthBalance, pickReport, picksFor, simulate, tournament } from '../src';
 
 describe('модельный турнир', () => {
   it('партия детерминирована по seed', () => {

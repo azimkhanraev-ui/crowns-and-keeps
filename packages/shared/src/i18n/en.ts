@@ -1,7 +1,10 @@
 export const en: Record<string, string> = {
   'app.title': 'Crowns & Keeps',
-  'app.subtitle': 'A medieval turn-based strategy',
+  'app.subtitle': 'Real-time castle strategy',
   'menu.single': 'Single player',
+  'menu.skirmish': 'Skirmish',
+  'menu.siege': 'Siege',
+  'menu.tutorial': 'Tutorial',
   'menu.online': 'Online',
   'menu.load': 'Load game',
   'menu.settings': 'Settings',

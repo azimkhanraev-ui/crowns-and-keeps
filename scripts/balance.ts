@@ -1,23 +1,16 @@
 /**
  * Турнир баланса: npm run balance [-- --games 200] [--check]
- * Пишет docs/BALANCE.md; с --check только проверяет (для ночной сборки): все правители 45–55%,
- * старты в пределах ±10%. Модель партии и её ограничения — в packages/shared/src/data/balanceSim.ts.
+ * Пишет docs/BALANCE.md; с --check только проверяет (для ночной сборки): все правители 45–55%
+ * (справедливость стартов проверяют тесты генератора карт). Модель партии и её ограничения — в packages/shared/src/data/balanceSim.ts.
  */
 import fs from 'node:fs';
 import prettier from 'prettier';
 import {
   GAME_LENGTHS,
   GAME_LENGTH_IDS,
-  MAP_SIZES,
   SIM,
-  START_FAIRNESS,
-  WORLD_TYPES,
-  createGame,
-  defaultSettings,
   findLeader,
   picksFor,
-  startSpread,
-  startValue,
   tournament,
   type TournamentResult,
 } from '../packages/shared/src';
@@ -25,32 +18,9 @@ import {
 const args = process.argv.slice(2);
 const check = args.includes('--check');
 const games = Number(args[args.indexOf('--games') + 1]) || 200;
-const MAPS_PER_KIND = 12;
 
-// ---- честность стартов на настоящих картах ----
-const factors: number[] = [];
-const spreads: { kind: string; values: number[] }[] = [];
-for (const size of ['small', 'medium', 'large'] as const)
-  for (const world of WORLD_TYPES.filter((w) => w !== 'random')) {
-    const values: number[] = [];
-    for (let k = 0; k < MAPS_PER_KIND; k++) {
-      const s = defaultSettings(`balance-${size}-${world}-${k}`);
-      Object.assign(s, {
-        mapSize: size,
-        width: MAP_SIZES[size].width,
-        height: MAP_SIZES[size].height,
-        worldType: world,
-      });
-      const bot = s.players[1]!;
-      s.players = [...s.players, ...Array.from({ length: 3 }, () => ({ ...bot }))];
-      const st = createGame(s);
-      const v = st.players.map((p) => startValue(st.map, p.startTile));
-      const mean = v.reduce((a, b) => a + b, 0) / v.length;
-      for (const x of v) factors.push(x / mean);
-      values.push(startSpread(v));
-    }
-    spreads.push({ kind: `${size} · ${world}`, values });
-  }
+// Качество стартов: пока карта RTS не даёт оценку старта в турнир, все старты равны (их выравнивает генератор, D7)
+const factors = [1];
 
 // ---- турниры ----
 const results: TournamentResult[] = GAME_LENGTH_IDS.map((len) =>
@@ -91,9 +61,6 @@ for (const r of results)
         `${r.length}: ${r.ids[i]} — ${pct(v)}% побед (цель ${pct(SIM.target[0])}–${pct(SIM.target[1])}%)`,
       );
   });
-for (const s of spreads)
-  for (const v of s.values)
-    if (v > START_FAIRNESS) problems.push(`старты ${s.kind}: разброс ${(v * 100).toFixed(1)}% (допуск ±10%)`);
 
 const md: string[] = [
   '# Баланс держав',
@@ -103,22 +70,11 @@ const md: string[] = [
   '## Как считается',
   '',
   `- Круговой турнир: каждая пара «держава + правитель» играет ${games} партий друг с другом в каждой длине партии, половину — с обменом стартами.`,
-  '- **Пока в игре нет боя и условий победы, партия модельная.** Для каждой эпохи партии берётся сила пары из её кривой (бюджет очков), умножается на качество старта с настоящей карты и на удачу эпохи (разброс 20%). Перевес по сумме немного усиливает следующую эпоху — это «снежный ком». Побеждает тот, у кого больше сумма.',
+  '- **Пока в игре нет боя и условий победы, партия модельная.** Для каждой эпохи партии берётся сила пары из её кривой (бюджет очков), умножается на удачу эпохи (разброс 20%). Перевес по сумме немного усиливает следующую эпоху — это «снежный ком». Побеждает тот, у кого больше сумма.',
   '- К кривой применяется выравнивающий коэффициент длины партии (см. CIVS.md, V17).',
   '- Защита от «снежного кома» (C6): если перевес по сумме больше 52/48, отстающий получает прибавку 0,2 × перевес (не больше 10%) — так в модели один на один работает коалиция против лидера. Плоская прибавка +10% проверялась и делала баланс хуже: поздние правители получали её поверх своего подъёма.',
   '- Когда появятся настоящие партии ботов, модель заменится ими; цели и проверки останутся.',
   `- Цель: общая доля побед каждого правителя ${pct(SIM.target[0])}–${pct(SIM.target[1])}%. Отдельные пары могут отклоняться сильнее: это контрпики (ранний пик против позднего).`,
-  '',
-  '## Честность стартов',
-  '',
-  `Ценность стартовой позиции — тайл и радиус 2 вокруг, выход к морю и реке. На каждой карте (6 игроков) старты выравниваются так, чтобы каждый отличался от среднего не больше чем на ±10%. Проверено ${spreads.length * MAPS_PER_KIND} карт.`,
-  '',
-  '| Карта | Средний разброс | Наибольший |',
-  '| ----- | --------------- | ---------- |',
-  ...spreads.map(
-    (s) =>
-      `| ${s.kind} | ${((s.values.reduce((a, b) => a + b, 0) / s.values.length) * 100).toFixed(1)}% | ${(Math.max(...s.values) * 100).toFixed(1)}% |`,
-  ),
   '',
 ];
 for (const r of results) {
@@ -178,7 +134,7 @@ md.push(
   '',
   problems.length
     ? `## Замечания\n\n${problems.map((p) => `- ${p}`).join('\n')}\n`
-    : '## Замечания\n\nНет: все правители в цели, все старты в допуске.\n',
+    : '## Замечания\n\nНет: все правители в цели.\n',
 );
 
 const out = await prettier.format(md.join('\n'), {

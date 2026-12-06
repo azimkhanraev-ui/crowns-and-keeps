@@ -1,4 +1,4 @@
-import { toast } from '../game/store';
+import { toast } from '../game/toast';
 import { t } from '../i18n';
 
 export function Toast() {

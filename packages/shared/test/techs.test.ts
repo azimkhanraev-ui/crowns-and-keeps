@@ -9,12 +9,9 @@ import {
   WONDERS,
   baseUnit,
   canResearch,
-  createGame,
-  defaultSettings,
   effectRate,
   eraOf,
   startingTechs,
-  yearOf,
   type UnitSlot,
 } from '../src';
 
@@ -99,15 +96,6 @@ describe('дерево технологий', () => {
     expect(eraOf(t, 'medieval')).toBe(3);
     expect(eraOf([], 'world')).toBe(1);
   });
-
-  it('в партии «Средневековье» все стартуют одинаково: технологии I–II и мечник', () => {
-    const s = { ...defaultSettings('med'), gameLength: 'medieval' as const };
-    const g = createGame(s);
-    for (const p of g.players) {
-      expect(p.techs).toEqual(startingTechs('medieval'));
-      expect(g.units.filter((u) => u.owner === p.id).map((u) => u.type)).toContain('swordsman');
-    }
-  });
 });
 
 describe('чудеса света', () => {
@@ -125,25 +113,5 @@ describe('чудеса света', () => {
       expect(WONDERS.find((w) => w.era === era)!.cost).toBeGreaterThan(
         WONDERS.find((w) => w.era === era - 1)!.cost,
       );
-  });
-});
-
-describe('календарь', () => {
-  it('«Всемирная история» — с 3000 до н. э., годы только растут, нулевого года нет', () => {
-    expect(yearOf(0, 'world')).toBe(-3000);
-    let prev = -Infinity;
-    for (let turn = 0; turn < 800; turn += 4) {
-      const y = yearOf(turn, 'world');
-      expect(y).toBeGreaterThan(prev);
-      expect(y).not.toBe(0);
-      prev = y;
-    }
-    expect(yearOf(4 * 140, 'world')).toBeGreaterThanOrEqual(1700);
-  });
-
-  it('«Средневековье» — с 500 года, к 1400 году за 50 «лет» партии', () => {
-    expect(yearOf(0, 'medieval')).toBe(500);
-    expect(yearOf(4 * 50, 'medieval')).toBe(1400);
-    expect(yearOf(3, 'medieval')).toBe(500);
   });
 });

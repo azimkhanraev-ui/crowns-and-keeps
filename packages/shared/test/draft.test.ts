@@ -1,7 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import {
-  GameHost,
-  PROTOCOL_VERSION,
   applyBan,
   applyPick,
   finalChoices,
@@ -11,10 +9,7 @@ import {
   pickSpread,
   portraitSvg,
   CIVS,
-  type ClientMessage,
   type PickRules,
-  type RoomOptions,
-  type ServerMessage,
 } from '../src';
 
 const rules = (p: Partial<PickRules> = {}): PickRules => ({
@@ -93,77 +88,6 @@ describe('выбор держав: логика', () => {
     const rr = rules({ pickMode: 'random' });
     for (const c of finalChoices(initPicks(rr, 2), rr, 3, 'y'))
       expect(findLeader(c.civId, c.leaderId)).toBeDefined();
-  });
-});
-
-describe('выбор держав в комнате (через хоста)', () => {
-  function setup(opts: Partial<RoomOptions>) {
-    let seq = 0;
-    const host = new GameHost(
-      { randomInt: (n) => seq++ % n, randomSeed: () => `s${seq++}`, now: () => 0 },
-      { version: 'test', fixedRoom: 'ABCDE' },
-    );
-    const client = (owner: boolean, nick: string) => {
-      const got: ServerMessage[] = [];
-      const s = host.open(
-        (m) => got.push(m),
-        () => {},
-        owner,
-      );
-      const send = (m: ClientMessage) => s.receive(JSON.stringify(m));
-      const last = <T extends ServerMessage['t']>(t: T) =>
-        [...got].reverse().find((m) => m.t === t) as Extract<ServerMessage, { t: T }> | undefined;
-      send({ t: 'hello', protocol: PROTOCOL_VERSION, nick, token: nick.padEnd(20, 'x') });
-      return { send, last, got };
-    };
-    const options: RoomOptions = {
-      mapSize: 'tiny',
-      worldType: 'plains',
-      bots: 1,
-      fogOfWar: true,
-      ...rules(),
-      ...opts,
-    };
-    const own = client(true, 'host');
-    own.send({ t: 'create', options });
-    const guest = client(false, 'guest');
-    guest.send({ t: 'join', code: 'ABCDE' });
-    return { host, own, guest };
-  }
-
-  it('старт ждёт выбора; партия начинается с выбранными державами; гандикап новичка', () => {
-    const { host, own, guest } = setup({ blind: true });
-    own.send({ t: 'start' });
-    expect(own.last('error')?.code).toBe('net.picksPending');
-    own.send({ t: 'pick', civId: 'rome', leaderId: 'caesar' });
-    // Гость не видит выбор хоста при слепом выборе
-    expect(guest.last('room')!.room.picks.seats[0]).toEqual({ choice: null, locked: true });
-    guest.send({ t: 'pick', civId: 'rome', leaderId: 'augustus' });
-    expect(guest.last('error')?.code).toBe('net.civTaken');
-    guest.send({ t: 'beginner', seat: 1, on: true });
-    expect(guest.last('error')?.code).toBe('net.notHost');
-    own.send({ t: 'beginner', seat: 1, on: true });
-    guest.send({ t: 'pick', civId: 'japan', leaderId: 'nobunaga' });
-    expect(guest.last('room')!.room.picks.seats[0]!.choice).toEqual({ civId: 'rome', leaderId: 'caesar' });
-    expect(guest.last('room')!.room.dataHash).toMatch(/\w+/);
-    own.send({ t: 'start' });
-    const state = host.rooms.roomOf('host'.padEnd(20, 'x'))!.state!;
-    expect(state.players[0]).toMatchObject({ civId: 'rome', leaderId: 'caesar', handicap: false });
-    expect(state.players[1]).toMatchObject({ civId: 'japan', leaderId: 'nobunaga', handicap: true });
-    expect(findLeader(state.players[2]!.civId, state.players[2]!.leaderId)).toBeDefined();
-    expect(['rome', 'japan']).not.toContain(state.players[2]!.civId);
-  });
-
-  it('новый игрок в лобби сбрасывает выбор; плохие сообщения не роняют хоста', () => {
-    const { own, guest } = setup({ pickMode: 'draft', bans: 1 });
-    guest.send({ t: 'ban', civId: 'rome' });
-    expect(guest.last('error')?.code).toBe('net.notYourTurn');
-    own.send({ t: 'ban', civId: 'rome' });
-    expect(own.last('room')!.room.picks.bans).toEqual(['rome']);
-    own.send({ t: 'pick', civId: 42 } as unknown as ClientMessage);
-    expect(own.last('error')?.code).toBe('net.badMessage');
-    guest.send({ t: 'leave' });
-    expect(own.last('room')!.room.picks).toMatchObject({ phase: 'ban', bans: [] });
   });
 });
 
